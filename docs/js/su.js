@@ -4,8 +4,8 @@
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const PARALLAX = 0.67;
-const MAX_RIPPLE = 8, MAX_BUBBLE = 32, MAX_FOAM = 3;
-const FOAM_LIFE = 2.4;
+const MAX_RIPPLE = 8, MAX_BUBBLE = 64, MAX_FOAM = 6;
+const FOAM_LIFE = 3.8;
 
 // Dipin yumusak derinlik alani (0 sig, 1 derin). Shader ile ayni formul: depthAt buradan okur.
 function baseDepth(x, y) {
@@ -225,15 +225,31 @@ void main() {
     vec2 c = vec2(r.x, r.y - uScroll) + hs2;
     vec2 q = abs(p - c) - hs2;
     float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
-    if (sd < 0.0 || sd > 26.0) continue;
-    float env = smoothstep(0.0, 0.18, age) * (1.0 - smoothstep(1.0, ${FOAM_LIFE.toFixed(1)}, age));
-    float spread = 1.5 + age * 3.2;
+    if (sd < 0.0 || sd > 88.0) continue;
+    float env = smoothstep(0.0, 0.18, age) * (1.0 - smoothstep(1.8, ${FOAM_LIFE.toFixed(1)}, age));
+    float spread = 4.0 + age * 14.0;
     float n1 = vnoise(p * 0.16 + vec2(t * 0.35, -t * 0.2));
     float n2 = vnoise(p * 0.55 + 11.0);
-    float line = exp(-pow((sd - spread - 2.5 * n1) / 1.15, 2.0)) * smoothstep(0.38, 0.62, vnoise(p * 0.11 + 3.0 + age * 0.3));
-    float dots = step(0.84, h21(floor(p / 2.2) + 5.0)) * smoothstep(spread + 12.0, spread, sd) * smoothstep(0.35, 0.6, n2);
-    float fo = clamp(line * 0.95 + dots * 0.7, 0.0, 1.0) * env;
-    col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.78);
+    float band = smoothstep(spread + 26.0, spread - 6.0, sd) * smoothstep(0.0, 5.0, sd);
+    float line = exp(-pow((sd - spread - 5.0 * n1) / 3.4, 2.0)) * smoothstep(0.30, 0.55, vnoise(p * 0.11 + 3.0 + age * 0.3));
+    float cells = smoothstep(0.42, 0.62, vnoise(p * 0.21 + 7.0 + age * 0.25)) * (0.55 + 0.45 * n2);
+    float dots = step(0.62, h21(floor(p / 2.6) + 5.0)) * band * smoothstep(0.25, 0.6, n2);
+    float fo = clamp(line * 1.0 + band * cells * 0.75 + dots * 0.85, 0.0, 1.0) * env;
+    col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.9);
+  }
+
+  // Gunes / ay yansimasi: yuzeyde kucuk, dalgayla kirilan parilti
+  {
+    vec2 sp = gl_FragCoord.xy / uDpr;
+    sp.y = uCss.y - sp.y;
+    vec2 gc = vec2(uCss.x * 0.80, uCss.y * 0.20);
+    float wob = vnoise(sp * 0.035 + vec2(t * 0.6, t * 0.4)) - 0.5;
+    vec2 dd = (sp - gc) / vec2(1.0, 1.35);
+    float rr = mix(70.0, 46.0, uNight);
+    float dist = length(dd) + wob * 26.0;
+    float core = exp(-pow(dist / rr, 2.0));
+    float gl = core * mix(0.30, 0.22, uNight);
+    col += gl * mix(vec3(1.0, 0.97, 0.85), vec3(0.78, 0.86, 1.0) * 0.75, uNight);
   }
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
