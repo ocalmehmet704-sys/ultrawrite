@@ -42,17 +42,8 @@ function kur() {
       'html.kg-js:not(.kg-azalt) .spec-tek{display:grid}html.kg-js:not(.kg-azalt) .spec-tek>div{grid-area:1/1;margin:0}' +
       'html.kg-js:not(.kg-azalt) .spec-tek .spec-eski{font:400 24px/1.3 Fraunces,serif;color:var(--ink)}' +
       '@media (max-width:760px){html.kg-js:not(.kg-azalt) .spec-tek .spec-eski{font-size:21px}}' +
-      '.kg-aht{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}' +
-      '.kg-aht .kg-kat{position:absolute;overflow:visible;pointer-events:none}' +
-      '.kg-aht img{position:absolute;left:0;top:0;max-width:none;height:auto;user-select:none;-webkit-user-drag:none;will-change:transform}' +
-      '.kg-aht .kg-lo img{filter:sepia(.9) hue-rotate(136deg) saturate(1.5) brightness(.74);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.18),#000 46%);mask-image:linear-gradient(to top,rgba(0,0,0,.18),#000 46%)}' +
-      '.kg-aht .kg-lo img.kg-g{filter:sepia(.9) hue-rotate(136deg) saturate(1.3) brightness(.62) blur(3px);-webkit-mask-image:none;mask-image:none}' +
-      ':root[data-theme=dark] .kg-aht .kg-lo img{filter:sepia(.9) hue-rotate(168deg) saturate(1.5) brightness(.5)}' +
-      ':root[data-theme=dark] .kg-aht .kg-lo img.kg-g{filter:sepia(.9) hue-rotate(168deg) saturate(1.2) brightness(.4) blur(3px)}' +
-      '@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kg-aht .kg-lo img{filter:sepia(.9) hue-rotate(168deg) saturate(1.5) brightness(.5)}' +
-      ':root:not([data-theme=light]) .kg-aht .kg-lo img.kg-g{filter:sepia(.9) hue-rotate(168deg) saturate(1.2) brightness(.4) blur(3px)}}' +
-      '.kg-mur{position:absolute;inset:-14% -4%;pointer-events:none;z-index:3;opacity:0;border-radius:50%;' +
-      'background:radial-gradient(closest-side,rgba(16,14,28,.97),rgba(20,18,34,.9) 55%,rgba(24,22,40,0));filter:blur(10px)}';
+      '.kg-kop{position:absolute;inset:-30% -8%;pointer-events:none;z-index:3;opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgba(246,251,255,.96),rgba(214,232,246,.88) 55%,rgba(214,232,246,0));filter:blur(8px)}' +
+      ':root[data-theme=dark] .kg-kop{background:radial-gradient(closest-side,rgba(150,176,206,.92),rgba(96,128,166,.8) 55%,rgba(96,128,166,0))}';
     d.head.appendChild(st);
   }
   if (!d.getElementById('kg-svg')) {
@@ -197,124 +188,148 @@ function belir(el, G, p) {
   el.style.opacity = (.5 + .5 * p).toFixed(3);
 }
 
-/* ---------- ahtapot ve mürekkep ----------
-   Gerçek ahtapot kolu kareleri (docs/img/aht2-kol1..6.png, gövde aht2-govde1..3.png). Her kol altı pozu kare kare oynatır:
-   rahat, uzanıyor, tam uzanmış, kavrıyor, çekiyor, bırakıyor. Kollar kâğıdın alt kenarından, suyun içinden yükselir; uç kâğıda aşar.
-   Kenarın altı su rengine boyanır (.kg-lo), üstü canlı kalır (.kg-hi). Gövde derinde, bulanık, su renginde.
-   Yüklenemeyen görsel sessizce atlanır. */
-var AHT_KARE = [[139, 280], [171, 329], [125, 348], [142, 289], [93, 354], [95, 320]]; /* piksel (en, boy) */
-var AHT_GV = [[162, 256], [195, 238], [187, 244]];
-var AHT_X = [.13, .38, .63, .88];     /* kol merkezleri (kâğıt genişliği oranı) */
-var AHT_OL = [.95, 1.05, .98, .9];    /* kol boyu çarpanı */
-var AHT_FAZ = [0, .6, .3, 1];         /* kollar arası gecikme */
-var AHT_DON = [-2, -1, 2, 3];         /* sabit eğim (derece) */
-var AHT_AYNA = [0, 0, 1, 1];          /* sağdaki kollar aynalanır: kıvrım içe bakar */
-var AHT_KALE = {};
-function ahtUrl(ad) {
-  try { return new URL('../img/' + ad, import.meta.url).href; } catch (e) { return 'img/' + ad; }
+/* ---------- köpük ----------
+   Kâğıdın üstüne çıkan yoğun köpük: tek <canvas>, kâğıttan %13 taşar, tıklamayı geçirir. Her kabarcık a (ms, dalma başından) için saf fonksiyon:
+   kenardan ortaya doğru belirir (400-850), yazıyı örter; 850-1400 kabarır, patlar, yarıklar açılır; 1450-3000 kenara akıp söner. */
+var KOP_TAS = .13;
+function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function kopukGurultu(x, y) { /* 0..1 yumuşak değer gürültüsü: patlama kümeleri */
+  var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  var h = function (i, j) { return kopukRnd(i * 7.13 + j * 91.7 + 3.3); };
+  return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v);
 }
-function ahtAd(t, n) { return 'aht2-' + t + n + '.png'; }
-function ahtIsit() {
-  var l = [], i;
-  for (i = 1; i <= 6; i++) l.push(ahtAd('kol', i));
-  for (i = 1; i <= 3; i++) l.push(ahtAd('govde', i));
-  l.forEach(function (ad) {
-    if (AHT_KALE[ad]) return;
-    try { var im = new Image(); im.decoding = 'async'; im.src = ahtUrl(ad); AHT_KALE[ad] = im; } catch (e) { }
-  });
+function kopukKoyu() {
+  var r = document.documentElement, t = r.dataset.theme;
+  if (t) return t === 'dark';
+  return !!(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
 }
-function ahtImg(ad, sin) {
-  var im = document.createElement('img');
-  im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.draggable = false;
-  im.loading = 'eager'; im.decoding = 'async'; im.src = ahtUrl(ad);
-  if (sin) im.className = sin;
-  im.style.visibility = 'hidden';
-  im.addEventListener('error', function () { im.style.display = 'none'; im.setAttribute('data-yok', '1'); });
-  return im;
+function kopukSprite(koyu, v) {
+  var S = 64, c = document.createElement('canvas'); c.width = c.height = S;
+  var g = c.getContext('2d'), m = S / 2, r = m - 3;
+  var gr = g.createRadialGradient(m - r * .25, m - r * .3, r * .1, m, m, r);
+  if (koyu) { gr.addColorStop(0, 'rgba(176,200,228,.94)'); gr.addColorStop(.7, 'rgba(128,158,198,.94)'); gr.addColorStop(1, 'rgba(96,128,176,.96)'); }
+  else { gr.addColorStop(0, 'rgba(255,255,255,.97)'); gr.addColorStop(.7, 'rgba(236,246,252,.96)'); gr.addColorStop(1, 'rgba(206,228,244,.97)'); }
+  g.beginPath(); g.arc(m, m, r, 0, 6.2832); g.fillStyle = gr; g.fill();
+  g.lineWidth = 3.2; g.strokeStyle = koyu ? 'rgba(104,150,214,.85)' : 'rgba(150,200,236,.9)'; g.stroke();
+  var hx = m - r * (.34 + .08 * v), hy = m - r * (.38 - .06 * v);
+  g.beginPath(); g.arc(hx, hy, Math.max(3, r * (.17 + .03 * v)), 0, 6.2832);
+  g.fillStyle = koyu ? 'rgba(240,248,255,.85)' : 'rgba(255,255,255,1)'; g.fill();
+  g.beginPath(); g.arc(m + r * .3, m + r * .36, r * .09, 0, 6.2832); g.fillStyle = koyu ? 'rgba(170,204,244,.5)' : 'rgba(170,214,244,.7)'; g.fill();
+  return c;
 }
-function ahtapotKur(kagit) {
-  ahtIsit();
-  if (getComputedStyle(kagit).position === 'static') kagit.style.position = 'relative';
-  var kok = document.createElement('div');
-  kok.className = 'kg-aht'; kok.setAttribute('aria-hidden', 'true'); kok.style.display = 'none';
-  var lo = document.createElement('div'), hi = document.createElement('div');
-  lo.className = 'kg-kat kg-lo'; hi.className = 'kg-kat kg-hi';
-  var gv = [], kl = [];
-  for (var v = 0; v < 3; v++) { var gi = ahtImg(ahtAd('govde', v + 1), 'kg-g'); lo.appendChild(gi); gv.push(gi); }
-  [lo, hi].forEach(function (k) {
-    for (var i = 0; i < 4; i++) for (var f = 0; f < 6; f++) { var im = ahtImg(ahtAd('kol', f + 1)); k.appendChild(im); kl.push({ el: im, i: i, f: f, on: false }); }
-  });
-  kok.appendChild(lo); kok.appendChild(hi);
-  kagit.appendChild(kok);
-  var m = document.createElement('div'); m.className = 'kg-mur'; m.setAttribute('aria-hidden', 'true');
-  kagit.appendChild(m);
-  return { kok: kok, lo: lo, hi: hi, gv: gv, kl: kl, mur: m, kagit: kagit, w: 0, h: 0, on: false, hA: 0, ox: 0, oy: 0, gk: 1 };
+function kopukKur(spec) {
+  var par = spec.parentNode;
+  if (!par) return null;
+  if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+  var cv = document.createElement('canvas');
+  cv.className = 'kg-kopuk'; cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:absolute;pointer-events:none;z-index:4;display:none;translate:0 0 3px';
+  par.appendChild(cv);
+  return { cv: cv, g: cv.getContext('2d'), spec: spec, par: par, on: false, W: 0, H: 0, b: null, spr: null, koyu: null };
 }
-function ahtOlc(A) {
-  var W = A.kagit.offsetWidth, H = A.kagit.offsetHeight;
-  if (W === A.w && H === A.h) return;
-  A.w = W; A.h = H;
-  var hA = Math.max(170, Math.min(330, W * .62, H * 1.1));
-  var ox = Math.round(W * .2), oy = Math.round(hA * 1.1), alt = Math.round(hA * 1.2);
-  A.hA = hA; A.ox = ox; A.oy = oy;
-  var gw = Math.max(110, Math.min(250, W * .4)); A.gk = gw / 190;
-  A.lo.style.cssText = 'left:' + (-ox) + 'px;top:' + (-oy) + 'px;width:' + (W + 2 * ox) + 'px;height:' + (oy + H + alt + gw * 1.4) + 'px';
-  A.hi.style.cssText = 'left:' + (-ox) + 'px;top:' + (-oy) + 'px;width:' + (W + 2 * ox) + 'px;height:' + (oy + H + 10) + 'px;' +
-    '-webkit-mask-image:linear-gradient(#000 ' + (oy + H - 14) + 'px,transparent ' + (oy + H + 8) + 'px);' +
-    'mask-image:linear-gradient(#000 ' + (oy + H - 14) + 'px,transparent ' + (oy + H + 8) + 'px)';
-  A.kl.forEach(function (k) {
-    var n = AHT_KARE[k.f], sc = hA / 330 * AHT_OL[k.i];
-    k.w = n[0] * sc; k.h = n[1] * sc;
-    k.el.style.width = k.w.toFixed(1) + 'px'; k.el.style.height = k.h.toFixed(1) + 'px';
-    k.el.style.transformOrigin = '50% 100%';
-  });
-  A.gv.forEach(function (im, v) {
-    im.style.width = (AHT_GV[v][0] * A.gk).toFixed(1) + 'px'; im.style.height = (AHT_GV[v][1] * A.gk).toFixed(1) + 'px';
-  });
+function kopukUret(K, W, H) {
+  var px = KOP_TAS / (1 + 2 * KOP_TAS);
+  var ax = W * px, ay = H * px, pw = W - 2 * ax, ph = H - 2 * ay; /* kâğıt dikdörtgeni, tuval içinde */
+  var area = W * H, cell = Math.max(9, Math.sqrt(area / 2300)), b = [], i, n = 0;
+  function ekle(x, y, r, kat) {
+    var dx = (x / W - .5) * 2, dy = (y / H - .5) * 2, dn = Math.min(1.4, Math.sqrt(dx * dx + dy * dy));
+    var rn = kopukRnd(n * 1.7 + 5), rn2 = kopukRnd(n * 3.1 + 9), rn3 = kopukRnd(n * 5.3 + 2);
+    var nz = kopukGurultu(x / 70, y / 70) * .65 + kopukGurultu(x / 23 + 9, y / 23) * .35; /* küme: yarıklar bir yerde birleşir */
+    var tin = 400 + (1 - Math.min(1, dn)) * 250 + rn * 60 + (kat === 2 ? 40 : 0);
+    var ic = x > ax && x < W - ax && y > ay && y < H - ay;
+    var tp = 900 + nz * 520 + rn2 * 120;           /* patlama */
+    var kal = rn3 < (ic ? .07 : .55 + .35 * Math.min(1, dn - .5));  /* kalanlar kenara akar */
+    if (kal) tp = ic ? 1500 + rn2 * 600 : 1700 + rn2 * 1250;
+    if (kat === 2) tp += 120;
+    b[n++] = {
+      x: x, y: y, r: r, tin: tin, tp: tp, kal: kal, dn: dn, ph: rn * 40, w: .8 + rn2 * 1.4, v: (rn3 * 3) | 0,
+      yuk: .004 + rn * .008, hr: Math.atan2(dy, dx), halka: r > 5 && rn2 > .55
+    };
+  }
+  /* 1. kat: tabaka, her yeri örter. 2. kat: büyük ve küçük kabarcıklar doku verir */
+  for (var gy = -cell; gy < H + cell; gy += cell) for (var gx = -cell; gx < W + cell; gx += cell) {
+    var qx = gx + kopukRnd(gx * .37 + gy * .11) * cell, qy = gy + kopukRnd(gy * .53 + gx * .07) * cell;
+    if (qx < 0 || qy < 0 || qx > W || qy > H) continue;
+    ekle(qx, qy, Math.min(14, cell * (.88 + .3 * kopukRnd(qx + qy * 3.1))), 1);
+  }
+  var m2 = Math.min(2000, Math.floor(area / 160));
+  for (i = 0; i < m2; i++) {
+    var q = kopukRnd(i * 2.3 + .5), rr = 2 + 12 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.6);
+    ekle(kopukRnd(i * 6.7 + 3) * W, kopukRnd(i * 9.1 + 7) * H, rr, 2);
+  }
+  /* kenar çevresi: kâğıdın dışında bol kümelenme */
+  var m3 = Math.min(500, Math.floor(area / 600));
+  for (i = 0; i < m3; i++) {
+    var side = kopukRnd(i * 1.3 + 4), tx, ty;
+    if (side < .5) { tx = kopukRnd(i * 2.9 + 1) * W; ty = (kopukRnd(i * 8.3) < .5 ? kopukRnd(i * 3.3) * ay : H - kopukRnd(i * 3.3) * ay); }
+    else { ty = kopukRnd(i * 2.9 + 1) * H; tx = (kopukRnd(i * 8.3) < .5 ? kopukRnd(i * 3.3) * ax : W - kopukRnd(i * 3.3) * ax); }
+    ekle(tx, ty, 3 + 11 * Math.pow(kopukRnd(i * 5.7), 1.4), 2);
+    b[n - 1].kal = true; b[n - 1].tp = 1900 + kopukRnd(i * 7.7) * 1000; b[n - 1].tin = 420 + kopukRnd(i * 3.7) * 300;
+  }
+  /* karıştır: sabit çizim sırası */
+  for (i = n - 1; i > 0; i--) { var j = Math.floor(kopukRnd(i * 1.91 + 17) * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
 }
-/* kol pozu: 0..5 sürekli. u: uzanma, s: kâğıdın batışı, faz: kol gecikmesi */
-function ahtPoz(u, s, faz) {
-  var ui = clamp(u * 1.3 - .3 * faz), si = clamp(s * 1.18 - .18 * faz);
-  if (si <= .001) return { f: 2 * eIO(ui), ui: ui };                       /* rahat -> uzanıyor -> tam uzanmış */
-  var f = si < .14 ? 2 + si / .14 : si < .3 ? 3 + (si - .14) / .16 : 4;    /* kavrıyor -> çekiyor */
-  if (si >= .999) f = 4 + clamp((1 - u) * 2);                              /* bırakıyor: u düştükçe 5. kare */
-  return { f: f, ui: ui };
+function kopukOlc(K) {
+  var sp = K.spec, W0 = sp.offsetWidth, H0 = sp.offsetHeight;
+  var gw = Math.round(W0 * (1 + 2 * KOP_TAS)), gh = Math.round(H0 * (1 + 2 * KOP_TAS));
+  var cs = K.cv.style;
+  cs.left = (sp.offsetLeft - W0 * KOP_TAS).toFixed(1) + 'px'; cs.top = (sp.offsetTop - H0 * KOP_TAS).toFixed(1) + 'px';
+  cs.width = gw + 'px'; cs.height = gh + 'px';
+  if (gw === K.W && gh === K.H && K.b) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  K.dpr = dpr; K.W = gw; K.H = gh;
+  K.cv.width = Math.max(1, Math.round(gw * dpr)); K.cv.height = Math.max(1, Math.round(gh * dpr));
+  K.b = kopukUret(K, gw, gh);
 }
-/* g: gövde görünürlüğü, u: kolların uzanması (0..1), m: mürekkep, zaman: ms, s: kâğıdın batışı (0..1, isteğe bağlı) */
-function ahtapotCiz(A, g, u, m, zaman, s) {
-  if (!A) return;
-  s = s || 0;
-  A.mur.style.opacity = m.toFixed(3);
-  if (g <= 0 && u <= 0) { if (A.on) { A.kok.style.display = 'none'; A.on = false; } return; }
-  if (!A.on) { A.kok.style.display = ''; A.on = true; }
-  ahtOlc(A);
-  var zt = (zaman || 0) / 1000, W = A.w, H = A.h, hA = A.hA, ox = A.ox, oy = A.oy;
-  var po = [];
-  for (var i = 0; i < 4; i++) po.push(ahtPoz(u, s, AHT_FAZ[i]));
-  A.kl.forEach(function (k) {
-    var i = k.i, P = po[i], f = P.f, f0 = Math.min(5, Math.floor(f)), fr = f - f0;
-    var w = clamp((fr - .4) / .2);                          /* kareler arası çapraz solma: karenin son %20'si */
-    var op = k.f === f0 ? 1 - w : (k.f === f0 + 1 ? w : 0); /* f0 = 5 iken k.f = 5 için op = 1 */
-    var goster = op > 0 && P.ui > 0;
-    if (!goster) { if (k.on) { k.el.style.visibility = 'hidden'; k.on = false; } return; }
-    var sal = 2 * Math.sin(zt * (.85 + .17 * i) + i * 1.9);
-    var yuk = (1 - eIO(P.ui)) * (hA * 1.05 + 30);
-    var cek = eIO(clamp((s - .1) / .5)) * hA * .06;
-    var x = ox + W * AHT_X[i] - k.w / 2;
-    var y = oy + H + hA * .5 - k.h + yuk + cek + 2.5 * Math.sin(zt * (.7 + .1 * i) + i * 2.3);
-    k.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (AHT_DON[i] + sal).toFixed(2) + 'deg)' + (AHT_AYNA[i] ? ' scaleX(-1)' : '');
-    k.el.style.opacity = (op * Math.min(1, P.ui * 4)).toFixed(3);
-    if (!k.on) { k.el.style.visibility = ''; k.on = true; }
-  });
-  var gp = clamp(g), v = Math.sin(zt * .33);
-  var gw = [1 - Math.max(clamp(-v * 2.5), clamp(v * 2.5)), clamp(-v * 2.5), clamp(v * 2.5)];
-  var gx = ox + W * .5 + 6 * Math.sin(zt * .6), gy = oy + H + hA * .62 + (1 - gp) * 40 + 4 * Math.sin(zt * .8);
-  A.gv.forEach(function (im, j) {
-    var wd = AHT_GV[j][0] * A.gk, ht = AHT_GV[j][1] * A.gk;
-    im.style.transform = 'translate(' + (gx - wd / 2).toFixed(1) + 'px,' + (gy - ht * .1).toFixed(1) + 'px) rotate(' + (3 * Math.sin(zt * .5)).toFixed(2) + 'deg)';
-    im.style.opacity = (.55 * gp * gw[j]).toFixed(3);
-    im.style.visibility = gw[j] > 0 && gp > 0 ? '' : 'hidden';
-  });
+function kopukSifirla(K) {
+  if (!K) return;
+  if (K.on) { K.on = false; K.cv.style.display = 'none'; K.g.setTransform(1, 0, 0, 1, 0, 0); K.g.clearRect(0, 0, K.cv.width, K.cv.height); }
+}
+function kopukCiz(K, a, vt) {
+  if (!K) return;
+  if (a < 400 || a > 3100) { kopukSifirla(K); return; }
+  var koyu = kopukKoyu();
+  if (!K.on) { K.on = true; K.cv.style.display = 'block'; }
+  kopukOlc(K);
+  if (K.koyu !== koyu || !K.spr) { K.koyu = koyu; K.spr = [0, 1, 2].map(function (v) { return kopukSprite(koyu, v); }); }
+  var g = K.g, b = K.b, W = K.W, H = K.H, n = b.length, i, o, k = K.dpr;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, K.cv.width, K.cv.height);
+  g.setTransform(k, 0, 0, k, 0, 0);
+  var halkalar = [];
+  for (i = 0; i < n; i++) {
+    o = b[i];
+    if (a < o.tin) continue;
+    var u = eOut(seg(a, o.tin, o.tin + 160)), r = o.r * (.3 + .7 * u), al = 1, x = o.x, y = o.y;
+    var son = o.kal && o.tp > 1700;
+    /* yavaş yükselme ve salınım */
+    var yas = a - o.tin;
+    x += Math.sin(a * .0032 * o.w + o.ph) * 1.5;
+    y += -yas * o.yuk * .6 + Math.cos(a * .0027 * o.w + o.ph) * 1.1;
+    if (a > o.tp - 280 && !son) r *= 1 + .38 * seg(a, o.tp - 280, o.tp);  /* kabarır */
+    if (son) {
+      /* kenarlara akıp dağılır; sönmeden önce küçülür */
+      var ak = seg(a, 1650, o.tp);
+      var hiz = (o.dn > .8 ? 44 : 70) * ak * ak * (.6 + o.w * .4);
+      x += Math.cos(o.hr) * hiz; y += Math.sin(o.hr) * hiz;
+      if (a > o.tp) { al = 1 - seg(a, o.tp, o.tp + 260); if (al <= 0) continue; }
+      r *= 1 - .45 * ak;
+    } else if (a > o.tp) {
+      if (a > o.tp + 230) continue;
+      if (o.halka) halkalar.push(x, y, o.r * (1.3 + 1.1 * seg(a, o.tp, o.tp + 230)), .8 * (1 - seg(a, o.tp, o.tp + 230)));
+      continue;
+    }
+    if (r < .6) continue;
+    g.globalAlpha = al;
+    g.drawImage(K.spr[o.v], x - r, y - r, r * 2, r * 2);
+  }
+  /* patlayanların bıraktığı ince halkalar */
+  g.lineWidth = 1; g.strokeStyle = koyu ? 'rgb(150,190,238)' : 'rgb(170,214,244)';
+  for (i = 0; i < halkalar.length; i += 4) {
+    g.globalAlpha = halkalar[i + 3]; g.beginPath(); g.arc(halkalar[i], halkalar[i + 1], halkalar[i + 2], 0, 6.2832); g.stroke();
+  }
+  g.globalAlpha = 1;
 }
 
 /* ---------- ana ---------- */
@@ -435,7 +450,7 @@ export function initKagit(opts) {
     if (y && y.classList.contains('yaprak')) { y.style.perspective = '1200px'; y.style.transformStyle = 'flat'; }
     if (sh.g) sh.g.style.transform = 'none';
   });
-  var Aht = (spec && !reduced) ? ahtapotKur(spec) : null;
+  var Kop = (spec && !reduced) ? kopukKur(spec) : null;
   if (!reduced) { if (yeni) yeni.style.opacity = '0'; if (not) not.style.opacity = '0'; }
   var specSh = sheets.filter(function (x) { return x.el === spec; })[0] || null;
 
@@ -509,7 +524,7 @@ export function initKagit(opts) {
   if (heroEski && heroYeni) {
     He = harfle(heroEski, heroEski.textContent.trim());
     He.box = heroEski; /* mask/filtre CSS ::after çizgisini de kapsasın */
-    if (!reduced) { heroBaslik.style.position = 'relative'; H.mur = document.createElement('div'); H.mur.className = 'kg-mur'; H.mur.setAttribute('aria-hidden', 'true'); H.mur.style.inset = '-30% -8%'; heroBaslik.appendChild(H.mur); }
+    if (!reduced) { heroBaslik.style.position = 'relative'; H.mur = document.createElement('div'); H.mur.className = 'kg-kop'; H.mur.setAttribute('aria-hidden', 'true'); heroBaslik.appendChild(H.mur); }
     heroYeni.style.opacity = '0';
     H.ready = false;
     var an = [];
@@ -541,12 +556,17 @@ export function initKagit(opts) {
   function kurEv() {
     C.ev = [
       { t: D + 100, f: function () { var m = merkez(); if (su) { su.ripple(m.x, m.y, 1); su.foam(m.r); } } },
+      { t: D + 450, f: function () { var m = merkez(); if (su) { var r = m.r, e = 10; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
+      { t: D + 900, f: function () { var m = merkez(); if (su) { var r = m.r, e = 22; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
+      { t: D + 1500, f: function () { var m = merkez(); if (su) { var r = m.r, e = 34; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
       { t: D + 300, f: function () { var m = merkez(); if (su) {
         /* hava kâğıdın kenarlarından kaçar: kabarcıklar çevrede, kâğıdın dışında */
         var r = m.r, pts = [[r.left, r.top + r.height * .3], [r.left, r.top + r.height * .75], [r.right, r.top + r.height * .2],
           [r.right, r.top + r.height * .6], [r.left + r.width * .3, r.bottom], [r.left + r.width * .7, r.bottom], [r.left + r.width * .5, r.top], [r.right, r.bottom - 6]];
-        pts.forEach(function (q, i) { su.bubbles(q[0] + (q[0] <= r.left ? -14 : q[0] >= r.right ? 14 : 0), q[1] + (q[1] >= r.bottom ? 14 : q[1] <= r.top ? -14 : 0), { count: i % 2 ? 1 : 2, radius: 16 }); });
+        pts.forEach(function (q, i) { su.bubbles(q[0] + (q[0] <= r.left ? -14 : q[0] >= r.right ? 14 : 0), q[1] + (q[1] >= r.bottom ? 14 : q[1] <= r.top ? -14 : 0), { count: i % 2 ? 4 : 6, radius: 46 }); });
       } } },
+      { t: D + 700, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 16, radius: Math.max(r.width, r.height) * .75 }); } } },
+      { t: D + 1600, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 14, radius: Math.max(r.width, r.height) * .85 }); } } },
       { t: D + 850, f: function () { liveYaz(C.k, true); } },
       { t: D + 1900, f: function () { var m = merkez(); if (su) su.ripple(m.x, m.y, .45); } },
       { t: D + 2800, f: function () { var m = merkez(); if (su) su.ripple(m.x, m.y, .3); } }
@@ -556,6 +576,7 @@ export function initKagit(opts) {
     C.k = k; C.t = 0; C.sw = false; C.g = 0; C.gy = null; C.started = true;
     C.first = (k === 0 && C.round === 0);
     kurEv();
+    kopukSifirla(Kop);
     var p = P[k];
     sayacYaz(k);
     if (eski) { Ce = harfle(eski, p[0]); eski.style.opacity = ''; }
@@ -586,10 +607,7 @@ export function initKagit(opts) {
     var s = a < 0 ? 0 : a < 1400 ? eIO(a / 1400) : a < 1800 ? 1 : a < 3000 ? 1 - eOut((a - 1800) / 1200) : 0;
     batir(specSh, s, vt);
     coz(Ce, a >= 850 ? 1 : 0);
-    var gv = t < 900 ? 0 : a < 1500 ? seg(t, 900, 1500) : 1 - seg(a, 1500, 2100);
-    var kl = a < 0 ? seg(t, 1500, D) : a < 1400 ? 1 : 1 - seg(a, 1400, 1800);
-    var mr = a < 500 ? 0 : a < 1100 ? .95 * seg(a, 500, 800) : .95 * (1 - seg(a, 1100, 1900));
-    ahtapotCiz(Aht, gv, kl, mr, vt, s);
+    kopukCiz(Kop, a, vt);
     if (C.sw) {
       var bp = a >= 850 ? 1 : 0;
       if (yeni) belir(yeni, C.gy, bp);
@@ -659,7 +677,7 @@ export function initKagit(opts) {
   function git(k) {
     if (!spec) return;
     H.done = true; if (He) renderHero(H.dur);
-    batir(specSh, 0, vt); ahtapotCiz(Aht, 0, 0, 0);
+    batir(specSh, 0, vt); kopukSifirla(Kop);
     C.round = Math.max(C.round, 1); C.manual = false;
     begin((k + P.length) % P.length);
     renderKart(0, vt); basla();

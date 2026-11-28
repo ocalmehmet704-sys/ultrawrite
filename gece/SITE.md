@@ -77,3 +77,6 @@ Kalan sorunlar:
 - Su altı kısmı (`.kg-lo`) su rengine boyanır ve alttan soluklaşır; kâğıdın üstündeki kısım (`.kg-hi`) canlı kalır. Gövde derinde, 3px bulanık, 3 görünüm arasında yavaşça geçer.
 - Reduced-motion'da hiç kurulmaz. Görseller `new Image` ile önden yüklenir; yüklenemezse gizlenir.
 - Test (Playwright, SwiftShader, 1440 açık/koyu, 390 açık/koyu): konsolda uygulama hatası yok, yatay taşma yok, "sonraki" çalışıyor, sekme gizle/göster sonrası kollar geri geliyor, reduced-motion'da `.kg-aht` yok. Kareler: `v7-anim-01..14.png`, ızgara `v7-anim-izgara.png`, mobil `v7-anim-izgara-mobil.png`.
+
+## Ahtapot kaldırıldı, yerine köpük
+- Ahtapot tamamen silindi (kod, `docs/img/`, v6/v7 görüntüleri, mürekkep bulutu `.kg-mur`). Kâğıt batarken yazı değişimi artık yoğun köpükle gizlenir: `docs/js/kagit.js` içinde `kopukKur/kopukCiz` (tek `<canvas>`, kâğıttan %13 taşar, kabarcık sprite'ları, kenardan ortaya belirir, 850'de örter, 850-1400 kabarır ve patlar, çıkışta kenara akıp söner). Hareket azaltmada kurulmaz. Sahnedeki köpük (`su.js foam`) kalınlaştı: 6 yuva, 3,8 sn, geniş bant, daha çok kabarcık. Hero başlığındaki örtü (`.kg-kop`) köpük renginde.
