@@ -30,12 +30,12 @@ export function initMarti(opts = {}) {
   const kusKat = doc.createElementNS(NS, 'g');
   svg.appendChild(golgeKat); svg.appendChild(kusKat);
 
-  const SAYI = innerWidth < 760 ? 2 : 3;
+  const SAYI = innerWidth < 760 ? 1 : 2;
   const kuslar = [];
   for (let i = 0; i < SAYI; i++) {
     const k = martiSvg(false), gl = martiSvg(true);
     kusKat.appendChild(k); golgeKat.appendChild(gl);
-    kuslar.push({ k, gl, faz: Math.random() * 1000, hiz: 0.028 + Math.random() * 0.018, olcek: 0.95 + Math.random() * 0.4, yon: i % 2 ? -1 : 1, y0: 0.15 + 0.6 * Math.random(), salin: Math.random() * 6 });
+    kuslar.push({ k, gl, faz: Math.random() * 1000, hiz: 0.028 + Math.random() * 0.018, olcek: 0.95 + Math.random() * 0.4, yon: i % 2 ? -1 : 1, y0: (Math.random() < 0.5 ? 0.08 + 0.18 * Math.random() : 0.72 + 0.18 * Math.random()), salin: Math.random() * 6 });
   }
   const gece = () => doc.documentElement.dataset.theme === 'dark' ||
     (!doc.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
