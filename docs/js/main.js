@@ -96,7 +96,14 @@ async function basla() {
   }
   if (!api) { if (kullanilan !== 'yedek') { if (gl2) tazeCanvas(); await yedegeGec(); } }
   else {
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); yedegeGec(); });
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      try { if (api && api.pause) api.pause(); } catch (x) {}
+      if (kullanilan !== 'yedek') yedegeGec().catch(() => {});
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      try { if (api && api.resume && !doc.hidden) api.resume(); } catch (x) {}
+    });
     if (reduced) { try { api.renderStill(); } catch (e) {} }
   }
 
