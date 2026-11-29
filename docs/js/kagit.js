@@ -189,8 +189,7 @@ function belir(el, G, p) {
 }
 
 /* ---------- köpük ----------
-   Kâğıdın üstüne çıkan yoğun köpük: tek <canvas>, kâğıttan %13 taşar, tıklamayı geçirir. Her kabarcık a (ms, dalma başından) için saf fonksiyon:
-   kenardan ortaya doğru belirir (400-850), yazıyı örter; 850-1400 kabarır, patlar, yarıklar açılır; 1450-3000 kenara akıp söner. */
+   Kenar deniz köpüğü: yoğun sabun balonu çerçevesi yok. Yalnız kâğıt-su birleşiminde seyrek köpük; metni örtmez. */
 var KOP_TAS = .13;
 function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function kopukGurultu(x, y) { /* 0..1 yumuşak değer gürültüsü: patlama kümeleri */
@@ -211,7 +210,7 @@ function kopukSprite(koyu, v) {
   if (koyu) { gr.addColorStop(0, 'rgba(176,200,228,.94)'); gr.addColorStop(.7, 'rgba(128,158,198,.94)'); gr.addColorStop(1, 'rgba(96,128,176,.96)'); }
   else { gr.addColorStop(0, 'rgba(255,255,255,.97)'); gr.addColorStop(.7, 'rgba(236,246,252,.96)'); gr.addColorStop(1, 'rgba(206,228,244,.97)'); }
   g.beginPath(); g.arc(m, m, r, 0, 6.2832); g.fillStyle = gr; g.fill();
-  g.lineWidth = 3.2; g.strokeStyle = koyu ? 'rgba(104,150,214,.85)' : 'rgba(150,200,236,.9)'; g.stroke();
+  /* kenar çizgisi yok: deniz köpüğü çizgisiz */
   var hx = m - r * (.34 + .08 * v), hy = m - r * (.38 - .06 * v);
   g.beginPath(); g.arc(hx, hy, Math.max(3, r * (.17 + .03 * v)), 0, 6.2832);
   g.fillStyle = koyu ? 'rgba(240,248,255,.85)' : 'rgba(255,255,255,1)'; g.fill();
@@ -224,7 +223,7 @@ function kopukKur(spec) {
   if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
   var cv = document.createElement('canvas');
   cv.className = 'kg-kopuk'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:absolute;pointer-events:none;z-index:4;display:none;translate:0 0 3px';
+  cv.style.cssText = 'position:absolute;pointer-events:none;z-index:1;display:none;overflow:visible';
   par.appendChild(cv);
   return { cv: cv, g: cv.getContext('2d'), spec: spec, par: par, on: false, W: 0, H: 0, b: null, spr: null, koyu: null };
 }
@@ -247,16 +246,18 @@ function kopukUret(K, W, H) {
       yuk: .004 + rn * .008, hr: Math.atan2(dy, dx), halka: r > 5 && rn2 > .55
     };
   }
-  /* 1. kat: tabaka, her yeri örter. 2. kat: büyük ve küçük kabarcıklar doku verir */
-  for (var gy = -cell; gy < H + cell; gy += cell) for (var gx = -cell; gx < W + cell; gx += cell) {
-    var qx = gx + kopukRnd(gx * .37 + gy * .11) * cell, qy = gy + kopukRnd(gy * .53 + gx * .07) * cell;
-    if (qx < 0 || qy < 0 || qx > W || qy > H) continue;
-    ekle(qx, qy, Math.min(14, cell * (.88 + .3 * kopukRnd(qx + qy * 3.1))), 1);
-  }
-  var m2 = Math.min(2000, Math.floor(area / 160));
+  /* Yoğun tabaka kaldırıldı: yalnız kenar köpüğü (aşağıda). Metni örten sabun balonu yok. */
+  var m2 = Math.min(80, Math.floor(area / 4000));
   for (i = 0; i < m2; i++) {
-    var q = kopukRnd(i * 2.3 + .5), rr = 2 + 12 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.6);
-    ekle(kopukRnd(i * 6.7 + 3) * W, kopukRnd(i * 9.1 + 7) * H, rr, 2);
+    /* seyrek, yalnız kenara yakın */
+    var side = kopukRnd(i * 1.1 + 2), u = kopukRnd(i * 3.3);
+    var qx, qy;
+    if (side < .25) { qx = u * W; qy = ay * (.2 + .7 * kopukRnd(i)); }
+    else if (side < .5) { qx = W - ax * (.2 + .7 * kopukRnd(i)); qy = u * H; }
+    else if (side < .75) { qx = u * W; qy = H - ay * (.2 + .7 * kopukRnd(i)); }
+    else { qx = ax * (.2 + .7 * kopukRnd(i)); qy = u * H; }
+    var rr = 4 + 10 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.4);
+    ekle(qx, qy, rr, 2);
   }
   /* kenar çevresi: kâğıdın dışında bol kümelenme */
   var m3 = Math.min(500, Math.floor(area / 600));
