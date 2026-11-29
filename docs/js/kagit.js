@@ -297,7 +297,7 @@ function kopukSifirla(K) {
 function kopukCiz(K, s, vt) {
   if (!K) return 0;
   if (s < 0.02) { kopukSifirla(K); return 0; }
-  var cover = s < 0.62 ? (s / 0.62) : (s < 0.82 ? 1 : Math.max(0, (1 - s) / 0.18));
+  var cover = s < 0.70 ? (s / 0.70) : (s < 0.88 ? 1 : Math.max(0, (1 - s) / 0.12));
   cover = cover * cover * (3 - 2 * cover);
   K.cover = cover;
   if (cover < 0.02) { kopukSifirla(K); return 0; }
@@ -317,8 +317,8 @@ function kopukCiz(K, s, vt) {
     local = local * local * (3 - 2 * local);
     var al = local * (o.edge ? 0.85 : 0.95);
     if (al < 0.03) continue;
-    var x = o.x + Math.sin((vt || 0) * 0.0025 * o.w + o.ph) * (1.2 + 2 * local);
-    var y = o.y + Math.cos((vt || 0) * 0.002 * o.w + o.ph) * (1 + 1.5 * local);
+    var x = o.x + Math.sin((vt || 0) * 0.0012 * o.w + o.ph) * (1.2 + 2 * local);
+    var y = o.y + Math.cos((vt || 0) * 0.001 * o.w + o.ph) * (1 + 1.5 * local);
     if (s > 0.7) {
       var flee = (s - 0.7) / 0.3;
       x += Math.cos(o.hr) * flee * 18 * o.dn;
@@ -546,7 +546,7 @@ export function initKagit(opts) {
 
   var T0 = 1500, DS = 800, D = T0 + DS;
   var C = {
-    k: 0, t: 0, dur: D + 5200 + 3500, hold: false, round: 0, first: true, started: false, manual: false,
+    k: 0, t: 0, dur: D + 10500 + 4000, hold: false, round: 0, first: true, started: false, manual: false,
     sw: false, g: 0, gy: null, seen: true, ev: []
   };
   var Ce = null, curRect = null;
@@ -602,7 +602,7 @@ export function initKagit(opts) {
     yaz(Ce, C.first ? 1 : seg(t, 400, 1100));
     if (t >= T0 && !C.g) { geoY(Ce); C.gy = yeni ? geoEl(yeni) : null; C.g = 1; }
     cizgi(Ce, seg(t, T0, D));
-    var s = a < 0 ? 0 : a < 2400 ? eIO(a / 2400) : a < 3400 ? 1 : a < 5200 ? 1 - eOut((a - 3400) / 1800) : 0;
+    var s = a < 0 ? 0 : a < 5500 ? eIO(a / 5500) : a < 7200 ? 1 : a < 10500 ? 1 - eOut((a - 7200) / 3300) : 0;
     batir(specSh, s, vt);
     var cover = kopukCiz(Kop, s, vt);
     var locked = cover > 0.42;
