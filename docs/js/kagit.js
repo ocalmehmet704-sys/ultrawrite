@@ -583,9 +583,9 @@ export function initKagit(opts) {
     sayacYaz(k);
     if (eski) { Ce = harfle(eski, p[0]); eski.style.opacity = ''; }
     if (C.first) {
+      /* yeni hazır ama gizli; kilit (cover) gelince C.sw açılır */
       if (yeni) { yeni.textContent = p[1]; yeni.style.opacity = '0'; mask(yeni, ''); }
       if (not) { not.textContent = p[2]; not.style.opacity = '0'; }
-      C.sw = true;
     }
     liveYaz(k, false);
   }
@@ -613,13 +613,18 @@ export function initKagit(opts) {
     }
     if (C.sw) {
       coz(Ce, 1);
+      if (Ce && Ce.box) { Ce.box.style.opacity = '0'; Ce.box.style.visibility = 'hidden'; }
       var bp = cover < 0.35 ? (1 - Math.min(1, cover / 0.35)) : 0;
       if (cover < 0.04) bp = 1;
-      if (yeni) belir(yeni, C.gy, bp);
+      if (yeni) {
+        yeni.style.visibility = '';
+        belir(yeni, C.gy, bp);
+      }
       if (not) not.style.opacity = bp <= 0 ? '0' : bp >= 1 ? '' : bp.toFixed(3);
     } else {
       coz(Ce, 0);
-      if (yeni) { yeni.style.opacity = '0'; mask(yeni, ''); }
+      if (Ce && Ce.box) { Ce.box.style.opacity = ''; Ce.box.style.visibility = ''; }
+      if (yeni) { yeni.style.opacity = '0'; yeni.style.visibility = 'hidden'; mask(yeni, ''); }
       if (not && !(t < 400)) not.style.opacity = '0';
     }
   }
