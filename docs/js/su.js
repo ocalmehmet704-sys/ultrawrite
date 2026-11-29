@@ -341,7 +341,7 @@ export async function initSu(canvas, opts) {
     if (!running) return;
     let dt = (ms - lastMs) / 1000;
     lastMs = ms;
-    if (dt > 0.1) dt = 0.1;
+    if (dt > 0.05) dt = 0.05;
     if (dt < 0) dt = 0;
     tNow += dt;
     const nv = uniforms.uNight.value;
@@ -372,11 +372,13 @@ export async function initSu(canvas, opts) {
     if (!running) draw();
   }
   function onLost(e) { e.preventDefault(); stop(); }
+  function onRestored() { if (!userPaused && !document.hidden && !destroyed) { lastMs = performance.now(); start(); } }
 
   resize();
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
 
   // Ilk kare: derleme hatasi varsa reddet (main.js yedege gecer).
   try {
@@ -428,7 +430,12 @@ export async function initSu(canvas, opts) {
       if (!running) draw();
     },
     pause() { userPaused = true; stop(); },
-    resume() { userPaused = false; if (!document.hidden) start(); },
+    resume() {
+      userPaused = false;
+      if (document.hidden || destroyed) return;
+      lastMs = performance.now();
+      start();
+    },
     renderStill() { uniforms.uNight.value = nightTarget; draw(); },
     depthAt(x, y) { return baseDepth(x, y + scrollY * PARALLAX); },
     destroy() {
@@ -437,6 +444,7 @@ export async function initSu(canvas, opts) {
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       geometry.dispose(); material.dispose(); renderer.dispose();
     }
   };
