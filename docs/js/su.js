@@ -5,7 +5,7 @@
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const PARALLAX = 0.67;
 const MAX_RIPPLE = 8, MAX_BUBBLE = 64, MAX_FOAM = 6;
-const FOAM_LIFE = 3.8;
+const FOAM_LIFE = 5.5;
 
 // Dipin yumusak derinlik alani (0 sig, 1 derin). Shader ile ayni formul: depthAt buradan okur.
 function baseDepth(x, y) {
@@ -235,7 +235,7 @@ void main() {
     float cells = smoothstep(0.42, 0.62, vnoise(p * 0.21 + 7.0 + age * 0.25)) * (0.55 + 0.45 * n2);
     float dots = step(0.62, h21(floor(p / 2.6) + 5.0)) * band * smoothstep(0.25, 0.6, n2);
     float fo = clamp(line * 1.0 + band * cells * 0.75 + dots * 0.85, 0.0, 1.0) * env;
-    col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.9);
+    col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.42);
   }
 
   // Gunes / ay yansimasi: daha genis, dalgayla kirilan parlak disk + uzun yansima
