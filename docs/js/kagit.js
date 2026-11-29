@@ -190,7 +190,7 @@ function belir(el, G, p) {
 
 /* ---------- köpük ----------
    Kenar deniz köpüğü: yoğun sabun balonu çerçevesi yok. Yalnız kâğıt-su birleşiminde seyrek köpük; metni örtmez. */
-var KOP_TAS = .13;
+var KOP_TAS = .42;
 function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function kopukGurultu(x, y) { /* 0..1 yumuşak değer gürültüsü: patlama kümeleri */
   var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
@@ -218,14 +218,13 @@ function kopukSprite(koyu, v) {
   return c;
 }
 function kopukKur(spec) {
-  var par = spec.parentNode;
-  if (!par) return null;
-  if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+  if (!spec) return null;
   var cv = document.createElement('canvas');
   cv.className = 'kg-kopuk'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:absolute;pointer-events:none;z-index:1;display:none;overflow:visible';
-  par.appendChild(cv);
-  return { cv: cv, g: cv.getContext('2d'), spec: spec, par: par, on: false, W: 0, H: 0, b: null, spr: null, koyu: null };
+  /* fixed + body: ust kutunun overflow'u kesmesin; z-index metnin ustunde kilitleme icin */
+  cv.style.cssText = 'position:fixed;pointer-events:none;z-index:6;display:none;overflow:visible;left:0;top:0';
+  document.body.appendChild(cv);
+  return { cv: cv, g: cv.getContext('2d'), spec: spec, par: document.body, on: false, W: 0, H: 0, b: null, spr: null, koyu: null };
 }
 function kopukUret(K, W, H) {
   var px = KOP_TAS / (1 + 2 * KOP_TAS);
@@ -247,19 +246,29 @@ function kopukUret(K, W, H) {
     };
   }
   /* Yoğun tabaka kaldırıldı: yalnız kenar köpüğü (aşağıda). Metni örten sabun balonu yok. */
-  var m2 = Math.min(80, Math.floor(area / 4000));
+  /* Ortayi orter: yazi degisimini kilitler (soft kopuk, sabun balonu degil) */
+  var cell = Math.max(14, Math.sqrt(area / 900));
+  for (var gy = ay * 0.15; gy < H - ay * 0.15; gy += cell) {
+    for (var gx = ax * 0.15; gx < W - ax * 0.15; gx += cell) {
+      var qx = gx + (kopukRnd(gx * .37 + gy * .11) - .5) * cell * 0.9;
+      var qy = gy + (kopukRnd(gy * .53 + gx * .07) - .5) * cell * 0.9;
+      var rr = cell * (0.55 + 0.45 * kopukRnd(qx + qy * 2.1));
+      ekle(qx, qy, Math.min(22, rr), 1);
+    }
+  }
+  /* Kenar bandi: cizgiyi asan kopuk, kesilmesin diye tasma alanina da yaz */
+  var m2 = Math.min(180, Math.floor(area / 900));
   for (i = 0; i < m2; i++) {
-    /* seyrek, yalnız kenara yakın */
     var side = kopukRnd(i * 1.1 + 2), u = kopukRnd(i * 3.3);
     var qx, qy;
-    if (side < .25) { qx = u * W; qy = ay * (.2 + .7 * kopukRnd(i)); }
-    else if (side < .5) { qx = W - ax * (.2 + .7 * kopukRnd(i)); qy = u * H; }
-    else if (side < .75) { qx = u * W; qy = H - ay * (.2 + .7 * kopukRnd(i)); }
-    else { qx = ax * (.2 + .7 * kopukRnd(i)); qy = u * H; }
-    var rr = 4 + 10 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.4);
+    if (side < .25) { qx = u * W; qy = ay * (0.05 + 1.2 * kopukRnd(i)); }
+    else if (side < .5) { qx = W - ax * (0.05 + 1.2 * kopukRnd(i)); qy = u * H; }
+    else if (side < .75) { qx = u * W; qy = H - ay * (0.05 + 1.2 * kopukRnd(i)); }
+    else { qx = ax * (0.05 + 1.2 * kopukRnd(i)); qy = u * H; }
+    var rr = 6 + 14 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.3);
     ekle(qx, qy, rr, 2);
   }
-  /* kenar çevresi: kâğıdın dışında bol kümelenme */
+/* kenar çevresi: kâğıdın dışında bol kümelenme */
   var m3 = Math.min(500, Math.floor(area / 600));
   for (i = 0; i < m3; i++) {
     var side = kopukRnd(i * 1.3 + 4), tx, ty;
@@ -273,10 +282,12 @@ function kopukUret(K, W, H) {
   return b;
 }
 function kopukOlc(K) {
-  var sp = K.spec, W0 = sp.offsetWidth, H0 = sp.offsetHeight;
+  var sp = K.spec, r = sp.getBoundingClientRect();
+  var W0 = r.width, H0 = r.height;
   var gw = Math.round(W0 * (1 + 2 * KOP_TAS)), gh = Math.round(H0 * (1 + 2 * KOP_TAS));
   var cs = K.cv.style;
-  cs.left = (sp.offsetLeft - W0 * KOP_TAS).toFixed(1) + 'px'; cs.top = (sp.offsetTop - H0 * KOP_TAS).toFixed(1) + 'px';
+  cs.left = (r.left - W0 * KOP_TAS).toFixed(1) + 'px';
+  cs.top = (r.top - H0 * KOP_TAS).toFixed(1) + 'px';
   cs.width = gw + 'px'; cs.height = gh + 'px';
   if (gw === K.W && gh === K.H && K.b) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
