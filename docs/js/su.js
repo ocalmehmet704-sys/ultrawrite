@@ -92,8 +92,8 @@ void main() {
 
   // Yuzey dalgalari dibi hafifce kirar (normal haritasi gibi)
   vec2 off = vec2(
-    sin(ps.x * 0.021 + ps.y * 0.013 + t * 0.8) + sin(ps.y * 0.034 - t * 0.6 + 1.7),
-    cos(ps.x * 0.017 - ps.y * 0.026 - t * 0.7) + cos(ps.x * 0.040 + t * 0.5)) * 0.9;
+    sin(ps.x * 0.018 + ps.y * 0.012 + t * 1.15) * 1.6 + sin(ps.y * 0.028 - t * 0.85 + 1.7) * 1.2 + sin(ps.x * 0.041 + t * 0.55) * 0.7,
+    cos(ps.x * 0.015 - ps.y * 0.024 - t * 0.95) * 1.5 + cos(ps.x * 0.036 + t * 0.65) * 1.1 + cos(ps.y * 0.033 - t * 0.4) * 0.6);
   vec3 hl = vec3(0.0);
   float hlAmt = 0.0;
 
@@ -163,9 +163,9 @@ void main() {
   vec3 col = ramp(0.16 + 0.84 * depth, uNight) * shade;
 
   // Kostik agi
-  float cc = caustic(b / 470.0, t * 0.11 + 4.0);
-  vec3 cDay = vec3(0.60, 0.98, 0.88) * 0.2;
-  vec3 cNgt = vec3(0.50, 0.66, 1.00) * 0.09;
+  float cc = caustic(b / 470.0, t * 0.18 + 4.0);
+  vec3 cDay = vec3(0.70, 1.0, 0.90) * 0.38;
+  vec3 cNgt = vec3(0.55, 0.72, 1.00) * 0.16;
   col += cc * mix(cDay, cNgt, uNight) * (1.15 - 0.55 * depth);
 
   // Halka parlamasi
@@ -238,18 +238,22 @@ void main() {
     col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.9);
   }
 
-  // Gunes / ay yansimasi: yuzeyde kucuk, dalgayla kirilan parilti
+  // Gunes / ay yansimasi: daha genis, dalgayla kirilan parlak disk + uzun yansima
   {
     vec2 sp = gl_FragCoord.xy / uDpr;
     sp.y = uCss.y - sp.y;
-    vec2 gc = vec2(uCss.x * 0.80, uCss.y * 0.20);
-    float wob = vnoise(sp * 0.035 + vec2(t * 0.6, t * 0.4)) - 0.5;
-    vec2 dd = (sp - gc) / vec2(1.0, 1.35);
-    float rr = mix(70.0, 46.0, uNight);
-    float dist = length(dd) + wob * 26.0;
+    vec2 gc = vec2(uCss.x * 0.78, uCss.y * 0.16);
+    float wob = vnoise(sp * 0.028 + vec2(t * 0.75, t * 0.5)) - 0.5;
+    float wob2 = vnoise(sp * 0.06 + vec2(-t * 0.4, t * 0.55)) - 0.5;
+    vec2 dd = (sp - gc) / vec2(1.0, 1.25);
+    float rr = mix(110.0, 70.0, uNight);
+    float dist = length(dd) + wob * 34.0 + wob2 * 12.0;
     float core = exp(-pow(dist / rr, 2.0));
-    float gl = core * mix(0.30, 0.22, uNight);
-    col += gl * mix(vec3(1.0, 0.97, 0.85), vec3(0.78, 0.86, 1.0) * 0.75, uNight);
+    float soft = exp(-pow(dist / (rr * 1.85), 2.0));
+    // uzun dikey yansima seridi (gunes izi)
+    float trail = exp(-pow(dd.x / (rr * 0.22), 2.0)) * smoothstep(rr * 2.8, -rr * 0.2, dd.y) * mix(0.55, 0.3, uNight);
+    float gl = core * mix(0.55, 0.32, uNight) + soft * mix(0.18, 0.1, uNight) + trail * 0.35;
+    col += gl * mix(vec3(1.0, 0.96, 0.78), vec3(0.82, 0.90, 1.0) * 0.7, uNight);
   }
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
