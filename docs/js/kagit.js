@@ -189,10 +189,12 @@ function belir(el, G, p) {
 }
 
 /* ---------- köpük ----------
-   Kenar deniz köpüğü: yoğun sabun balonu çerçevesi yok. Yalnız kâğıt-su birleşiminde seyrek köpük; metni örtmez. */
-var KOP_TAS = .42;
+   Dalma yüzdesi (s: 0..1) köpüğü doğurur. Zaman çizelgesi yok.
+   s yükseldikçe kenardan ortaya doğru örtü artar; s düşünce çözülür.
+   Yazı, örtü eşiğinin üstünde kilitli; eşiğin altında serbest. */
+var KOP_TAS = .36;
 function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-function kopukGurultu(x, y) { /* 0..1 yumuşak değer gürültüsü: patlama kümeleri */
+function kopukGurultu(x, y) {
   var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
   var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
   var h = function (i, j) { return kopukRnd(i * 7.13 + j * 91.7 + 3.3); };
@@ -203,87 +205,74 @@ function kopukKoyu() {
   if (t) return t === 'dark';
   return !!(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
 }
-function kopukSprite(koyu, v) {
-  var S = 64, c = document.createElement('canvas'); c.width = c.height = S;
-  var g = c.getContext('2d'), m = S / 2, r = m - 3;
-  var gr = g.createRadialGradient(m - r * .25, m - r * .3, r * .1, m, m, r);
-  if (koyu) { gr.addColorStop(0, 'rgba(176,200,228,.94)'); gr.addColorStop(.7, 'rgba(128,158,198,.94)'); gr.addColorStop(1, 'rgba(96,128,176,.96)'); }
-  else { gr.addColorStop(0, 'rgba(255,255,255,.97)'); gr.addColorStop(.7, 'rgba(236,246,252,.96)'); gr.addColorStop(1, 'rgba(206,228,244,.97)'); }
-  g.beginPath(); g.arc(m, m, r, 0, 6.2832); g.fillStyle = gr; g.fill();
-  /* kenar çizgisi yok: deniz köpüğü çizgisiz */
-  var hx = m - r * (.34 + .08 * v), hy = m - r * (.38 - .06 * v);
-  g.beginPath(); g.arc(hx, hy, Math.max(3, r * (.17 + .03 * v)), 0, 6.2832);
-  g.fillStyle = koyu ? 'rgba(240,248,255,.85)' : 'rgba(255,255,255,1)'; g.fill();
-  g.beginPath(); g.arc(m + r * .3, m + r * .36, r * .09, 0, 6.2832); g.fillStyle = koyu ? 'rgba(170,204,244,.5)' : 'rgba(170,214,244,.7)'; g.fill();
+function kopukSprite(koyu) {
+  var S = 48, c = document.createElement('canvas'); c.width = c.height = S;
+  var g = c.getContext('2d'), m = S / 2, i;
+  for (i = 0; i < 5; i++) {
+    var ang = i * 1.2566, rx = 10 + (i % 3) * 3, ry = 7 + ((i + 1) % 3) * 2.5;
+    var ox = Math.cos(ang) * 4, oy = Math.sin(ang) * 3;
+    var gr = g.createRadialGradient(m + ox - 2, m + oy - 2, 1, m + ox, m + oy, Math.max(rx, ry));
+    if (koyu) {
+      gr.addColorStop(0, 'rgba(200,220,240,.55)');
+      gr.addColorStop(.55, 'rgba(150,180,210,.32)');
+      gr.addColorStop(1, 'rgba(120,150,180,0)');
+    } else {
+      gr.addColorStop(0, 'rgba(255,255,255,.72)');
+      gr.addColorStop(.5, 'rgba(240,248,255,.38)');
+      gr.addColorStop(1, 'rgba(220,235,245,0)');
+    }
+    g.beginPath();
+    g.ellipse(m + ox, m + oy, rx, ry, ang * .3, 0, 6.2832);
+    g.fillStyle = gr; g.fill();
+  }
   return c;
 }
 function kopukKur(spec) {
   if (!spec) return null;
   var cv = document.createElement('canvas');
   cv.className = 'kg-kopuk'; cv.setAttribute('aria-hidden', 'true');
-  /* fixed + body: ust kutunun overflow'u kesmesin; z-index metnin ustunde kilitleme icin */
-  cv.style.cssText = 'position:fixed;pointer-events:none;z-index:6;display:none;overflow:visible;left:0;top:0';
+  cv.style.cssText = 'position:fixed;pointer-events:none;z-index:6;display:none;left:0;top:0';
   document.body.appendChild(cv);
-  return { cv: cv, g: cv.getContext('2d'), spec: spec, par: document.body, on: false, W: 0, H: 0, b: null, spr: null, koyu: null };
+  return { cv: cv, g: cv.getContext('2d'), spec: spec, on: false, W: 0, H: 0, b: null, spr: null, koyu: null, cover: 0 };
 }
 function kopukUret(K, W, H) {
   var px = KOP_TAS / (1 + 2 * KOP_TAS);
-  var ax = W * px, ay = H * px, pw = W - 2 * ax, ph = H - 2 * ay; /* kâğıt dikdörtgeni, tuval içinde */
-  var area = W * H, cell = Math.max(9, Math.sqrt(area / 2300)), b = [], i, n = 0;
-  function ekle(x, y, r, kat) {
-    var dx = (x / W - .5) * 2, dy = (y / H - .5) * 2, dn = Math.min(1.4, Math.sqrt(dx * dx + dy * dy));
-    var rn = kopukRnd(n * 1.7 + 5), rn2 = kopukRnd(n * 3.1 + 9), rn3 = kopukRnd(n * 5.3 + 2);
-    var nz = kopukGurultu(x / 70, y / 70) * .65 + kopukGurultu(x / 23 + 9, y / 23) * .35; /* küme: yarıklar bir yerde birleşir */
-    var tin = 400 + (1 - Math.min(1, dn)) * 250 + rn * 60 + (kat === 2 ? 40 : 0);
-    var ic = x > ax && x < W - ax && y > ay && y < H - ay;
-    var tp = 900 + nz * 520 + rn2 * 120;           /* patlama */
-    var kal = rn3 < (ic ? .07 : .55 + .35 * Math.min(1, dn - .5));  /* kalanlar kenara akar */
-    if (kal) tp = ic ? 1500 + rn2 * 600 : 1700 + rn2 * 1250;
-    if (kat === 2) tp += 120;
+  var ax = W * px, ay = H * px;
+  var b = [], n = 0, i;
+  function ekle(x, y, r, edge) {
+    var rn = kopukRnd(n * 1.7 + 5), rn2 = kopukRnd(n * 3.1 + 9);
+    var dx = (x / W - .5) * 2, dy = (y / H - .5) * 2;
+    var dn = Math.min(1, Math.sqrt(dx * dx + dy * dy));
     b[n++] = {
-      x: x, y: y, r: r, tin: tin, tp: tp, kal: kal, dn: dn, ph: rn * 40, w: .8 + rn2 * 1.4, v: (rn3 * 3) | 0,
-      yuk: .004 + rn * .008, hr: Math.atan2(dy, dx), halka: r > 5 && rn2 > .55
+      x: x, y: y, r: r,
+      need: edge ? (0.05 + 0.25 * (1 - dn) + rn * 0.08) : (0.35 + 0.45 * (1 - dn) + rn * 0.1),
+      ph: rn * 40, w: .7 + rn2 * 1.3, v: 0,
+      hr: Math.atan2(dy, dx), dn: dn, edge: edge
     };
   }
-  /* Yoğun tabaka kaldırıldı: yalnız kenar köpüğü (aşağıda). Metni örten sabun balonu yok. */
-  /* Ortayi orter: yazi degisimini kilitler (soft kopuk, sabun balonu degil) */
-  var cell = Math.max(14, Math.sqrt(area / 900));
-  for (var gy = ay * 0.15; gy < H - ay * 0.15; gy += cell) {
-    for (var gx = ax * 0.15; gx < W - ax * 0.15; gx += cell) {
-      var qx = gx + (kopukRnd(gx * .37 + gy * .11) - .5) * cell * 0.9;
-      var qy = gy + (kopukRnd(gy * .53 + gx * .07) - .5) * cell * 0.9;
-      var rr = cell * (0.55 + 0.45 * kopukRnd(qx + qy * 2.1));
-      ekle(qx, qy, Math.min(22, rr), 1);
+  var mE = Math.min(140, Math.floor((W + H) / 6));
+  for (i = 0; i < mE; i++) {
+    var side = kopukRnd(i * 1.3 + 4), u = kopukRnd(i * 2.9 + 1), x, y;
+    if (side < .25) { x = u * W; y = ay * (0.1 + 1.1 * kopukRnd(i + 3)); }
+    else if (side < .5) { x = W - ax * (0.1 + 1.1 * kopukRnd(i + 3)); y = u * H; }
+    else if (side < .75) { x = u * W; y = H - ay * (0.1 + 1.1 * kopukRnd(i + 3)); }
+    else { x = ax * (0.1 + 1.1 * kopukRnd(i + 3)); y = u * H; }
+    ekle(x, y, 5 + 12 * Math.pow(kopukRnd(i * 5.7), 1.2), 1);
+  }
+  var cell = Math.max(16, Math.sqrt(W * H / 700));
+  for (var gy = ay * .2; gy < H - ay * .2; gy += cell) {
+    for (var gx = ax * .2; gx < W - ax * .2; gx += cell) {
+      var qx = gx + (kopukRnd(gx * .4 + gy) - .5) * cell * .85;
+      var qy = gy + (kopukRnd(gy * .5 + gx) - .5) * cell * .85;
+      ekle(qx, qy, cell * (0.45 + 0.4 * kopukRnd(qx + qy)), 0);
     }
   }
-  /* Kenar bandi: cizgiyi asan kopuk, kesilmesin diye tasma alanina da yaz */
-  var m2 = Math.min(180, Math.floor(area / 900));
-  for (i = 0; i < m2; i++) {
-    var side = kopukRnd(i * 1.1 + 2), u = kopukRnd(i * 3.3);
-    var qx, qy;
-    if (side < .25) { qx = u * W; qy = ay * (0.05 + 1.2 * kopukRnd(i)); }
-    else if (side < .5) { qx = W - ax * (0.05 + 1.2 * kopukRnd(i)); qy = u * H; }
-    else if (side < .75) { qx = u * W; qy = H - ay * (0.05 + 1.2 * kopukRnd(i)); }
-    else { qx = ax * (0.05 + 1.2 * kopukRnd(i)); qy = u * H; }
-    var rr = 6 + 14 * Math.pow(kopukRnd(i * 4.1 + 1.2), 1.3);
-    ekle(qx, qy, rr, 2);
-  }
-/* kenar çevresi: kâğıdın dışında bol kümelenme */
-  var m3 = Math.min(500, Math.floor(area / 600));
-  for (i = 0; i < m3; i++) {
-    var side = kopukRnd(i * 1.3 + 4), tx, ty;
-    if (side < .5) { tx = kopukRnd(i * 2.9 + 1) * W; ty = (kopukRnd(i * 8.3) < .5 ? kopukRnd(i * 3.3) * ay : H - kopukRnd(i * 3.3) * ay); }
-    else { ty = kopukRnd(i * 2.9 + 1) * H; tx = (kopukRnd(i * 8.3) < .5 ? kopukRnd(i * 3.3) * ax : W - kopukRnd(i * 3.3) * ax); }
-    ekle(tx, ty, 3 + 11 * Math.pow(kopukRnd(i * 5.7), 1.4), 2);
-    b[n - 1].kal = true; b[n - 1].tp = 1900 + kopukRnd(i * 7.7) * 1000; b[n - 1].tin = 420 + kopukRnd(i * 3.7) * 300;
-  }
-  /* karıştır: sabit çizim sırası */
-  for (i = n - 1; i > 0; i--) { var j = Math.floor(kopukRnd(i * 1.91 + 17) * (i + 1)), t = b[i]; b[i] = b[j]; b[j] = t; }
   return b;
 }
 function kopukOlc(K) {
   var sp = K.spec, r = sp.getBoundingClientRect();
   var W0 = r.width, H0 = r.height;
+  if (W0 < 2 || H0 < 2) return;
   var gw = Math.round(W0 * (1 + 2 * KOP_TAS)), gh = Math.round(H0 * (1 + 2 * KOP_TAS));
   var cs = K.cv.style;
   cs.left = (r.left - W0 * KOP_TAS).toFixed(1) + 'px';
@@ -292,56 +281,57 @@ function kopukOlc(K) {
   if (gw === K.W && gh === K.H && K.b) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   K.dpr = dpr; K.W = gw; K.H = gh;
-  K.cv.width = Math.max(1, Math.round(gw * dpr)); K.cv.height = Math.max(1, Math.round(gh * dpr));
+  K.cv.width = Math.max(1, Math.round(gw * dpr));
+  K.cv.height = Math.max(1, Math.round(gh * dpr));
   K.b = kopukUret(K, gw, gh);
 }
 function kopukSifirla(K) {
   if (!K) return;
-  if (K.on) { K.on = false; K.cv.style.display = 'none'; K.g.setTransform(1, 0, 0, 1, 0, 0); K.g.clearRect(0, 0, K.cv.width, K.cv.height); }
+  K.cover = 0;
+  if (K.on) {
+    K.on = false; K.cv.style.display = 'none';
+    K.g.setTransform(1, 0, 0, 1, 0, 0);
+    K.g.clearRect(0, 0, K.cv.width, K.cv.height);
+  }
 }
-function kopukCiz(K, a, vt) {
-  if (!K) return;
-  if (a < 400 || a > 3100) { kopukSifirla(K); return; }
+function kopukCiz(K, s, vt) {
+  if (!K) return 0;
+  if (s < 0.02) { kopukSifirla(K); return 0; }
+  var cover = s < 0.55 ? (s / 0.55) : (s < 0.75 ? 1 : Math.max(0, (1 - s) / 0.25));
+  cover = cover * cover * (3 - 2 * cover);
+  K.cover = cover;
+  if (cover < 0.02) { kopukSifirla(K); return 0; }
   var koyu = kopukKoyu();
   if (!K.on) { K.on = true; K.cv.style.display = 'block'; }
   kopukOlc(K);
-  if (K.koyu !== koyu || !K.spr) { K.koyu = koyu; K.spr = [0, 1, 2].map(function (v) { return kopukSprite(koyu, v); }); }
-  var g = K.g, b = K.b, W = K.W, H = K.H, n = b.length, i, o, k = K.dpr;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, K.cv.width, K.cv.height);
-  g.setTransform(k, 0, 0, k, 0, 0);
-  var halkalar = [];
-  for (i = 0; i < n; i++) {
+  if (!K.spr || K.koyu !== koyu) { K.spr = kopukSprite(koyu); K.koyu = koyu; }
+  if (!K.b) return cover;
+  var g = K.g, b = K.b, dpr = K.dpr || 1, W = K.W, H = K.H, i, o;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, K.cv.width, K.cv.height);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (i = 0; i < b.length; i++) {
     o = b[i];
-    if (a < o.tin) continue;
-    var u = eOut(seg(a, o.tin, o.tin + 160)), r = o.r * (.3 + .7 * u), al = 1, x = o.x, y = o.y;
-    var son = o.kal && o.tp > 1700;
-    /* yavaş yükselme ve salınım */
-    var yas = a - o.tin;
-    x += Math.sin(a * .0032 * o.w + o.ph) * 1.5;
-    y += -yas * o.yuk * .6 + Math.cos(a * .0027 * o.w + o.ph) * 1.1;
-    if (a > o.tp - 280 && !son) r *= 1 + .38 * seg(a, o.tp - 280, o.tp);  /* kabarır */
-    if (son) {
-      /* kenarlara akıp dağılır; sönmeden önce küçülür */
-      var ak = seg(a, 1650, o.tp);
-      var hiz = (o.dn > .8 ? 44 : 70) * ak * ak * (.6 + o.w * .4);
-      x += Math.cos(o.hr) * hiz; y += Math.sin(o.hr) * hiz;
-      if (a > o.tp) { al = 1 - seg(a, o.tp, o.tp + 260); if (al <= 0) continue; }
-      r *= 1 - .45 * ak;
-    } else if (a > o.tp) {
-      if (a > o.tp + 230) continue;
-      if (o.halka) halkalar.push(x, y, o.r * (1.3 + 1.1 * seg(a, o.tp, o.tp + 230)), .8 * (1 - seg(a, o.tp, o.tp + 230)));
-      continue;
+    if (cover < o.need) continue;
+    var local = Math.min(1, (cover - o.need) / Math.max(0.12, 1 - o.need));
+    local = local * local * (3 - 2 * local);
+    var al = local * (o.edge ? 0.85 : 0.95);
+    if (al < 0.03) continue;
+    var x = o.x + Math.sin((vt || 0) * 0.0025 * o.w + o.ph) * (1.2 + 2 * local);
+    var y = o.y + Math.cos((vt || 0) * 0.002 * o.w + o.ph) * (1 + 1.5 * local);
+    if (s > 0.7) {
+      var flee = (s - 0.7) / 0.3;
+      x += Math.cos(o.hr) * flee * 18 * o.dn;
+      y += Math.sin(o.hr) * flee * 18 * o.dn;
+      al *= 1 - flee * 0.35;
     }
-    if (r < .6) continue;
+    var r = o.r * (0.4 + 0.6 * local);
+    if (r < 0.8) continue;
     g.globalAlpha = al;
-    g.drawImage(K.spr[o.v], x - r, y - r, r * 2, r * 2);
-  }
-  /* patlayanların bıraktığı ince halkalar */
-  g.lineWidth = 1; g.strokeStyle = koyu ? 'rgb(150,190,238)' : 'rgb(170,214,244)';
-  for (i = 0; i < halkalar.length; i += 4) {
-    g.globalAlpha = halkalar[i + 3]; g.beginPath(); g.arc(halkalar[i], halkalar[i + 1], halkalar[i + 2], 0, 6.2832); g.stroke();
+    g.drawImage(K.spr, x - r, y - r, r * 2, r * 2);
   }
   g.globalAlpha = 1;
+  return cover;
 }
 
 /* ---------- ana ---------- */
@@ -603,14 +593,10 @@ export function initKagit(opts) {
     if (!spec || !Ce) return;
     var k = C.k, p = P[k], a = t - D;
     if (!C.first) {
-      if (t < 400) {
+      if (t < 400 && !C.sw) {
         var f = (1 - seg(t, 0, 400)).toFixed(3);
         if (yeni) yeni.style.opacity = f;
         if (not) not.style.opacity = f;
-      } else if (!C.sw) {
-        C.sw = true;
-        if (yeni) { yeni.textContent = p[1]; yeni.style.opacity = '0'; mask(yeni, ''); }
-        if (not) { not.textContent = p[2]; not.style.opacity = '0'; }
       }
     }
     yaz(Ce, C.first ? 1 : seg(t, 400, 1100));
@@ -618,12 +604,19 @@ export function initKagit(opts) {
     cizgi(Ce, seg(t, T0, D));
     var s = a < 0 ? 0 : a < 1400 ? eIO(a / 1400) : a < 1800 ? 1 : a < 3000 ? 1 - eOut((a - 1800) / 1200) : 0;
     batir(specSh, s, vt);
-    coz(Ce, a >= 850 ? 1 : 0);
-    kopukCiz(Kop, a, vt);
+    var cover = kopukCiz(Kop, s, vt);
+    var locked = cover > 0.42;
+    if (locked && !C.sw) {
+      C.sw = true;
+      if (yeni) { yeni.textContent = p[1]; yeni.style.opacity = '0'; mask(yeni, ''); }
+      if (not) { not.textContent = p[2]; not.style.opacity = '0'; }
+    }
+    coz(Ce, locked || cover > 0.2 ? 1 : (a >= 850 ? 1 : 0));
     if (C.sw) {
-      var bp = a >= 850 ? 1 : 0;
+      var bp = cover < 0.38 ? (1 - Math.min(1, cover / 0.38)) : 0;
+      if (cover < 0.05) bp = 1;
       if (yeni) belir(yeni, C.gy, bp);
-      if (not) not.style.opacity = bp <= 0 ? '0' : bp >= 1 ? '' : eIO(bp).toFixed(3);
+      if (not) not.style.opacity = bp <= 0 ? '0' : bp >= 1 ? '' : bp.toFixed(3);
     }
   }
   function olaylar(S, t) {
