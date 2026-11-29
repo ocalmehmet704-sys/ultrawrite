@@ -557,18 +557,18 @@ export function initKagit(opts) {
   }
   function kurEv() {
     C.ev = [
-      { t: D + 100, f: function () { var m = merkez(); if (su) { su.ripple(m.x, m.y, 1); su.foam(m.r); } } },
-      { t: D + 450, f: function () { var m = merkez(); if (su) { var r = m.r, e = 10; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
-      { t: D + 900, f: function () { var m = merkez(); if (su) { var r = m.r, e = 22; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
-      { t: D + 1500, f: function () { var m = merkez(); if (su) { var r = m.r, e = 34; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
-      { t: D + 300, f: function () { var m = merkez(); if (su) {
+      { t: D + 200, f: function () { var m = merkez(); if (su) { su.ripple(m.x, m.y, 0.7); su.foam(m.r); } } },
+      { t: D + 1800, f: function () { var m = merkez(); if (su) { var r = m.r, e = 8; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
+      { t: D + 4000, f: function () { var m = merkez(); if (su) { var r = m.r, e = 14; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
+      { t: D + 7000, f: function () { var m = merkez(); if (su) { var r = m.r, e = 6; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
+      { t: D + 1200, f: function () { var m = merkez(); if (su) {
         /* hava kâğıdın kenarlarından kaçar: kabarcıklar çevrede, kâğıdın dışında */
         var r = m.r, pts = [[r.left, r.top + r.height * .3], [r.left, r.top + r.height * .75], [r.right, r.top + r.height * .2],
           [r.right, r.top + r.height * .6], [r.left + r.width * .3, r.bottom], [r.left + r.width * .7, r.bottom], [r.left + r.width * .5, r.top], [r.right, r.bottom - 6]];
         pts.forEach(function (q, i) { su.bubbles(q[0] + (q[0] <= r.left ? -14 : q[0] >= r.right ? 14 : 0), q[1] + (q[1] >= r.bottom ? 14 : q[1] <= r.top ? -14 : 0), { count: i % 2 ? 4 : 6, radius: 46 }); });
       } } },
-      { t: D + 700, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 16, radius: Math.max(r.width, r.height) * .75 }); } } },
-      { t: D + 1600, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 14, radius: Math.max(r.width, r.height) * .85 }); } } },
+      { t: D + 2800, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 16, radius: Math.max(r.width, r.height) * .75 }); } } },
+      { t: D + 5500, f: function () { var m = merkez(); if (su) { var r = m.r; su.bubbles(r.left + r.width / 2, r.top + r.height / 2, { count: 14, radius: Math.max(r.width, r.height) * .85 }); } } },
       { t: D + 850, f: function () { liveYaz(C.k, true); } },
       { t: D + 1900, f: function () { var m = merkez(); if (su) su.ripple(m.x, m.y, .45); } },
       { t: D + 2800, f: function () { var m = merkez(); if (su) su.ripple(m.x, m.y, .3); } }
