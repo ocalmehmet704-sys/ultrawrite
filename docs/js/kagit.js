@@ -297,7 +297,7 @@ function kopukSifirla(K) {
 function kopukCiz(K, s, vt) {
   if (!K) return 0;
   if (s < 0.02) { kopukSifirla(K); return 0; }
-  var cover = s < 0.55 ? (s / 0.55) : (s < 0.75 ? 1 : Math.max(0, (1 - s) / 0.25));
+  var cover = s < 0.62 ? (s / 0.62) : (s < 0.82 ? 1 : Math.max(0, (1 - s) / 0.18));
   cover = cover * cover * (3 - 2 * cover);
   K.cover = cover;
   if (cover < 0.02) { kopukSifirla(K); return 0; }
@@ -546,7 +546,7 @@ export function initKagit(opts) {
 
   var T0 = 1500, DS = 800, D = T0 + DS;
   var C = {
-    k: 0, t: 0, dur: D + 3000 + 4300, hold: false, round: 0, first: true, started: false, manual: false,
+    k: 0, t: 0, dur: D + 5200 + 3500, hold: false, round: 0, first: true, started: false, manual: false,
     sw: false, g: 0, gy: null, seen: true, ev: []
   };
   var Ce = null, curRect = null;
@@ -602,7 +602,7 @@ export function initKagit(opts) {
     yaz(Ce, C.first ? 1 : seg(t, 400, 1100));
     if (t >= T0 && !C.g) { geoY(Ce); C.gy = yeni ? geoEl(yeni) : null; C.g = 1; }
     cizgi(Ce, seg(t, T0, D));
-    var s = a < 0 ? 0 : a < 1400 ? eIO(a / 1400) : a < 1800 ? 1 : a < 3000 ? 1 - eOut((a - 1800) / 1200) : 0;
+    var s = a < 0 ? 0 : a < 2400 ? eIO(a / 2400) : a < 3400 ? 1 : a < 5200 ? 1 - eOut((a - 3400) / 1800) : 0;
     batir(specSh, s, vt);
     var cover = kopukCiz(Kop, s, vt);
     var locked = cover > 0.42;
@@ -611,12 +611,16 @@ export function initKagit(opts) {
       if (yeni) { yeni.textContent = p[1]; yeni.style.opacity = '0'; mask(yeni, ''); }
       if (not) { not.textContent = p[2]; not.style.opacity = '0'; }
     }
-    coz(Ce, locked || cover > 0.2 ? 1 : (a >= 850 ? 1 : 0));
     if (C.sw) {
-      var bp = cover < 0.38 ? (1 - Math.min(1, cover / 0.38)) : 0;
-      if (cover < 0.05) bp = 1;
+      coz(Ce, 1);
+      var bp = cover < 0.35 ? (1 - Math.min(1, cover / 0.35)) : 0;
+      if (cover < 0.04) bp = 1;
       if (yeni) belir(yeni, C.gy, bp);
       if (not) not.style.opacity = bp <= 0 ? '0' : bp >= 1 ? '' : bp.toFixed(3);
+    } else {
+      coz(Ce, 0);
+      if (yeni) { yeni.style.opacity = '0'; mask(yeni, ''); }
+      if (not && !(t < 400)) not.style.opacity = '0';
     }
   }
   function olaylar(S, t) {
@@ -628,7 +632,7 @@ export function initKagit(opts) {
   function adim(ts) {
     raf = 0;
     if (d.hidden || !ticking) { last = 0; return; }
-    var dt = last ? Math.min(ts - last, 100) : 16;
+    var dt = last ? Math.min(ts - last, 48) : 16;
     last = ts; vt += dt;
     if (!H.done && !H.manual && H.seen && H.ready) {
       H.t = Math.min(H.t + dt, H.dur);
@@ -655,7 +659,13 @@ export function initKagit(opts) {
   var frame = 0;
   function basla() { if (!raf && !d.hidden && ticking) { last = 0; raf = requestAnimationFrame(adim); } }
   function onVis() {
-    if (d.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } last = 0; } else basla();
+    if (d.hidden) {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      last = 0;
+    } else {
+      last = 0;
+      basla();
+    }
   }
   d.addEventListener('visibilitychange', onVis);
 
