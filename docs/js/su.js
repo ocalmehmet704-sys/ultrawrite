@@ -235,7 +235,7 @@ void main() {
     float cells = smoothstep(0.42, 0.62, vnoise(p * 0.21 + 7.0 + age * 0.25)) * (0.55 + 0.45 * n2);
     float dots = step(0.62, h21(floor(p / 2.6) + 5.0)) * band * smoothstep(0.25, 0.6, n2);
     float fo = clamp(line * 1.0 + band * cells * 0.75 + dots * 0.85, 0.0, 1.0) * env;
-    col = mix(col, mix(vec3(1.0), vec3(0.78, 0.86, 1.0), uNight), fo * 0.42);
+    col = mix(col, mix(vec3(0.96, 0.99, 1.0), vec3(0.68, 0.80, 0.95), uNight), fo * mix(0.28, 0.22, uNight));
   }
 
   // Gunes / ay yansimasi: daha genis, dalgayla kirilan parlak disk + uzun yansima
@@ -251,8 +251,8 @@ void main() {
     float core = exp(-pow(dist / rr, 2.0));
     float soft = exp(-pow(dist / (rr * 1.85), 2.0));
     // uzun dikey yansima seridi (gunes izi)
-    float trail = exp(-pow(dd.x / (rr * 0.22), 2.0)) * smoothstep(rr * 2.8, -rr * 0.2, dd.y) * mix(0.55, 0.3, uNight);
-    float gl = core * mix(0.55, 0.32, uNight) + soft * mix(0.18, 0.1, uNight) + trail * 0.35;
+    float trail = exp(-pow(dd.x / (rr * 0.24), 2.0)) * smoothstep(rr * 2.6, -rr * 0.2, dd.y) * mix(0.28, 0.18, uNight);
+    float gl = core * mix(0.22, 0.16, uNight) + soft * mix(0.08, 0.05, uNight) + trail * 0.18;
     col += gl * mix(vec3(1.0, 0.96, 0.78), vec3(0.82, 0.90, 1.0) * 0.7, uNight);
   }
 

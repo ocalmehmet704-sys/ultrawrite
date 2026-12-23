@@ -192,7 +192,7 @@ function belir(el, G, p) {
    Dalma yüzdesi (s: 0..1) köpüğü doğurur. Zaman çizelgesi yok.
    s yükseldikçe kenardan ortaya doğru örtü artar; s düşünce çözülür.
    Yazı, örtü eşiğinin üstünde kilitli; eşiğin altında serbest. */
-var KOP_TAS = .36;
+var KOP_TAS = .52;
 function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function kopukGurultu(x, y) {
   var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
@@ -206,24 +206,39 @@ function kopukKoyu() {
   return !!(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
 }
 function kopukSprite(koyu) {
-  var S = 48, c = document.createElement('canvas'); c.width = c.height = S;
+  // Genis 128x128 doku: dis 24px tamamen saydam, hicbir elips sinira carpip kesilmez.
+  var S = 128, c = document.createElement('canvas'); c.width = c.height = S;
   var g = c.getContext('2d'), m = S / 2, i;
-  for (i = 0; i < 5; i++) {
-    var ang = i * 1.2566, rx = 10 + (i % 3) * 3, ry = 7 + ((i + 1) % 3) * 2.5;
-    var ox = Math.cos(ang) * 4, oy = Math.sin(ang) * 3;
-    var gr = g.createRadialGradient(m + ox - 2, m + oy - 2, 1, m + ox, m + oy, Math.max(rx, ry));
+  var lobes = [
+    [0, 0, 34, 30, 0.2],
+    [-12, -7, 22, 18, 0.7],
+    [13, -5, 20, 17, -0.4],
+    [-8, 10, 21, 16, 1.1],
+    [10, 9, 19, 16, -0.9]
+  ];
+  for (i = 0; i < lobes.length; i++) {
+    var L = lobes[i], ox = L[0], oy = L[1], rx = L[2], ry = L[3], R = Math.max(rx, ry);
+    var gr = g.createRadialGradient(m + ox, m + oy, 0, m + ox, m + oy, R);
     if (koyu) {
-      gr.addColorStop(0, 'rgba(200,220,240,.55)');
-      gr.addColorStop(.55, 'rgba(150,180,210,.32)');
-      gr.addColorStop(1, 'rgba(120,150,180,0)');
+      gr.addColorStop(0, 'rgba(182,210,236,.34)');
+      gr.addColorStop(.45, 'rgba(140,176,212,.16)');
+      gr.addColorStop(.78, 'rgba(105,145,185,.04)');
+      gr.addColorStop(1, 'rgba(105,145,185,0)');
     } else {
-      gr.addColorStop(0, 'rgba(255,255,255,.72)');
-      gr.addColorStop(.5, 'rgba(240,248,255,.38)');
-      gr.addColorStop(1, 'rgba(220,235,245,0)');
+      gr.addColorStop(0, 'rgba(255,255,255,.52)');
+      gr.addColorStop(.45, 'rgba(238,248,252,.24)');
+      gr.addColorStop(.78, 'rgba(220,238,245,.06)');
+      gr.addColorStop(1, 'rgba(220,238,245,0)');
     }
+    g.save();
+    g.translate(m + ox, m + oy);
+    g.rotate(L[4]);
+    g.scale(rx / R, ry / R);
     g.beginPath();
-    g.ellipse(m + ox, m + oy, rx, ry, ang * .3, 0, 6.2832);
-    g.fillStyle = gr; g.fill();
+    g.arc(0, 0, R, 0, 6.2832);
+    g.fillStyle = gr;
+    g.fill();
+    g.restore();
   }
   return c;
 }
@@ -279,7 +294,7 @@ function kopukOlc(K) {
   cs.top = (r.top - H0 * KOP_TAS).toFixed(1) + 'px';
   cs.width = gw + 'px'; cs.height = gh + 'px';
   if (gw === K.W && gh === K.H && K.b) return;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
   K.dpr = dpr; K.W = gw; K.H = gh;
   K.cv.width = Math.max(1, Math.round(gw * dpr));
   K.cv.height = Math.max(1, Math.round(gh * dpr));
@@ -315,7 +330,7 @@ function kopukCiz(K, s, vt) {
     if (cover < o.need) continue;
     var local = Math.min(1, (cover - o.need) / Math.max(0.12, 1 - o.need));
     local = local * local * (3 - 2 * local);
-    var al = local * (o.edge ? 0.85 : 0.95);
+    var al = local * (o.edge ? 0.58 : 0.68);
     if (al < 0.03) continue;
     var x = o.x + Math.sin((vt || 0) * 0.0012 * o.w + o.ph) * (1.2 + 2 * local);
     var y = o.y + Math.cos((vt || 0) * 0.001 * o.w + o.ph) * (1 + 1.5 * local);
