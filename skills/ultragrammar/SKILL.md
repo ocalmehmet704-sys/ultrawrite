@@ -110,7 +110,7 @@ Taslağın her paragrafında şunları ara:
 
 ## Ek, zaman ve söz dizimi
 
-Kaynak ve güvenilirlik ayrıntısı: `raporlar/00-tdk-notlar.md`, `raporlar/03-ceviri-turkcesi.md`, ultratense (`raporlar/04-zaman-kip-anlatici.md`), `tdk/T3-dilbilgisi-kitap.md`. Düzey: **K** kanıtlı (makale), **Z** zanaat, **F** folklor.
+Kaynak ve güvenilirlik ayrıntısı: `raporlar/00-tdk-notlar.md`, `raporlar/03-ceviri-turkcesi.md`, ultratense (`raporlar/04-zaman-kip-anlatici.md`), `raporlar/T3-dilbilgisi-kitap.md`. Düzey: **K** kanıtlı (makale), **Z** zanaat, **F** folklor.
 
 ## Eylemleri bağlamak
 - **K** -(y)Ip, -(y)ArAk ve -ken, ana cümlenin zarfı olmadan da cümleleri sıralayıp bağlar. Bağladıkları fiil, sonraki fiilin kip ve kişi ekini anlamsal olarak taşır, böylece tekrar önlenir (Gülsevin, TDK Belleten 69, 2020).
