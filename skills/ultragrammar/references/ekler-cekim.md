@@ -198,7 +198,7 @@
 - **Neden:** Türkçe emir kipi kişiye göre değişir. İkinci kişide ek düşer, üçüncüde -sIn gelir.
 - **Yanlış → Doğru:**
   - "Gidesin!" → "Git!"
-  - "Gelmeni söyledi." (üçüncü kişi emir) → "Gelsin dedi."
+  - "Ayla'ya söyle, o gel." → "Ayla'ya söyle, gelsin."
   - "Kapıyı kapatsın!" (ikinci kişiye) → "Kapıyı kapat!"
 - **Kurmacada kullanım:** Yalın emir sert ve kısa durur: *Kapıyı kapat.*
 - **Kaynak:** [G] standart dilbilgisi.
