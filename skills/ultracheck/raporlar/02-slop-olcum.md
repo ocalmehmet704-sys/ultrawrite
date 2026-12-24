@@ -119,7 +119,7 @@ Doğrulama notu: "Alıntı" alanındaki metinler ya PDF'ten doğrudan okundu (An
 - **Ne:** Burrows Delta (en sık sözcükler) ile GPT-3.5, GPT-4 ve Llama-70B hikâyeleri model başına sıkı kümeler oluşturuyor, insan hikâyeleri çok daha dağınık.
 - **Kaynak:** O'Sullivan, Humanities & Social Sciences Communications, 2025. https://doaj.org/article/5039b9c9119946a9be39bbcbfec161b3 (sayfa 403 verdi, açılamadı; bilgi arama özetinden)
 - **Alıntı:** yok.
-- **Kullanım:** Türkçe için Delta benzeri ölçüm, zeyrek gibi araçlarla yapılabilir (github-notlar.md). Kaynak olarak kullanmadan önce makalenin kendisi açılmalı.
+- **Kullanım:** Türkçe için Delta benzeri ölçüm, zeyrek gibi araçlarla yapılabilir. Kaynak olarak kullanmadan önce makalenin kendisi açılmalı.
 - **Güvenilirlik:** DÜŞÜK: DOĞRULANAMADI.
 
 ### 15. Slop skoru ve EQ-Bench: yöntemin kendisi
