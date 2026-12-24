@@ -9,7 +9,7 @@ Bu skill **ultrawrite** ailesinin parçasıdır. ultrawrite yazmadan önce bunu 
 
 ## Duygu, ses, ritim, tempo
 
-Ayrıntı: `raporlar/05`, `06`, `07`, `08`, `tdk/T2`. Düzey: **K** kanıtlı, **Z** zanaat, **F** folklor (kural yazma).
+Ayrıntı: `raporlar/05`, `06`, `07`, `08`, `../ultragrammar/raporlar/T2-dergi-ogrenmeler.md`. Düzey: **K** kanıtlı, **Z** zanaat, **F** folklor (kural yazma).
 
 ## Duygu
 - **K (zayıf)** Duygu sözcüğü olmadan duygu taşıyan 101 cümle, duygulu 714 cümleye göre daha düşük uyarılma ve daha yüksek somutluk gösterdi (Bizzoni ve Feldkamp, ACL 2024). Tek kitap, sözlük tabanlı kaba ölçüm. Hedef olarak kullan, kural olarak değil.
