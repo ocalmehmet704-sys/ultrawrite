@@ -99,7 +99,7 @@ Kaynak düzeyleri: **TDK** (sozluk.gov.tr ya da tdk.gov.tr'de açıp doğrulanm�
 
 ### -sAl (ilgi, sıfat)
 - **Kural:** Bir alana ya da bir şeye ilişkin nitelik için -sAl kullan; yabancı "-el" karşılığını bırak.
-- **Neden:** Ünlü uyumuyla -sal/-sel alır. Bu ek fiilden de sıfat yapar ("uysal"), bu yüzden sınıfı ilgiye göre seç.
+- **Neden:** Ünlü uyumuyla -sal/-sel alır. Asıl görevi isimden sıfat yapmaktır; fiilden türeyen "uysal" istisnadır, örnek alma.
 - **Yanlış → Doğru:**
   - "emosyonel" → "duygusal"
   - "mental sağlık" → "zihinsel sağlık"
@@ -151,7 +151,7 @@ Kaynak düzeyleri: **TDK** (sozluk.gov.tr ya da tdk.gov.tr'de açıp doğrulanm�
 - **Kaynak:** [G] standart dilbilgisi.
 
 ### -Al (doğrulanmadı, kural yazılmadı)
-- **Durum:** Listede "isimden fiil" olarak geçti. Kaynak taramasında -Al için isimden fiil örneği bulunmadı; ilgili kaynaklar bu eki fiilden isim olarak anlatıyor (uysal).
+- **Durum:** Listede "isimden fiil" olarak geçti. Kaynak taramasında -Al için isimden fiil örneği bulunmadı; ilgili kaynaklar bu eki fiilden isim olarak anlatıyor.
 - **Karar:** Bu ek için kural yazılmadı. Kullanmadan önce [G] ya da TDK teyidi gerekir.
 - **Kaynak:** Doğrulanmadı.
 
