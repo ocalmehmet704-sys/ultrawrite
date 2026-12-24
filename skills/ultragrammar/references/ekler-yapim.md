@@ -209,14 +209,13 @@ Kaynak düzeyleri: **TDK** (sozluk.gov.tr ya da tdk.gov.tr'de açıp doğrulanm�
 - **Kurmacada kullanım:** Eylemi bir tarz olarak sunar: "Uçuşu sakin geçti."
 - **Kaynak:** [G] standart dilbilgisi.
 
-### -GAn (yapan, kalan, geçen)
-- **Kural:** Eylemi yapan kişi ya da eylemde kalan nesne için -GAn kullan.
-- **Neden:** Sıfat ve isim görevi görür: "geçen yıl" (sıfat) ya da "yapan" (kişi).
+### -GAn (huy, eğilim)
+- **Kural:** Bir huyu ya da eğilimi anlatmak için fiile -GAn getir; o anda yapılan eylemi anlatan -(y)An sıfat-fiiliyle (*geçen*, *yapan*) karıştırma.
+- **Neden:** -GAn fiilden kalıcı nitelik bildiren sözcük türetir: *çalışkan*, *unutkan*, *alıngan*.
 - **Yanlış → Doğru:**
-  - "geçmiş yıl" (anlam: geçmiş zaman) → "geçen yıl" (geçen, en yakın)
-  - "kalan para" (kalmış para)
-  - "*yapıcı" (kişi) → "yapan" (bağlama göre)
-- **Kurmacada kullanım:** Eylemi kişiye bağlar: "Kalan parayı masaya koydu."
+  - "*unutucu bir adam" → "unutkan bir adam"
+  - "her şeye alınan biri" → "alıngan biri"
+- **Kurmacada kullanım:** Karakteri tek sözcükle niteler; huyu sahnede gösterebiliyorsan göster.
 - **Kaynak:** [G] standart dilbilgisi.
 
 ### -AK (araç, nesne)
