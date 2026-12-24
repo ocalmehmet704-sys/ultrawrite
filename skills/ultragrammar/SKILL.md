@@ -103,7 +103,7 @@ Taslağın her paragrafında şunları ara:
 2. "O, onun, bir, ve" yığılması var mı?
 3. Yan bilgi ayrı cümleyse, sıfat-fiil ya da zarf-fiil öbeğine çevirebilir misin?
 4. Yüklem sonda mı? Vurgulanan öge yüklemin yanında mı?
-5. Sayfa denetimini (SKILL.md Bölüm 2.3) yap: fiilimsi cümlelerini ve İngilizce izlerini kontrol listesiyle işaretle.
+5. Sayfa denetimini (SKILL.md Bölüm 2.4) yap: fiilimsi cümlelerini ve İngilizce izlerini kontrol listesiyle işaretle.
 
 
 ---
