@@ -236,8 +236,8 @@
 - **Neden:** Türkçe olumsuzluk ekine bağlıdır. Olumsuz fiile olumsuzluk sözcüğü eklemek yapay bir yinelemedir.
 - **Yanlış → Doğru:**
   - "gelmeyemedi" → "gelemedi"
-  - "gelmedi değil" → "gelmedi" (ya da "geldi")
-  - "yapmadı değil" → "yapmadı"
+  - "gelmedi değil" → "geldi"
+  - "yapmadı değil" → "yaptı"
 - **Kurmacada kullanım:** Kısa olumsuzluk, sert ya da kararlı bir tavır verir: *Gelemedi.*
 - **Kaynak:** [G] standart dilbilgisi.
 
