@@ -1,6 +1,6 @@
 # Teknikler: ünlü yazarların ve yaratıcıların doğrulanmış teknikleri
 
-Bu dosya ultrawrite'ın teknik referansıdır. Yalnızca kaynağı açılıp kontrol edilmiş ya da yaratıcının kendi sözüyle desteklenmiş teknikler girer. Ham raporlar `references/raporlar/teknik/` altındadır; bir tekniğin dayanağını oradan izle.
+Bu dosya ultrawrite'ın teknik referansıdır. Yalnızca kaynağı açılıp kontrol edilmiş ya da yaratıcının kendi sözüyle desteklenmiş teknikler girer. Ham raporlar `raporlar/teknik/` altındadır; bir tekniğin dayanağını oradan izle.
 
 **Güvenilirlik etiketleri:** Yüksek (yaratıcının kendi sözü, kaynak açıldı); Orta (ikincil aktarım ya da kısmen açılmış kaynak); Düşük (yalnızca özet ya da akademik yorum). Alıntılar en çok 25 kelimedir ve kaynak sayfadan alınmıştır; birincil metinle karşılaştırılmadıysa bu not düşülür.
 
