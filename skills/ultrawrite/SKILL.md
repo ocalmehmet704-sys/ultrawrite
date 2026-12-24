@@ -208,7 +208,7 @@ Aşağıdaki otuz altı kural her metinde geçerlidir. Her biri tek cümledir, b
 ### 17. Değer verme çabası: önemi şişirme.
 - Kural: Bir nesneye ya da karaktere duygusal geçmiş yüklemeden önce o geçmişin sahnede bir eylemle ödenip ödenmeyeceğini belirle; ödenmeyecekse nesneyi nesne olarak yaz. Anlamı jestle göstermek de önem şişirmedir; sıradan nesne bazen sadece sıradandır.
 - Yanlış: "Ayşe, ölen babasından kalan eski saati hep cebinde taşırdı; saat onu her zaman geçmişe götürürdü." → Doğru: "Ayşe'nin saati on dakika geri kalıyordu, tamir ettirmedi."
-- Yanlış: "Kardeşinin son mektubu, Deniz'in içindeki yarayı hâlâ açık tutuyordu." → Doğru: "Deniz çekmecede pil ararken faturaların arasından bir zarf çıktı; zarfı yerine koyup pili buldu."
+- Yanlış: "Kardeşinin son mektubu, Deniz'in içindeki yarayı hâlâ açık tutuyordu." → Doğru: "Deniz mektubu üç yıldır açmadan cüzdanında taşıyor."
 - Yanlış: "Bu an, her şeyi değiştiren bir dönüm noktasıydı." → Doğru: "Telefon çaldığında Mert ayakkabısını bağlıyordu; açıp dinledi, bağcığı yarım bırakıp çıktı."
 - Ref: ultracheck `raporlar/slop-deger-verme.md`
 
