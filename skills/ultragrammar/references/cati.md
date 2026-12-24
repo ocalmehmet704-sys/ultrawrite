@@ -45,11 +45,10 @@ Kaynak ve güvenilirlik: TDK yayını "Türkçenin Ekranla İmtihanı" (Mustafa 
 
 ## Edilgen ile dönüşlüyü ayır
 - **Kural:** "-n-" ekli fiilde edilgenlik mi dönüşlülük mü olduğunu bağlamla belirle; belirsizse ettirgen-edilgen ya da dönüşlü biçimi aç.
-- **Neden:** "-n-" hem edilgen hem dönüşlü anlam taşıyabilir. "Yıkandı" ya kendini yıkadı ya da birine yıkatıldı demek olabilir. TDK sözlüğü "Bebek yıkandı"yı edilgen örneği olarak verir (arama özeti, sayfa açılamadı).
-- **Yanlış → Doğru:**
-  - "Sabahleyin yıkandı." → "Sabahleyin kendini yıkadı." (dönüşlü)
-  - "Bebek yıkandı." → "Bebek yıkatıldı." (ettirgen-edilgen, başkası yıkattı)
-  - "Mektup yazıldı." → "Mektup yazdırıldı." (başkasına yazdırıldı, fail gizli kalır ama ettirgen belirtilir)
+- **Neden:** "-n-" hem edilgen hem dönüşlü anlam taşıyabilir. "Yaşlı adam yıkandı" ya adam kendi yıkandı (dönüşlü) ya da onu başkası yıkadı (edilgen) diye okunabilir. TDK sözlüğü "Bebek yıkandı"yı edilgen örneği olarak verir (arama özeti, sayfa açılamadı).
+- **Belirsiz → Açık:**
+  - "Yaşlı adam yıkandı." → "Yaşlı adam kendi kendine yıkandı." (dönüşlü)
+  - "Yaşlı adam yıkandı." → "Yaşlı adamı yıkadılar." (başkası yıkadı)
 - **Kurmacada kullanım:** Dönüşlü içe kapanma, yalnızlık ya da kendi bedenine dönüklük verir: "Yaşlı adam kendini yıkadı, kimse yardım etmedi." Edilgen ise başkasına bağımlılık hissettirir.
 - **Kaynak:** [G] standart dilbilgisi; sözlük tanımı: sozluk.gov.tr/kelime/edilgen (arama özeti üzerinden, sayfa açılamadı).
 
