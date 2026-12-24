@@ -187,7 +187,7 @@
 - **Kural:** Kendi isteğini ya da önerini -(y)A ile kur (*gideyim*, *gelelim*); istek bildiren yapıyı "istiyorum" ile birlikte kullanma.
 - **Neden:** -(y)A istek kipi, öneriyi ve isteği tek ekte taşır. "İstiyorum" ile birlikte kullanınca istek iki kez söylenir.
 - **Yanlış → Doğru:**
-  - "Gidelim istiyorum." → "Gitmek istiyorum."
+  - "Gidelim istiyorum." → "Gitmemizi istiyorum."
   - "Ben gideyim diye düşünüyorum." → "Gideyim."
   - "Yardım etmek istiyorum, edeyim." → "Yardım edeyim."
 - **Kurmacada kullanım:** İstek kipi, karakterin dileğini kısa ve samimi verir: *Gideyim artık.*
