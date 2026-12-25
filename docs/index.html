@@ -77,7 +77,7 @@
       <div class="kagit hero-pg" id="hero-kagit">
         <span class="eyebrow">Türkçe kurmaca yazım · 8 skill</span>
         <h1 class="serif" id="hero-baslik"><span class="eski">O yere çarpmıştı.</span><span class="yeni">Düştü.</span></h1>
-        <p class="lead">Yapay zekâ Türkçe yazarken İngilizce düşünüyor. Her öyküyü aynı şablona döküyor. ultrawrite bunu kırıyor: araştırmaya dayalı kurallar, ölçümlü denetim, yinelemeli yazım. Sekiz uzman skill, tek orkestrasyon. v3.6.0: kısa indeks + bolumler/.</p>
+        <p class="lead">Model Türkçe yazarken İngilizce düşünüyor. “O yere çarpmıştı” diyor. Okur “yine aynı” diyor. ultrawrite bunu kırıyor: 6.000 cümle incelendi, 36 kural çıktı, 34 öykü bir gecede karşılaştırıldı. Sekiz skill. Ölçülmüş. Şablon yok.</p>
         <p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Açık kaynak · v3.6.0 · 8 skill · 25 Ara 2026 · ölçülmüş kurallar</p>
         <p style="font-size:14.5px;color:var(--mute);margin:6px 0 0">Şimdi dene. Sekiz skill’i yan yana kur.</p>
         <div class="cta">
@@ -126,7 +126,7 @@
         <div class="kagit pg principle">
           <span class="eyebrow">Ana ilke</span>
           <blockquote>Bir cümle, anlattığı şeye oranla <b>iş görmeyen sözcük</b> taşıdığı ölçüde kötüdür.</blockquote>
-          <p>"O yere çarpmıştı" yazan model İngilizce düşünüyor. Türkçesi "düştü". Otuz altı kuralın her biri bu ilkenin bir yüzü. İş görmeyen sözcük okuru yorar, sahneyi sulandırır, sesi bozar.</p>
+          <p>"O yere çarpmıştı" yazan model İngilizce düşünüyor. Türkçesi "düştü". İş görmeyen sözcük okuru yorar. Sahne sulanır. Ses düzleşir. Otuz altı kural bu yüzden var: her biri bir sızıntıyı kapatır.</p>
         </div>
       </div>
 
@@ -135,7 +135,7 @@
         <div class="kagit pg">
           <span class="eyebrow">Pratik gerçek</span>
           <h2>Tak-çalıştır bir prompt değil.</h2>
-          <p style="color:var(--mute);margin:0 0 14px">ultrawrite sohbet penceresine yapıştırılan tek bir metin değil. <strong>Sekiz skill’lik bir orkestrasyon</strong>. v3.6.0 ile büyük skill’ler <code>bolumler/</code> altına ayrıldı. Tek skill yüklerseniz kurallar eksik kalır, denetim çalışmaz, çıktı yine şablona döner.</p>
+          <p style="color:var(--mute);margin:0 0 14px">Tek skill yüklerseniz dil kayar, zaman kayar, denetim susar. Çıktı yine “O yere çarpmıştı” olur. Sekiz skill bir arada değilse orkestrasyon yok. Bu bir prompt değil. Eksik kurulum, şablona geri dönüş demek.</p>
           <ul style="margin:0;padding-left:18px;color:var(--mute);font-size:15.5px">
             <li style="margin-bottom:6px">Komut çalıştırma/sandbox ve yinelemeli döngü (Ralph Loop gibi) olmadan kurallar atlanabilir veya token şişer. <a href="https://github.com/ocalmehmet704-sys/ultrawrite/tree/main/skills/ultrawrite/bolumler">ultrawrite/bolumler</a></li>
             <li style="margin-bottom:6px">Uzun romanlarda süreklilik için graf bağlam (Graphify gibi) faydalıdır. <a href="skiller.html#mimari">Mimari not</a></li>
@@ -152,7 +152,7 @@
       <i class="golge" aria-hidden="true"></i>
       <div class="kagit pg">
         <span class="eyebrow">Sekiz skill</span>
-        <h2>Bir yönetici, yedi uzman. Her biri ayrı bir yetenek olarak yüklenir.</h2>
+        <h2>Bir yönetici, yedi uzman. Biri eksikse sistem delinir.</h2>
         <ol class="toc">
           <li><b>ultrawrite</b> — <span><strong>Yönetici:</strong> Soruları sorar, alt skill'leri yükletir, yazım sırasını taşır. İlk taslağı yazar, fark eder, yeniden üretir.</span></li>
           <li><b>ultragrammar</b> — <span>Fiilimsiler, çatı, ekler, söz dizimi. Türkçenin iskeleti. <em>Yüklemezseniz cümle İngilizce gibi durur.</em></span></li>
