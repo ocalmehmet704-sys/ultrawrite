@@ -154,7 +154,7 @@ Her maddenin kaynağı ve düzeyi yanında. Bu dosyanın kendi çıkarımları a
 
 ## 4. Kural adayları
 
-Hiçbiri skill'e girmedi. Hangisinin gireceğine sen karar vereceksin. "Öneri" yazanların dayanağı kaynağın kendisi değil, bu dosyanın çıkarımı.
+Bir bölümü artık ultrawrite kurallarında: K1→5, K2a/b→8, K3→13, K4/K5→31, K6→23, K7→20, K8/K9→32, K10→33, K13→20, K15→34. Diğerleri aday olarak duruyor. "Öneri" yazanların dayanağı kaynağın kendisi değil, bu dosyanın çıkarımı.
 
 | # | Kural | Dayanak | Düzey |
 |---|---|---|---|
