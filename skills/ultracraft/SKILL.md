@@ -7,6 +7,12 @@ description: Türkçe yazım zanaatı skill'i; ana ilkenin (iş görmeyen sözc�
 
 Bu skill **ultrawrite** ailesinin parçasıdır. ultrawrite yazmadan önce bunu çağırır; tek başına da kullanılabilir. Dosya yolları bu skill'in klasörüne göredir.
 
+## Önce bölümleri oku (zorunlu)
+
+Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe başlamadan **her birini Read aracıyla aç**; yollar bu skill'in klasörüne göredir. Açmadan yazma ve denetleme. Açamadığın dosya olursa yazara söyle.
+
+1. `bolumler/01-anlatim-teknikleri.md`
+
 ## Dosyalar
 
 - `raporlar/anlatim/01`–`21-*.md`: ham raporlar, her birinin sonunda "Denetim" bölümü var. 01-04'ün denetimi `raporlar/anlatim/05-denetim.md` dosyasında.
