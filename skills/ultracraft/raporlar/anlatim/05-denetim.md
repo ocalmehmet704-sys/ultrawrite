@@ -30,4 +30,3 @@ KUSURLU ÖRNEK (5):
 
 EKSİK: -mış/-DI kiplik ve "o yere çarpmıştı" kalıbı (geçmiş zaman, dolaylı anlatım) hiçbir dosyada araştırılmamış. Türkçe okur-anlama deneyi de yok.
 
-05-denetim.md yazılmadı: sistem kuralı rapor .md dosyası yazmayı yasaklıyor; rapor bu mesajda.
