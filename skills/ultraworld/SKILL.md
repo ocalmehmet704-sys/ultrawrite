@@ -9,6 +9,13 @@ Bu skill **ultrawrite** ailesinin parçasıdır. ultrawrite yazmadan önce bunu 
 
 > Bu dosya ultrawrite skill'inin parçasıdır. Kullanıcı `/u-mod` dediğinde ya da arka plan dünyası gerektiğinde oku ve uygula.
 
+## Önce bölümleri oku (zorunlu)
+
+Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe başlamadan **her birini Read aracıyla aç**; yollar bu skill'in klasörüne göredir. Açmadan yazma ve denetleme. Açamadığın dosya olursa yazara söyle.
+
+1. `bolumler/01-u-mod.md`
+2. `bolumler/02-paralel-hikaye.md`
+
 ## Ek dosyalar
 
 - `raporlar/umod/`: u-mod tasarımının kaynak raporları.
