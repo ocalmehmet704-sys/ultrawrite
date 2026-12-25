@@ -10,3 +10,13 @@
 | ultragrammar | 153 | Dil iskeleti | bolumler/ (fiilimsi, çatı) |
 | ultrabrutal | 102 | Brutal seviye | dokunulmaz |
 | ultravoice | 58 | Ses | dokunulmaz |
+
+
+## Parçalama durumu (2026-12-25)
+
+- ultracheck: tamam (bolumler/01-05)
+- ultragrammar: tamam (bolumler/01-02)
+- ultratense: tamam (bolumler/01)
+- ultracraft: tamam (bolumler/01)
+- ultraworld: tamam (bolumler/01-02)
+- ultrawrite: tamam (bolumler/01-08)
