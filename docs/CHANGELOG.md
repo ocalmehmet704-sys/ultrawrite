@@ -5,3 +5,6 @@
 - Psikolojik çekicilik: kayıp çerçevesi, neden yükle, neden şimdi
 - humans.txt, security.txt eklendi
 - Meta description güçlendirildi
+- dayanak son not eklendi
+- Index kapanış notu
+- Skill gerekçeleri
