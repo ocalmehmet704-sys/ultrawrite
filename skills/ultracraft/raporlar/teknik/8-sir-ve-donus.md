@@ -11,7 +11,7 @@ Doğrudan açılıp doğrulanan kaynaklar: nofilmschool (Hitchcock alıntıları
 ### 1. Sürpriz ile gerilim ayrımı (Hitchcock)
 
 - **Ne:** İzleyiciye bilgi verilmeden gelen sürpriz kısa bir sarsıntı üretir. İzleyicinin tehdidi bilip beklemesi ise gerilimi uzatır.
-- **Kimin:** Alfred Hitchcock; François Truffaut ile 1962'de yaptığı söyleşilerde anlatır, 1967'de *Hitchcock/Truffaut* kitabında yayımlanır. Kaynak: nofilmschool sayfası (kitabın adı da orada geçer).
+- **Kimin:** Alfred Hitchcock; François Truffaut ile 1962'de (tarih ikincil kaynaktan, doğrulanmadı) yaptığı söyleşilerde anlatır, 1967'de *Hitchcock/Truffaut* kitabında yayımlanır. Kaynak: nofilmschool sayfası (kitabın adı da orada geçer).
 - **Kaynak:** https://nofilmschool.com/alfred-hitchcock-and-francois-truffaut-explain-surprise-vs-suspense. Alıntılar: "There is a distinct difference between 'suspense' and 'surprise'." (Hitchcock'un sözü; sayfadan alındı.) "In the first case, we have given the public fifteen seconds of surprise..." ve "In the second we have provided them with fifteen minutes of suspense."
 - **Nasıl uygulanır:** Sahneyi kurmadan önce hangi bilginin izleyiciye verileceğine karar ver. Örnek (nötr): Bir kadın yemek masasında yaşlı babasıyla konuşuyor. Seçenek A: Okuyucu masanın altındaki paketi görmez, paket patlar. Seçenek B: Okuyucu paketi görür ve saati izler; kadın konuşmaya devam eder. B seçeneği, sonucu sürpriz yerine bekleyişle taşır.
 - **Sınırı/eleştirisi:** Her sahne için tek seçenek doğru değildir. Sürprizi merak için değil, sadece şok için kullanan metinler, okuru sonuçta boşta bırakabilir. Bordwell, bu ayrımın Hitchcock'a özgü olup olmadığını sorar; Hitchcock'un kendisi bunun "yeni olmadığını" söyler (arama özetinden, doğrulanmadı).
