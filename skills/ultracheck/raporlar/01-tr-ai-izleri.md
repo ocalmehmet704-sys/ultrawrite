@@ -62,4 +62,3 @@
 - **TDK sitelerinde YZ metni tespiti:** Arama sonucu yok. Bulunan TDK kaynakları (HAVELSAN iş birliği, yazı sistemi, prozodi) konuyla ilgili değil.
 - **Hangi kelimelerin YZ'ye ait olduğu konusunda Türkçe bir liste:** Bulunamadı.
 
-BİTTİM
