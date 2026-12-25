@@ -7,6 +7,16 @@ description: Türkçe metinde yapay zekâ izi ve tutarlılık denetimi skill'i; 
 
 Bu skill **ultrawrite** ailesinin parçasıdır. ultrawrite yazmadan önce bunu çağırır; tek başına da kullanılabilir. Dosya yolları bu skill'in klasörüne göredir.
 
+## Önce bölümleri oku (zorunlu)
+
+Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe başlamadan **her birini Read aracıyla aç**; yollar bu skill'in klasörüne göredir. Açmadan yazma ve denetleme. Açamadığın dosya olursa yazara söyle.
+
+1. `bolumler/01-wiki-isaretleri.md`
+2. `bolumler/02-ters-yanlar.md`
+3. `bolumler/03-slop-olcum.md`
+4. `bolumler/04-test-denetimleri.md`
+5. `bolumler/05-parmak-izi.md`
+
 ## YZ yazı işaretleri
 
 Ayrıntı: `bolumler/01-wiki-isaretleri.md`
