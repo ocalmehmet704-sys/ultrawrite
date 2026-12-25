@@ -28,7 +28,7 @@ Kaynak düzeyleri: **TDK** (sozluk.gov.tr ya da tdk.gov.tr'de açıp doğrulanm�
 - **Yanlış → Doğru:**
   - "kritiklik" → "önemlilik" (ya da bağlama göre "ağırlık")
   - "*aktiflik düzeyi" → "etkinlik düzeyi"
-  - "*kararsızlık hali" → "kararsızlık" (hali gereksiz)
+  - "*kararsızlık hali" → "kararsızlık" (hâli gereksiz)
   - "yalnızlık" → doğru (durum)
 - **Kurmacada kullanım:** Anlatıcının duygusunu soyut isimle kapatmak yerine olayı gösterir: "Yalnızlığı evin her köşesinde hissediyordu." -lIk kendi başına duygu kurar; ama her cümlede kullanılırsa soyutlaşır.
 - **Kaynak:** [G] standart dilbilgisi.
@@ -146,7 +146,7 @@ Kaynak düzeyleri: **TDK** (sozluk.gov.tr ya da tdk.gov.tr'de açıp doğrulanm�
 - **Yanlış → Doğru:**
   - "arkadaş olmak" (iki kişi) → "arkadaşlaşmak"
   - "dost olmak" → "dostlaşmak"
-  - "*kavga etmek" (iki taraf) → "kavgalaşmak"
+  - "haber alıp vermek" → "haberleşmek"
 - **Kurmacada kullanım:** İki kişinin ilişkisini tek hareketle verir: "Yıllar sonra dostlaştılar."
 - **Kaynak:** [G] standart dilbilgisi.
 
