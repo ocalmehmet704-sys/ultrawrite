@@ -1,18 +1,17 @@
 # Site notu — 2026-12-25
 
-## Psikolojik çekicilik güncellemeleri
+## Yapılanlar
 
-- Hero lead keskinleştirildi
-- Pratik gerçek: kayıp çerçevesi eklendi
-- Skill listesine "neden yükle" gerekçeleri
-- Dayanak: "ölçülmemiş iddia yok"
-- CTA: "Şimdi kur"
-- Kurulum: yanlış kurulum uyarısı
-- skiller.html: neden sekiz skill
+- Hero lead keskinleştirildi + sosyal kanıt satırı
+- Pratik gerçek: kayıp çerçevesi
+- Skill listesine "neden yükle" gerekçeleri (ultragrammar, ultratense, ultravoice, ultracheck)
+- Dayanak: ölçülmemiş iddia yok
+- CTA: Şimdi kur
+- Kurulum: yanlış kurulum + neden şimdi
+- skiller.html: neden sekiz + eksik yükleme
 - Footer: açık kaynak · v3.6.0 · 8 skill
-- Testin bulgusu: şablon kırılmazsa notu
+- Testin bulgusu + taslak düzeltme kancaları
 - slop.html: neden slop ölçülür
-- Hero: sosyal kanıt satırı
 - Keywords: bolumler, v3.6.0
 
-v3.6.0 yapısı (bolumler/) site metinlerine işlendi.
+Süre bitene kadar devam.
