@@ -97,7 +97,7 @@ Sınırlayan: (a) Williams'ın "yararlı, hatta gerekli" isimleştirmeleri, "en 
 - Kuş (2024) ile Zülfikar (2026) alternatif önerilerinde farklı yönlere işaret eder: Kuş "yardım etmek" türünü birleşik fiil saymaz, Zülfikar ise "mülakat yapmak" gibi karşılıkları sayar. Bu iki kaynak birbirini çürütmez; ama tek bir "şişkin kalıp listesi" çıkarılmasını engeller.
 - "Tek fiil" kuralı İngilizce kaynaklardan (Williams) geliyor; Türkçe için doğrudan ölçüm bulunmadı. Bu kural bu yüzden zanaat düzeyinde kalır.
 - Düşünceli ve Uslu'nun sayısal bulguları okunamadı; "Türkçede isim belirtili hâlde daha çok kullanılır" gözlemi özetten çıkarıldı, tablo doğrulanmadı.
-- Kaynak dosyaları: okunamayan PDF'lerin metin kopyaları _calisma/ altındadır (mich.txt, sefad.txt, yaman.txt, webfetch-1795611492395-mg3cza.txt).
+- Kaynak dosyaları: okunamayan PDF'lerin metin kopyaları pakette yoktur (mich.txt, sefad.txt, yaman.txt, webfetch-1795611492395-mg3cza.txt).
 
 ## Denetim
 

@@ -14,7 +14,7 @@ Konu: Türkçede bir şey nasıl güzel anlatılır, anlatım teknikleri nelerdi
 Yöntem:
 1. 18 açının her birine bir Haiku araştırmacı, her rapora bir Haiku denetçi verildi.
 2. Alıntılar iki turda doğrulandı. Önce ajanların indirdiği PDF metinleri betikle tarandı. Ardından yerelde bulunamayan alıntılar için 18 Haiku kaynağı yeniden açtı.
-3. Bulgular, denetim ve doğrulama sonucuna göre yeniden etiketlendi ((yerel çalışma dosyası, pakette yok)).
+3. Bulgular, denetim ve doğrulama sonucuna göre yeniden etiketlendi (yerel çalışma dosyası, pakette yok).
 4. Bu özeti dört Haiku çürütmeye çalıştı. Haklı çıktıkları yerler düzeltildi, yanıldıkları üç yer yerel metinle gösterildi.
 
 Alıntılar: betiğin yakaladığı 109 alıntının 98'i kaynakta birebir bulundu (26'sı yerel metinde, 72'si kaynak yeniden açılarak). 10'u kısmen tuttu, bunların çoğunda atıf yanlış. 1'i yanlış. Ayrıntı `raporlar/anlatim/00-dogrulama.md` dosyasında.

@@ -1,7 +1,7 @@
 # 11 - Türk sözlü anlatı geleneği ve tekrarın işlevi (a11-sozlu-anlati)
 
 Kapsam: Dede Korkut kalıp sözleri, âşık ve meddah anlatısı, sözlü kültür ölçütleri (Ong) ve bunların Türk düzyazısına etkisi. Genel konu: sözlü anlatıda tekrar ve kalıp ne zaman işlevseldir.
-Yöntem: WebSearch ile bulunan kaynaklar WebFetch ile açıldı; PDF'ler pdftotext ile metne çevrildi (_calisma/ altında). Açılamayan iddialar "DOĞRULANAMADI" olarak işaretlendi.
+Yöntem: WebSearch ile bulunan kaynaklar WebFetch ile açıldı; PDF'ler pdftotext ile metne çevrildi (metinler pakette yok). Açılamayan iddialar "DOĞRULANAMADI" olarak işaretlendi.
 
 ## Bulgular
 

@@ -2,7 +2,7 @@
 
 Kapsam: Bir anlatımın sözcük sayısıyla anlattığı şey arasındaki oranı ölçen kavramlar (sözcüksel yoğunluk, önerme yoğunluğu, bilgi yoğunluğu), çeviri Türkçesinde açıklaştırma, büyük dil modellerinde gereksiz uzunluk ve okur tercihine dair deneyler. Çalışma, Haiku ajanlarıyla yapılmış tek turluk bir taramadır; doğrulanan kaynaklar aşağıda işaretli.
 
-Not: Bu dosya, `arastirma/anlatim/` altındaki 01 ve 02 dosyalarından ayrı yazıldı. Ateşman okunabilirlik formülü ve TrGLUE istatistikleri `07-ritim-cumle.md` ile örtüşebilir; ayrıntılı çapraz kontrol yapılmadı.
+Not: Bu dosya, bu klasördeki 01 ve 02 dosyalarından ayrı yazıldı. Ateşman okunabilirlik formülü ve TrGLUE istatistikleri `07-ritim-cumle.md` ile örtüşebilir; ayrıntılı çapraz kontrol yapılmadı.
 
 ## Bulgular
 
