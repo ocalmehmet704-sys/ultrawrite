@@ -5,6 +5,19 @@ description: Türkçe roman, öykü, sahne ya da bölüm yazarken veya düzeltir
 
 # ultrawrite: Türkçe kurmaca yazımı
 
+## Önce bölümleri oku (zorunlu)
+
+Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe başlamadan **her birini Read aracıyla aç**; yollar bu skill'in klasörüne göredir. Açmadan yazma ve denetleme. Açamadığın dosya olursa yazara söyle.
+
+1. `bolumler/01-baslamadan-sor.md`
+2. `bolumler/02-inisiyatif.md`
+3. `bolumler/03-civi-kurallar.md`
+4. `bolumler/04-yazim-sirasi.md`
+5. `bolumler/05-arka-plan-ajan.md`
+6. `bolumler/06-duzeltme-modu.md`
+7. `bolumler/07-paralel-hikaye.md`
+8. `bolumler/08-kanit-duzeyleri.md`
+
 ## DUR: önce alt skill'leri çağır
 
 ultrawrite bir ailedir. Bu dosya yöneticidir: soruları, ilkeyi, kuralları ve yazım sırasını taşır. Kuralların gerekçesi, örnekleri ve sınırları alt skill'lerdedir. Yalnızca bu dosyayla yazarsan skill'i kullanmamış olursun.
