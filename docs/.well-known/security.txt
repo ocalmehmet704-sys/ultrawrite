@@ -1,0 +1,2 @@
+Contact: https://github.com/ocalmehmet704-sys/ultrawrite
+Preferred-Languages: tr, en
