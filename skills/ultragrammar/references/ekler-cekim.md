@@ -306,7 +306,7 @@
   - "belki ki" → "belki" (kalıp bitişik)
   - "kaldıki gelmedi" → "kaldı ki gelmedi" (bağlaç ayrı)
 - **Kurmacada kullanım:** "Oysaki" ve "sanki" anlatıcının kuşkusunu ya da karşıtlığını taşır: *Sanki hiç olmamış gibi.*
-- **Kaynak:** TDK, Bağlaç olan ki'nin yazılışı: https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-kinin-yazilisi/ (arama özetinde görüldü; sayfa açılmadı).
+- **Kaynak:** TDK, Bağlaç olan ki'nin yazılışı: https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-kinin-yazilisi/ (sayfa açıldı; bkz. T3 ve T4 raporları).
 
 ---
 
