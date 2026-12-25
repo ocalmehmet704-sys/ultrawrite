@@ -225,7 +225,7 @@
 - **Kural:** Soru ekini sorulan ögenin hemen arkasına, ayrı yaz; ek fiil çekimine göre ünlü uyumuna uy.
 - **Neden:** Soru eki gelenekleşmiş olarak ayrı yazılır. Ondan sonra gelen kişi ekleri ise ona bitişik yazılır. Sorulan öge vurgulu olduğu için yerini belirler.
 - **Yanlış → Doğru:**
-  - "geldinmi" → "geldin mi"
+  - "geldinmi?" → "geldin mi?"
   - "Gelir mi misin" → "Gelir misin?"
   - "Sen geldin mi?" (sorulan "sen") → "Sen mi geldin?"
 - **Kurmacada kullanım:** Sorunun yeri vurguyu belirler: *Sen mi geldin?* (kim geldi?) ile *Geldin mi?* (geldin mi?) arasında fark vardır.
