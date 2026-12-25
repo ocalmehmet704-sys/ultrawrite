@@ -90,3 +90,8 @@ Kalan sorunlar:
 - Site tarama: 8 skill skiller.html, index, kurulum, dayanak, slop sayfalarında tutarlı. Sitemap lastmod 2026-12-25. 404 sitemap'te yok (doğru).
 - find-skills: "markdown documentation site" ve "github pages" aramalarında düşük kurulum sayılı sonuçlar; site derinleştirme için mevcut skill ailesi yeterli, harici skill eklemesi gerekmedi.
 - Kalan: büyük skill parçalama planı (A yaklaşımı: indeks + bolumler/) henüz siteye yansıtılmadı; onay sonrası eklenebilir.
+## Tur 6 devam (parçalama taslakları)
+- `skills/icindekiler/` rehber eklendi (README, harita, cagri-sirasi).
+- Büyük skill’ler için README taslakları eklendi (ultrawrite, ultracheck, ultragrammar, ultracraft, ultratense, ultraworld).
+- ultracheck/bolumler/01-wiki-isaretleri.md örnek dosyası eklendi (içerik henüz taşınmadı).
+- Commit’ler: dfb804d, 3a193f4, 6d1503f, 66ed17d, 5774732.
