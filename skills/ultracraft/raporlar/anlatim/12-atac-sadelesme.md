@@ -16,7 +16,7 @@ Yöntem: 3 kaynak tam metin olarak açıldı (Torun, Ari, Balyemez), 2 TDK söyl
 **2. Ataç'ın "az sözle çok şey" okuması ve eleştirmenin tanımı**
 - Ne: Ataç'ı izleyen yazarlar ve eleştirmenler, onun en büyük katkısını gereksiz ögeleri ayıklayan, en kestirme anlatımı gösteren yazar olarak tanımlar.
 - Kaynak: Elif Ari, "Ataç'ın Sözcükleri ve Dile Müdahale Konusu", Akademik Dil ve Edebiyat Dergisi 5(4), 2021, s. 2303-2321, https://doi.org/10.34083/akaded.1008596 (Aydın 2002, s. 842'den aktarım).
-- Alıntı: "Güzel yazmak, az sözle çok şey anlatmak biçiminde de anlaşılabilir."
+- Alıntı (Arı'nın kendi değerlendirmesi): "Güzel yazmak, az sözle çok şey anlatmak biçiminde de anlaşılabilir."
 - Kullanım: Redaksiyonda ilk hedef, bir fikri iki kez söyleyen, süs ya da çift sözcüklü tekrar kuran cümlelerdir. Örnek: Kötü: "Bu konudaki görüşlerimi bir kez daha tekrar etmek istiyorum." İyi: "Görüşümü yineleyeyim." (12 → 3 sözcük, anlam aynı.)
 - Kanıt düzeyi: zanaat (eleştirmenin yorumu; Ari'nin aktardığı tanım).
 - Güvenilirlik: orta. Ari bu tanımı Aydın'dan aktarıyor; Aydın'ın kitabı açılmadı.

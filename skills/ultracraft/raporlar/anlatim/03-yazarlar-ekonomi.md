@@ -41,7 +41,7 @@ Not: Bu çalışmada sayfa içeriği WebFetch ile açılıp doğrulananlar: Wiki
 **5. Hemingway buzdağı: anlatılanın büyük kısmı açık yazılmaz; ama ilkenin kendisi sayısal bir ölçüt değil.**
 - Ne: Hemingway, *Death in the Afternoon* (1932) bölüm 16'da buzdağı benzetmesini kullanır: hareketin ihtişamı suyun üstündeki sekizde birden gelir. Paris Review'daki 1958 röportajında "I always try to write on the principle of the iceberg" der.
 - Kaynak: Wikipedia, "Iceberg theory", https://en.wikipedia.org/wiki/Iceberg_theory (Oliver 1999, s. 322'den dolaylı alıntı); Paris Review, "The Art of Fiction No. 21", Spring 1958 (tam metne 403 nedeniyle erişilemedi; cümle arama özetinde görüldü, DOĞRULANAMADI).
-- Alıntı: "The dignity of movement of an ice-berg is due to only one-eighth of it being above water." (17 kelime, ikincil kaynaktan.) Not: "seven-eighths" biçimindeki sürüm doğrulanamadı; Wikipedia'da aynı sözün iki farklı biçimi bulunuyor, orijinali bulunmadı.
+- Alıntı: "The dignity of movement of an ice-berg is due to only one-eighth of it being above water." (17 kelime, ikincil kaynaktan.)
 - Kullanım: Duyguyu adıyla yazmak yerine davranışla göster. Kötü: "Çok üzgündü ve ağlamak istiyordu." İyi: "Çayını içmedi, bardağı soğumaya bıraktı." Burada 7 sözcük ile duygu okura geçiyor; "çok" ve "ve ağlamak istiyordu" kaldırıldı. Bu bir sayı azaltma değil, anlatılanın yerini değiştirme.
 - Kanıt düzeyi: zanaat (yazarın kendi sözü; ilke bir benzetme, deneysel değil).
 - Güvenilirlik: orta. Alıntı ikincil; Paris Review metni erişilemedi.

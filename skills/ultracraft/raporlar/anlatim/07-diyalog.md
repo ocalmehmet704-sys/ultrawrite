@@ -12,7 +12,7 @@ Kapsam: Türkçe diyalog yazımı; konuşma dili özellikleri (söylem belirleyi
 
 2. **Ne:** Söz eklentisi kaldırıldığında karakterin sesi doğrudan geçer (serbest dolaysız söz); bu biçim karakter sözdiziminin en çok göründüğü yerdir: soru, ünlem ve emir cümleleri.
    **Kaynak:** Yılmaz 2022 (yukarıda). Kuramsal kaynak: Toolan, M. (2006), Leech & Short (2007), Yılmaz'ın aktardığıyla.
-   **Alıntı:** "Karakter sözdizimi en çok soru, ünlem ve emir cümlelerinde kendini belli eder" (yazarın Türkçe çevirisi; orijinal Toolan 2006, s. 702).
+   **Alıntı:** "Karaktere has söz diziminin kullanımı en çok soru, ünlem ve emir cümlelerinde kendini belli eder." (yazarın Türkçe çevirisi; orijinal Toolan 2006, s. 702).
    **Kullanım:** Kısa, eklentisiz replikte karakter ayırt edici söz dizimi (ünlem, soru, emir) taşımalı. Eklenti yerine karakterin kendi sözü konuşmacıyı gösterir:
    - Kötü: "Gelmeyeceğim, dedi Ayşe, çok yoruldum, anlıyor musun?" *(eklenti ortada, "çok yoruldum" açıklama kuyruğu)*
    - İyi: "Gelmiyorum. Yoruldum be." *(kişi sesi ünlem ve "be" ile, eklenti gerekmez)*

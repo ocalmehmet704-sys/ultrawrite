@@ -23,7 +23,7 @@ Not: Doğrulanan kaynak sayısı 6 doğrudan okunmuş (Balcı 2006, Akboğa 2024
 
 3. **Ne:** Okur, metinde açıkça verilmeyen bilgileri çıkarım yoluyla durum modeli içinde kurar. Çıkarım, durum modeli kurulurken de yapılır ve durum modeli çıkarım koleksiyonundan fazlasıdır: metinde açıkça söylenenle çıkarımların bileşimidir.
    **Kaynak:** Rolf A. Zwaan & Gabriel A. Radvansky, "Situation Models in Language Comprehension and Memory", Psychological Bulletin 123(2), 1998, s. 162-185. Tam metin: https://sites.ualberta.ca/~dmiall/Cognitive/Readings/Zwaan_Radvansky_1998.pdf
-   **Alıntı:** "situation models are more than collections of inferences" (s. 163).
+   **Alıntı:** "... more than collections of inferences" (s. 163).
    **Kullanım:** Bir boşluğun okura yük olmadan kapanması için, okurun bilgi kümesinden çıkarılabilecek bir ipucu gerekir. Metin, bir olayın nedenini söylemeden önceki ya da sonraki somut olaydan çıkarılabilecek biçimde kurulur. Örnek (yazılmıştır):
    - Kötü: "Hasan korktu, çünkü karanlıkta birinin olduğunu fark etmişti."
    - İyi: "Hasan karanlıkta durdu. Nefesini tuttu, kapıyı yavaşça kapattı."
@@ -33,7 +33,7 @@ Not: Doğrulanan kaynak sayısı 6 doğrudan okunmuş (Balcı 2006, Akboğa 2024
 
 4. **Ne:** Hemingway'in "buzdağı" ilkesi: yazar bir şeyi bilerek atlayabilir; okur atlananı hisseder. Atlama yalnızca yazarın o şeyi bildiğinde işe yarar; bilmeden atlanan şey metinde "boş yer" bırakır.
    **Kaynak:** Ernest Hemingway, Death in the Afternoon (1932), bölüm 16; "The Art of the Short Story" (Meyers 1985, s. 114'e atıfla). Özet ve alıntılar Wikipedia "Iceberg theory" maddesinden: https://en.wikipedia.org/wiki/Iceberg_theory
-   **Alıntı:** "You could omit anything if you knew that you omitted" (Wikipedia'nin aktardığı The Art of the Short Story'den).
+   **Alıntı:** "You could omit anything if you knew that you omitted ..." (Wikipedia'nin aktardığı The Art of the Short Story'den).
    **Kullanım:** Yazar kurgunun iskeletini bilir; okura yalnızca üst yüzeyi verir. Örnek (yazılmıştır):
    - Kötü (bilmeden atlama, boş yer): "Kapıyı açtı. Bir şey söylemedi. Ertesi gün geri döndü."
    - İyi (bilinen atlama, ipucu var): "Kapıyı açtı, sustu. Kolundaki çamur hâlâ kurumamıştı."

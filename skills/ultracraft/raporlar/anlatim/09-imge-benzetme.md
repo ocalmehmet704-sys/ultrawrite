@@ -16,7 +16,7 @@ Yöntem: 30'a yakın arama/istek. Açılıp kontrol edilen kaynak sayısı 10 (9
 **2. Türkçede benzetme yapısı ve mecaz ayrımı (Güleroğlu 2024)**
 - Ne: Alegori, metafor, mecaz ve benzetme sık karıştırılır; benzetme iki farklı varlık arasında benzerlik kurarak anlam üretir; metafor soyut bir şeyi somut bir nesneyle anlatır.
 - Kaynak: Selin Güleroğlu, "Dilin Anlam Dünyası: Alegori, Metafor, Mecaz ve Benzetme", Turkish Academic Research Review 9/2, 2024, ss. 164-187, DOI 10.30622/tarr.1444572, https://dergipark.org.tr/en/pub/tarr/article/1444572
-- Alıntı: Doğrudan alıntı doğrulanamadı; sayfadan çıkarılan özet: kavramlar işlevce örtüştüğü için ayrıştırılmalıdır. Arama özetindeki örnek: "gözleri deniz gibi" (benzetme, mecaz örneği olarak).
+- Alıntı: Doğrudan alıntı doğrulanamadı; sayfadan çıkarılan özet: kavramlar işlevce örtüştüğü için ayrıştırılmalıdır. Arama özetindeki örnek: "gözleri deniz gibi" (kaynak bunu metaforik ifade örneği olarak verir).
 - Kullanım: "Soyut duyguyu somut nesneyle anlatmak" metaforun işi olduğuna göre, yazarın soyutu (kederi, korkuyu) somut bir şeyle kurması gerekir. Kötü: "Kederi bir benzetmeyle anlatacak olursak, bu kederin ağırlığı gibiydi." Kendi örneğim, kaynaksız. İyi: "Omzu çöktü." Burada imge, söylenen duyguyu açıklamadan taşır.
 - Kanıt düzeyi: zanaat (kavramsal analiz; deneysel veri içermiyor, sayfada "veri" ya da örneklem yok).
 - Güvenilirlik: orta. Sayfa ve künye doğrulandı; hakem süreci ve tam metin argümanı açılmadı.
@@ -24,7 +24,7 @@ Yöntem: 30'a yakın arama/istek. Açılıp kontrol edilen kaynak sayısı 10 (9
 **3. Kavramsal metafor: düşünceyi taşıyan imge**
 - Ne: Lakoff ve Johnson (1980) metaforu dilin süsü değil, düşünce ve eylemin yapısı sayar. Örnek kalıp: "ARGUMENT IS WAR" (tartışma savaştır); kuramsal kalıp: "love is a journey".
 - Kaynak: "Metaphors We Live By", Wikipedia (İngilizce), 1980, University of Chicago Press, https://en.wikipedia.org/wiki/Metaphors_We_Live_By ve "Conceptual metaphor", https://en.wikipedia.org/wiki/Conceptual_metaphor
-- Alıntı: "a matter of thought and not merely of language" (İngilizce orijinal, Wikipedia özetinden)
+- Alıntı: "metaphors are matter of thought and not merely of language" (Wikipedia, Conceptual metaphor maddesi)
 - Kullanım: Bir karakterin metaforları karakterin dünyasını ele verir. Tartışma içinde "savaş" dili kullanan bir karakter, tartışmayı savaş gibi görüyorsa bu, yazarın açıklamasına gerek kalmadan karakteri gösterir. Kötü: "Adam tartışmayı kazanmak istiyordu, çünkü onun için her konuşma bir savaştı." Kendi örneğim. İyi: "Adam karşısındakinin cephesini aradı." Açıklama kuyruğu yok, imge karakterin dili.
 - Kanıt düzeyi: kuramsal; ampirik destek karışık (aşağıda).
 - Güvenilirlik: orta. Wikipedia'nın eleştiriler bölümü deneysel desteğin karışık olduğunu, metaforların işlenmesinin literal dile göre daha zor olduğunu belirtiyor (ikincil özet).

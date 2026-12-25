@@ -32,7 +32,7 @@ Kaynaklar: DergiPark (Akademik Dil ve Edebiyat, Hikmet-Akademik, Humanitas, Hace
 **4. SDS ile ironi: anlatıcı yargı vermeden karakterin sözünü aynen bırakır**
 - Ne: Anlatıcı karakterin (eşin) sözünü kendi sözdizimine çevirmeden aktarır; bu, anlatıcının katılmadığını gösterir ve okuru ironiye yönlendirir.
 - Kaynak: Yılmaz 2022, aynı makale, s. 1879-1880 (Ayfer Tunç, "Doğru", Tunç 2013, s. 126'dan alıntı).
-- Alıntı: "Hayatımız çok doğru ve bir o kadar sıkıcı, artık böyle yaşamak istemiyorum." (13 sözcük)
+- Alıntı (Tunç): "Hayatımız çok doğru ve bir o kadar da sıkıcıymış, artık böyle yaşamak istemiyormuş." (-mIş'sız biçimi Yılmaz'ın varsayımsal örneğidir.)
 - Kullanım: Eşin sözü "söyledi" olmadan, anlatıcının metninde kalır; anlatıcının yargısı yazılmaz, okur boşluğu kendisi doldurur. Kötü: "Eşi, hayatlarının sıkıcı olduğunu ve artık böyle yaşamak istemediğini söyledi." (16 sözcük, iletme, anlam aynı ama ironi kaybolur). İyi: "Hayatımız çok doğru ve bir o kadar sıkıcı, artık böyle yaşamak istemiyorum." (13 sözcük). Kötü örnek türetilmiştir.
 - Kanıt düzeyi: kanıtlı (hakemli çözümleme; ironinin SDS'den geldiği yorumu yazarın)
 - Güvenilirlik: Orta. Yorum tek hikâyeye dayanıyor.
