@@ -16,7 +16,7 @@ Ana ilke: **Bir cümle, anlattığı şeye oranla iş görmeyen sözcük taşıd
 | **ultracraft** | Zanaat: ana ilkenin araştırma dayanağı, betimleme, diyalog, yazar teknikleri, *1984* çözümlemesi. |
 | **ultraworld** | Arka plan dünyası ve paralel hikâye (`/u-mod`). |
 | **ultrabrutal** | Brutal kitle seviyesi. |
-| **ultra-pysco** | Uzun süreli duygu eğrisi takibi; ilk denemeler tutmayınca devreye girer. |
+| **ultra-pysco** | Yazarın vermek istediği duyguyu anlar, duygu grafiğini yazmadan önce planlar. |
 
 ultrawrite tek başına yazmaz: önce ultragrammar, ultratense, ultravoice, ultracheck ve ultracraft'ı yükler, her birinden bir kuralı yazara söyleyerek yüklediğini kanıtlar.
 

@@ -1,5 +1,8 @@
 # Site değişiklikleri
 
+## 2026-12-26
+- v3.6.0 yayını: dokuz skill, yeni ultra-pysco, bölüm okuma talimatları
+
 ## 2026-12-25
 - v3.6.0 skill parçalama siteye işlendi
 - Psikolojik çekicilik: kayıp çerçevesi, neden yükle, neden şimdi
