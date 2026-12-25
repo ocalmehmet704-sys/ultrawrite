@@ -101,6 +101,8 @@ Sınırlayan: (a) Williams'ın "yararlı, hatta gerekli" isimleştirmeleri, "en 
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetim tarihi: 2026-11-25. Dört bulgunun kaynakları açıldı. Yalnızca sayfada görülen alıntılar DOĞRULANDI yazıldı; açılamayan alıntılar AÇILAMADI olarak işaretlendi. Bu, kaynağın yanlış olduğu anlamına gelmez.
 
 **Bulgu 1, Williams (Michigan Bar Journal PDF): AÇILAMADI.** İki alıntı ("When the nominalization follows a verb...", "In some cases, nominalizations are useful...") PDF'de bulunamadı. Dosya taranmış görüntü olarak döndü, okunabilir metin yoktu. Alıntılar kaynakta doğrulanmadı; kural düzeyi zanaat olarak kalmalı.

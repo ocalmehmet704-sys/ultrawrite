@@ -105,6 +105,8 @@ Yöntem: WebSearch ile bulunan kaynaklar WebFetch ile açıldı; PDF'ler pdftote
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi notu: Aşağıdaki kontroller, rapor gövdesi değiştirilmeden yapılmıştır. Açılamayan kaynaklar "yanlış" sayılmamıştır; yalnızca doğrulanamamıştır.
 
 ### 1. Kaynak doğrulaması (4 bulgu)

@@ -127,6 +127,8 @@ Sınırlayan:
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi ajan. Dört bulgu kaynaktan kontrol edildi. Rapor gövdesi değiştirilmedi.
 
 ### 1. Kaynak doğrulaması

@@ -96,6 +96,8 @@ Kapsam: Türkçe diyalog yazımı; konuşma dili özellikleri (söylem belirleyi
 - Diyalog yazımına özel Türkçe ölçüm (diyalogda ünlem, eksiltme, ya da söz eklentisi oranı) bulunamadı. Bütün diyalog kuralları bu yüzden zanaat düzeyinde kalır.
 
 ## Denetim
+
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
 Denetçi: ajan (Haiku 5.5), 2026-11-25. Rapor gövdesi değiştirilmedi.
 
 ### 1. Kaynak kontrolü (4 bulgu)

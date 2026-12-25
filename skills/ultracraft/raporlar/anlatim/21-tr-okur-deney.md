@@ -107,6 +107,8 @@ Sınırlayan: Okunabilirlik formülleri, yani sözcük ve cümle uzunluğu, anla
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi kontrolü bu oturumda kaynakları açarak yapıldı. Rapor gövdesi değiştirilmedi.
 
 ### Kaynak doğrulaması (4 bulgu)

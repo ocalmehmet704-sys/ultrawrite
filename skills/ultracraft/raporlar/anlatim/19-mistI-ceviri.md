@@ -71,6 +71,8 @@ Not: 04 ve zaman-ekleri.md dosyalarında Yangın (2020) ve -mIştI'nın öncelik
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi: kaynak kontrolü (4 bulgu), kanıt düzeyi, örnek ve kural incelemesi.
 
 ### 1. Kaynak kontrolü

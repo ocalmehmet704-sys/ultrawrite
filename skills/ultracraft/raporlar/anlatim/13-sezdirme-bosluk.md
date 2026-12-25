@@ -104,6 +104,8 @@ Not: Doğrulanan kaynak sayısı 6 doğrudan okunmuş (Balcı 2006, Akboğa 2024
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi kontrolü: dört bulgu seçildi (1, 3, 4, 5) ve kaynakları WebFetch ile açıldı. Gövde değiştirilmedi.
 
 ### Kaynak sonuçları

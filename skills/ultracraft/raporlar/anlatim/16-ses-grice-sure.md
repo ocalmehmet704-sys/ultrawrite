@@ -115,6 +115,8 @@ Kapsam: (a) düzyazıda ses tekrarı ve ahenk, (b) Grice nicelik ilkesi ve fazla
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetim tarihi: 2026-11-25. Gövde değiştirilmedi.
 
 ### 1. Kaynak doğrulaması (dört bulgu)

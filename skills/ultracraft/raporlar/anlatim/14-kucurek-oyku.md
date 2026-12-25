@@ -130,6 +130,8 @@ Romanda aktarım için not: küçürek öykünün yoğunluk teknikleri (imge, so
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi notu: Aşağıdaki bulgular, rapor gövdesi değiştirilmeden, kaynak PDF/sayfaların denetçi tarafından açılmasıyla kontrol edildi. Varışoğlu PDF'i doğrudan indirilip (pdftotext ile) okundu; Şimşek ve Tümer PDF'leri için doğrudan indirme sunucu tarafından reddedildi, WebFetch'in önbelleğe aldığı PDF'lerden metin çıkarıldı.
 
 **Kaynak doğrulaması (4 bulgu)**

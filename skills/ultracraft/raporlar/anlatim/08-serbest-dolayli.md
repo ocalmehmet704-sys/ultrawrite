@@ -98,6 +98,8 @@ Sınırlayan: (a) SDS, tag'leri atmanın bedeli olarak belirsizlik üretir; kayn
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Kontrol tarihi: 2026-11-25. Dergi PDF'leri WebFetch ile okunamadı; PDF'ler pdftotext ile metne çevrilip alıntılar aranarak doğrulandı.
 
 **Kaynak doğrulaması (5 bulgu)**

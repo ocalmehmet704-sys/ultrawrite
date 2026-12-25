@@ -107,6 +107,8 @@ Sınırlayan: Ataç'ın kendi uygulaması aşırıya kaçmış, okur anlamadığ
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 **Kaynak kontrolü (seçilen 4 bulgu)**
 
 - **Bulgu 1** (Torun 2014, "Zengin dil..." alıntısı): **AÇILAMADI**. TDK PDF'i metin olarak okunamadı (sıkıştırılmış akış). Alıntı ve atıf doğrulanmadı.

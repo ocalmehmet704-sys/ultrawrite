@@ -97,6 +97,8 @@ Dönüş notu: Türkçe kaynakların büyük çoğunluğu (Altun, Armağan, Bayr
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetim tarihi: 2026-11-25. Dört bulgunun kaynağı doğrudan açıldı (Wikipedia Simile, Wikipedia Conceptual metaphor, DergiPark tarr/1444572, DergiPark akusosbil/1674879).
 
 ### 1. Kaynak kontrolü

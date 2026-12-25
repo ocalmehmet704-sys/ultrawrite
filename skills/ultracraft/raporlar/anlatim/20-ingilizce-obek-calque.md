@@ -74,6 +74,8 @@
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 Denetçi ajan, yukarıdaki gövdeye dokunmadan dört bulguyu kaynak URL'leri üzerinden kontrol etti.
 
 **Kaynak doğrulaması**

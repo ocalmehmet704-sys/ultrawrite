@@ -129,6 +129,8 @@ Durum: Kaynakların çoğu dergi makalesi ve ansiklopedi maddesidir. Birkaç kay
 
 ## Denetim
 
+> Bu bölüm ilk denetimin kaydıdır; ikinci tur sonuçları için 00-dogrulama.md geçerlidir.
+
 **Kaynak kontrolü (4 bulgu, WebFetch ile açıldı)**
 
 - Bulgu 1 (Ersin 2020, dergipark): AÇILAMADI. PDF ham ikili veri olarak döndü, metin okunamadı; alıntı doğrulanmadı. Rapordaki "metin açıldı, doğrulandı" iddiası bu kontrolle desteklenmiyor.
