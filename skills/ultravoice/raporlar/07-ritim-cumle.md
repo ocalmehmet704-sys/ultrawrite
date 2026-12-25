@@ -40,7 +40,7 @@ Yöntem notu: PDF'ler WebFetch ile kaydedilip `pdftotext` ile okundu. Arama öze
 - **Kullanım:** Ritim ölçüsü olarak yalnızca ortalama değil, cümle uzunluğu DİZİSİNİN yapısı (art arda iki cümlenin uzunluk ilişkisi, kümeleşme) ölçülebilir. YZ metninde "kısa, kısa, kısa, bir uzun, kapanış" gibi tekdüze döngü bu ölçüte karşı sınanabilir. Bu yalnızca bir ölçüm fikri, YZ'nin farkı henüz gösterilmedi.
 - **Güvenilirlik:** Orta. Hakemli ama yazarların kendi analizi, bağımsız tekrar bulamadım, kaç metin kullanıldığı özet sayfasında yok.
 
-### 5. Yaşa dayalı sözdizimi: depresyonlu konuşmada cümleler kısa (Romence, 105 kişi)
+### 5. Depresyona dayalı sözdizimi: depresyonlu konuşmada cümleler kısa (Romence, 105 kişi)
 
 - **Ne:** Majör depresyonlu 62 hasta ile 43 kontrolün yaklaşık 5 dakikalık anlatısında (konuşma, otomatik dökümlenip elle düzeltilmiş, Ro-LIWC2015) hastalar çok daha kısa cümleler kurdu: medyan 11,47 kelime/cümle, kontrolde 22,11 (p<0,001). Toplam kelime sayısı farklı değildi.
 - **Kaynak:** Frontiers in Psychology, 2024, doi 10.3389/fpsyg.2024.1355734. https://www.frontiersin.org/articles/10.3389/fpsyg.2024.1355734 (sayfanın ilk 100.000 karakteri okundu).

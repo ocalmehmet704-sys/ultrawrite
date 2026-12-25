@@ -183,7 +183,7 @@ Sıra değişmez: soru ve olası yanıtlar yazılır, seviye seçilir, sonra zar
 
 Seviyeler (eşik ve evet olasılığı): neredeyse kesin 11+ (%90); muhtemel 26+ (%75); 50/50 51+ (%50); pek muhtemel değil 76+ (%25); küçük ihtimal 91+ (%10).
 
-- Zar: 1-100 arası bir sayı (Bash: `shuf -i 1-100 -n 1`). Eşiğe eşit ya da yukarıdaysa "evet".
+- Zar: 1-100 arası bir sayı (Bash: `shuf -i 1-100 -n 1`; Bash yoksa model tek sayı üretir veya yazardan ister). Eşiğe eşit ya da yukarıdaysa "evet".
 - Zar tekrar atılmaz. Sonuç beğenilmezse olasılık kaydı yazarın kararıyla yeniden açılır ve gerekçesi yazılır.
 - Olağandışı yanıt (eşleşme) için kural yazar tarafından tanımlanır. Kaynaklarda doğrulanmış bir çift zar kuralı yoktur. Olağandışı yanıt her zaman büyük karar sayılır ve kuyruğa gider.
 - Kayıt biçimi: `soru | seviye | zar | sonuc | gerekce | taslak`. Gerekçesiz sonuç yazılmaz.

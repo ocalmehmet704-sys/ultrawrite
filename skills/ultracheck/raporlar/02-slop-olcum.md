@@ -60,7 +60,7 @@ Doğrulama notu: "Alıntı" alanındaki metinler ya PDF'ten doğrudan okundu (An
 ### 6. İnsan çiftleri: yaratıcılık bireyde artıyor, kümede çeşitlilik düşüyor
 - **Ne:** GPT-4'ten fikir alan yazarların hikâyeleri daha yaratıcı/iyi yazılmış bulunuyor ama birbirine daha çok benziyor; en çok yararlanan, en az yaratıcı yazarlar.
 - **Kaynak:** Doshi ve Hauser, "Generative AI enhances individual creativity but reduces the collective diversity of novel content", Science Advances 10(28), 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532
-- **Sayılar:** 293 yazar, 600 değerlendirici, 3.519 değerlendirme; koşullar: YZ'siz, 1 YZ fikri, 5 YZ fikri. Benzerlik (OpenAI gömme, kosinüs x100): 1 fikirde b=0,871, insan-yalnız koşulun aralığının %10,7'si; 5 fikirde %8,9. Yeni-lik +%5,4 / +%8,1; düşük-DAT yazarlarda yazı kalitesi +%26,6'ya kadar. Değerlendiriciler YZ fikri alanlara en az %25 "sahiplik" cezası uygulamış.
+- **Sayılar:** 293 yazar, 600 değerlendirici, 3.519 değerlendirme; koşullar: YZ'siz, 1 YZ fikri, 5 YZ fikri. Benzerlik (OpenAI gömme, kosinüs x100): 1 fikirde b=0,871, insan-yalnız koşulun aralığının %10,7'si; 5 fikirde %8,9. Yenilik +%5,4 / +%8,1; düşük-DAT yazarlarda yazı kalitesi +%26,6'ya kadar. Değerlendiriciler YZ fikri alanlara en az %25 "sahiplik" cezası uygulamış.
 - **Alıntı:** yok (sayılar sayfadan).
 - **Kullanım:** YZ'den fikir/öneri almak taslağı ortalamaya çeker; fikir kaynağı olarak kullanılacaksa beş seçenek istemek tek seçenekten iyi görünüyor, ama çıktıyı olduğu gibi almak yerine karşıt yöne gitmek gerekir (yorum).
 - **Güvenilirlik:** Yüksek (Science Advances, açık veri). Sınırı: kısa (8 cümlelik) hikâyeler, GPT-4, çevrimiçi katılımcılar.
