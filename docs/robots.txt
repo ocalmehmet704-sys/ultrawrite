@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://ocalmehmet704-sys.github.io/ultrawrite/sitemap.xml
+
+# humans.txt: https://ocalmehmet704-sys.github.io/ultrawrite/humans.txt
