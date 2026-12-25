@@ -20,7 +20,7 @@ export async function initYedek(canvas, opts = {}) {
   function ciz() {
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth; H = window.innerHeight;
+    W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
     const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
     if (canvas.width !== pw) canvas.width = pw;
     if (canvas.height !== ph) canvas.height = ph;

@@ -479,7 +479,7 @@ export function initKagit(opts) {
     g.style.filter = 'blur(' + lerp(r.b, 1.4, s).toFixed(1) + 'px)';
   }
   function medir() {
-    var vw = innerWidth, vh = innerHeight;
+    var vw = innerWidth, vh = (d.getElementById('su') || {}).clientHeight || innerHeight; // sabit yükseklik
     sheets.forEach(function (sh) {
       if (sh.s > 0) return;
       var r = sh.el.getBoundingClientRect();

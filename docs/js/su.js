@@ -96,6 +96,7 @@ void main() {
     cos(ps.x * 0.015 - ps.y * 0.024 - t * 0.95) * 1.5 + cos(ps.x * 0.036 + t * 0.65) * 1.1 + cos(ps.y * 0.033 - t * 0.4) * 0.6);
   vec3 hl = vec3(0.0);
   float hlAmt = 0.0;
+  float tepe = 0.0, tepe2 = 0.0;
 
   // Halka dalgalar (daire): dibi radyal kirar, kenarda ince parlama
   for (int i = 0; i < ${MAX_RIPPLE}; i++) {
@@ -113,6 +114,13 @@ void main() {
     float e2 = (d - rad * 0.72) / (w * 1.2);
     off += dir * (e1 * exp(-e1 * e1) * 5.0 + e2 * exp(-e2 * e2) * 2.5) * fade;
     hlAmt += (exp(-e1 * e1) * 0.8 + exp(-e2 * e2) * 0.35) * fade;
+    float tp = exp(-e1 * e1 * 0.6) * sqrt(fade);
+    tepe += tp;
+    tepe2 += tp * tp;
+  }
+  float carp = clamp((tepe * tepe - tepe2) * 0.5, 0.0, 1.0);
+  if (carp > 0.001) {
+    off += (vec2(vnoise(ps * 0.09 + t * 6.0), vnoise(ps * 0.09 - t * 6.0)) - 0.5) * 22.0 * carp;
   }
   vec2 b = pb + off;
 
@@ -170,6 +178,12 @@ void main() {
 
   // Halka parlamasi
   col += hlAmt * mix(vec3(0.85, 1.0, 1.0) * 0.36, vec3(0.6, 0.75, 1.0) * 0.12, uNight);
+
+  // Dalga carpismasi: kesisim noktasinda sicrama ve damlaciklar
+  if (carp > 0.001) {
+    float damla = step(0.72, vnoise(ps * 0.35 + vec2(t * 3.0, -t * 2.0)));
+    col = mix(col, mix(vec3(0.97, 1.0, 1.0), vec3(0.70, 0.82, 1.0), uNight), clamp(carp * (0.65 + 0.6 * damla), 0.0, 0.9));
+  }
 
   // Seyrek yumusak parilti (yuzeyde)
   {
@@ -320,8 +334,11 @@ export async function initSu(canvas, opts) {
   let lastMs = 0;
   let rI = 0, bI = 0, fI = 0;
 
+  let sonW = 0, sonH = 0;
   function resize() {
-    const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+    const w = Math.max(1, canvas.clientWidth || window.innerWidth), h = Math.max(1, canvas.clientHeight || window.innerHeight);
+    if (w === sonW && h === sonH) return false;
+    sonW = w; sonH = h;
     let pr = Math.min(window.devicePixelRatio || 1, dprCap);
     const budget = mobile ? 1.6e6 : 3.2e6;
     if (w * h * pr * pr > budget) pr = Math.max(0.75, Math.sqrt(budget / (w * h)));
@@ -329,6 +346,7 @@ export async function initSu(canvas, opts) {
     renderer.setSize(w, h, false);
     uniforms.uDpr.value = renderer.getPixelRatio();
     uniforms.uCss.value.set(w, h);
+    return true;
   }
 
   function draw() {
@@ -368,8 +386,7 @@ export async function initSu(canvas, opts) {
     else if (!userPaused) start();
   }
   function onResize() {
-    resize();
-    if (!running) draw();
+    if (resize() && !running) draw();
   }
   function onLost(e) { e.preventDefault(); stop(); }
   function onRestored() { if (!userPaused && !document.hidden && !destroyed) { lastMs = performance.now(); start(); } }
