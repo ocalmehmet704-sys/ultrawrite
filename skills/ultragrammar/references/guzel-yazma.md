@@ -59,7 +59,7 @@ Anlatım bozukluğu, cümlenin anlamı okura yorulmadan ulaştırmaması ya da y
 - **Neden:** Zülfikar, deyimlerin hazır söz kalıbı olduğunu ve birini değiştirmenin anlamı bozduğunu yazar. "Kuştan korkan darı ekmez" yerine "Serçeden korkan darı ekmez" bu yüzden bozukluktur.
 - **Yanlış → Doğru:**
   - "Serçeden korkan darı ekmez." → "Kuştan korkan darı ekmez."
-  - "Dilleri bir karış çıkıp yere serildi." → "Dillerini bir karış dışarı çıkararak yere serildi." (Zülfikar'ın verdiği deyim "dilini bir karış dışarı çıkmak")
+  - "Dilleri bir karış çıkıp yere serildi." → "Dili bir karış dışarıda yere serildi." (Zülfikar'ın verdiği deyim "dilini bir karış dışarı çıkmak")
   - "Söz altındır, sükût gümüştür." → "Söz gümüşse sükût altındır."
 - **Kurmacada kullanım:** Yaşlı ya da yöresel bir karakterin doğru deyimi bile yerinde kullanması ses verir. Anlatıcı deyimi kendi kafasından değiştirirse okur kopar.
 - **Kaynak:** Zülfikar; atasözü biçimi **[G]**.
@@ -80,7 +80,7 @@ Anlatım bozukluğu, cümlenin anlamı okura yorulmadan ulaştırmaması ya da y
 - **Kural:** Yüklemi öznenin sayısına ve kişisine göre çek; "herkes", "her biri" gibi tekil öznelere çokluk eki getirme.
 - **Neden:** Türkçede sayı ve kişi ekleri yüklemde görünür. Zülfikar, "herkes"e -lar/-ler eklemenin açıkça yanlış olduğunu belirtir; *Türk Dili*'ndeki "Çokluk Kavramı ve -lar (-ler) Ekinin Kullanımı" (Nisan 2013) yazısı aynı konuyu işler.
 - **Yanlış → Doğru:**
-  - "Öğrenciler sınıfa girdi." → "Öğrenciler sınıfa girdiler."
+  - "Sen ve ben gidecek." → "Sen ve ben gideceğiz."
   - "Herkesler geldiler." → "Herkes geldi."
   - "Biz ve sen yarın gelecek." → "Biz ve sen yarın geleceğiz."
 - **Kurmacada kullanım:** Bilerek kurulan uyumsuzluk ağız ya da konuşma dilini çağırabilir; anlatıcı sesinde ise metni dağıtır.
@@ -329,7 +329,7 @@ Bu bölümdeki noktalama kuralları, TDK "Noktalama İşaretleri (Açıklamalar)
 - **Neden:** Zülfikar, hazır söz kalıplarının sabit kaldığını ve bunların yer yer kayıp gittiğini yazar; sık tekrarlanan kalıp klişeleşir ve okura hazır duygu verir.
 - **Yanlış → Doğru:**
   - "Yüreği ağzına geldi, dünya başına yıkıldı." → "Konuşamadı."
-  - "Gözlerinden yaşlar boşaldı." → "Gözleri doldu."
+  - "Gözlerinden yaşlar boşaldı." → "Burnunu koluna sildi."
   - "Kanı donmuştu." → "Kıpırdayamadı."
 - **Kurmacada kullanım:** Klişeyi tersine çevirmek ironi verir. Her cümlede klişe kullanmak anlatıyı düzleştirir.
 - **Kaynak:** Zülfikar (kalıp sabitliği ve kayma); klişe örnekleri **[G]**.
