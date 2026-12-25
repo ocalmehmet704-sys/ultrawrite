@@ -33,7 +33,7 @@ Not: 04 ve zaman-ekleri.md dosyalarında Yangın (2020) ve -mIştI'nın öncelik
 **4. Dolaylılık deneyleri çeviri doğruluğunu ayırt etmekte zorlanıyor; -mIştI kapsam dışı.**
 - Ne: Tosun (2024), 36 Türkçe-İngilizce iki dilli, 80 cümlelik makine çevirisi doğruluk yargısı. Ortalama hata tespiti yaklaşık %32. İlk el (-DI) cümleleri non-firsthand (-mIş) cümlelerine göre daha iyi tespit edildi; fark yalnızca Türkçe→İngilizce yönünde anlamlı.
 - Kaynak: Sümeyra Tosun, "Machine translation: Turkish–English bilingual speakers' accuracy detection of evidentiality and preference of MT", Cognitive Research: Principles and Implications 9, 10, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10873250/ (DOI 10.1186/s41235-024-00535-z; PMC'den okundu)
-- Alıntı: "Firsthand sentences were detected more accurately than non-firsthand sentences" (orijinal dil)
+- Alıntı: "Firsthand source's translation accuracy was detected better than non-firsthand source" (orijinal dil)
 - Kullanım: -mIştI'ye doğrudan uygulanamaz. Yalnızca şu sınır için: çeviride dolaylılık kolay fark edilmez, dolayısıyla çeviri hatası yazar tarafından da kaçabilir.
 - Kanıt düzeyi: kanıtlı (deney), ama konu kayması (-mIş, MT).
 - Güvenilirlik: orta. Yöntem sağlam; -mIştI için bir anlamı yok.
