@@ -49,7 +49,7 @@ Yöntem: 30'a yakın arama/istek. Açılıp kontrol edilen kaynak sayısı 10 (9
 - Ne: Açık benzetme, karşılaştırmayı okura gösterir; örtük metafor okurun kendisinin tamamlamasını ister. Bu fark, benzetmenin neden daha çok sözcük kullandığını da açıklar.
 - Kaynak: Wikipedia "Simile" (bkz. Bulgu 1); Gentner & Bowdle (2001) ile ilgili arama özeti (bkz. Doğrulanamayanlar).
 - Alıntı: Bulgu 1'deki İngilizce cümle.
-- Kullanım: Benzetmenin sözcük maliyeti, karşılaştırmanın yalnızca bir yönünü bırakırsa düşer. Kötü: "Yüzü, tıpkı bir kağıt gibi bembeyazdı." İyi: "Yüzü kağıttı." Kendi örneğim; ikincisinde bir benzerlik ima edilir, sözcük sayısı yarıya iner.
+- Kullanım: Benzetmenin sözcük maliyeti, karşılaştırmanın yalnızca bir yönünü bırakırsa düşer. Kötü: "Yüzü, tıpkı bir kağıt gibi bembeyazdı." İyi: "Yüzü kağıttı." Kendi örneğim; ikincisinde bir benzerlik ima edilir, sözcük sayısı üçte birin altına iner.
 - Kanıt düzeyi: zanaat/tanım. Deneysel destek bu başlıkta doğrulanamadı.
 - Güvenilirlik: düşük-orta. Yalnızca tanım ve kendi örneğim.
 
