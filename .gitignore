@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Local / agent work
+gece/site-ekran/
+gece/**/*.png
+gece/**/*.jpg
+gece/**/*.webp
+*.log
+tmp/
+scratch/
+.scratch/
+
+# Node / build (if ever)
+node_modules/
+dist/
+.cache/
+
+# Secrets
+.env
+.env.*
+!.env.example

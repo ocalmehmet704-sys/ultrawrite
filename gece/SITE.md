@@ -80,3 +80,9 @@ Kalan sorunlar:
 
 ## Ahtapot kaldırıldı, yerine köpük
 - Ahtapot tamamen silindi (kod, `docs/img/`, v6/v7 görüntüleri, mürekkep bulutu `.kg-mur`). Kâğıt batarken yazı değişimi artık yoğun köpükle gizlenir: `docs/js/kagit.js` içinde `kopukKur/kopukCiz` (tek `<canvas>`, kâğıttan %13 taşar, kabarcık sprite'ları, kenardan ortaya belirir, 850'de örter, 850-1400 kabarır ve patlar, çıkışta kenara akıp söner). Hareket azaltmada kurulmaz. Sahnedeki köpük (`su.js foam`) kalınlaştı: 6 yuva, 3,8 sn, geniş bant, daha çok kabarcık. Hero başlığındaki örtü (`.kg-kop`) köpük renginde.
+
+## 2026-12-25 — depo temizliği
+- `gece/site-ekran/` (116 PNG, ~71 MB) kaldırıldı. Bunlar gece turu test ekran görüntüleriydi; ana dalda yer kaplıyordu.
+- Kök `.gitignore` eklendi: `gece/site-ekran/`, OS/editör artıkları, `.env`.
+- `docs/sitemap.xml` lastmod → 2026-12-25 (v3.5.3 ile hizalı).
+- Not: geçmiş commit blob'ları hâlâ sunucuda. Kalıcı küçültme için history rewrite + force-push gerekir.
