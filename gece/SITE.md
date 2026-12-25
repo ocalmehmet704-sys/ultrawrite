@@ -86,3 +86,7 @@ Kalan sorunlar:
 - Kök `.gitignore` eklendi: `gece/site-ekran/`, OS/editör artıkları, `.env`.
 - `docs/sitemap.xml` lastmod → 2026-12-25 (v3.5.3 ile hizalı).
 - Not: geçmiş commit blob'ları hâlâ sunucuda. Kalıcı küçültme için history rewrite + force-push gerekir.
+## Tur 6 (2026-12-25 20:16, Grok timebox)
+- Site tarama: 8 skill skiller.html, index, kurulum, dayanak, slop sayfalarında tutarlı. Sitemap lastmod 2026-12-25. 404 sitemap'te yok (doğru).
+- find-skills: "markdown documentation site" ve "github pages" aramalarında düşük kurulum sayılı sonuçlar; site derinleştirme için mevcut skill ailesi yeterli, harici skill eklemesi gerekmedi.
+- Kalan: büyük skill parçalama planı (A yaklaşımı: indeks + bolumler/) henüz siteye yansıtılmadı; onay sonrası eklenebilir.
