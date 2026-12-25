@@ -1,21 +1,15 @@
 # Site notu — 2026-12-25
 
-## Yapılanlar (sürekli çalışma)
+## Yapılanlar
 
-- Hero lead + sosyal kanıt
-- Pratik gerçek: kayıp çerçevesi
-- Skill listesine neden yükle gerekçeleri
-- Dayanak: ölçülmemiş iddia yok
-- CTA: Şimdi kur
-- Kurulum: yanlış kurulum + neden şimdi
-- skiller.html: neden sekiz + eksik yükleme
-- Footer: açık kaynak · v3.6.0 · 8 skill
-- Testin bulgusu + taslak kancaları
-- slop.html kancası
-- Keywords: bolumler, v3.6.0
-- humans.txt
-- security.txt
-- sitemap notu
-- Index kapanış notu
+- Hero + sosyal kanıt
+- Pratik gerçek kayıp çerçevesi
+- Skill neden yükle gerekçeleri
+- Dayanak + slop v3.6.0 notları
+- Kurulum neden şimdi
+- skiller neden sekiz + eksik yükleme
+- Footer, kapanış notu
+- humans.txt, security.txt
+- CHANGELOG, docs/README
 
 Süre bitene kadar devam.
