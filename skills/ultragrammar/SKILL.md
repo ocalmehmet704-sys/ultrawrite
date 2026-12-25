@@ -7,6 +7,13 @@ description: Türkçe dilbilgisi ve söz dizimi skill'i; fiilimsiler (zarf-fiil,
 
 Bu skill **ultrawrite** ailesinin parçasıdır. ultrawrite yazmadan önce bunu çağırır; tek başına da kullanılabilir. Dosya yolları bu skill'in klasörüne göredir.
 
+## Önce bölümleri oku (zorunlu)
+
+Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe başlamadan **her birini Read aracıyla aç**; yollar bu skill'in klasörüne göredir. Açmadan yazma ve denetleme. Açamadığın dosya olursa yazara söyle.
+
+1. `bolumler/01-fiilimsiler.md`
+2. `bolumler/02-ek-zaman-sozdizimi.md`
+
 ## Ek dosyalar
 
 - `references/cati.md`: edilgen, ettirgen, dönüşlü, işteş; çeviri edilgeninden kaçınma.
