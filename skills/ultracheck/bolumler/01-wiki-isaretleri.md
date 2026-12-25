@@ -1,8 +1,5 @@
-# YZ yazı işaretleri (Wikipedia uyarlaması)
+# YZ yazı işaretleri (Wikipedia "Signs of AI writing", kurmacaya uyarlanmış)
 
-ultracheck SKILL.md'den ayrılmış örnek bölüm.
+Kaynak: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing. Sayfa ansiklopedi metinleri için yazılmış. Burada her madde Türkçe kurmacadaki karşılığıyla verilir. Ayrıntılı rapor ve örnekler: `raporlar/wiki/wNN.md`.
 
-Kaynak: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
-
-Kurmacaya uyarlanmış karşılıklar ve kural eşleşmeleri ana dosyada tablo olarak durur.
-Bu dosya, parçalama sonrası ayrıntıların taşınacağı yerin örneğidir.
+Bu dosya, SKILL.md'den ayrılmış örnek bölümdür. Tam tablo ve eşleşmeler ana dosyada durur; parçalama onayından sonra taşınır.
