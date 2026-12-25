@@ -16,21 +16,22 @@ Ana ilke: **Bir cümle, anlattığı şeye oranla iş görmeyen sözcük taşıd
 | **ultracraft** | Zanaat: ana ilkenin araştırma dayanağı, betimleme, diyalog, yazar teknikleri, *1984* çözümlemesi. |
 | **ultraworld** | Arka plan dünyası ve paralel hikâye (`/u-mod`). |
 | **ultrabrutal** | Brutal kitle seviyesi. |
+| **ultra-pysco** | Uzun süreli duygu eğrisi takibi; ilk denemeler tutmayınca devreye girer. |
 
 ultrawrite tek başına yazmaz: önce ultragrammar, ultratense, ultravoice, ultracheck ve ultracraft'ı yükler, her birinden bir kuralı yazara söyleyerek yüklediğini kanıtlar.
 
 ## Kurulum
 
-**Claude Code (eklenti, sekiz skill birden):**
+**Claude Code (eklenti, dokuz skill birden):**
 
 ```
 /plugin marketplace add ocalmehmet704-sys/ultrawrite
 /plugin install ultrawrite@ultrawrite
 ```
 
-**Claude uygulaması (claude.ai):** [Releases](https://github.com/ocalmehmet704-sys/ultrawrite/releases) sayfasından sekiz `.skill` dosyasını indirip her birini ayrı skill olarak yükleyin. ultrawrite diğerleri olmadan eksik çalışır.
+**Claude uygulaması (claude.ai):** [Releases](https://github.com/ocalmehmet704-sys/ultrawrite/releases) sayfasından dokuz `.skill` dosyasını indirip her birini ayrı skill olarak yükleyin. ultrawrite diğerleri olmadan eksik çalışır.
 
-**Diğer ajanlar.** ultrawrite açık Agent Skills biçimindedir (her skill bir klasör, içinde `SKILL.md`). Sekiz klasörü her zaman yan yana kurun: Skill aracı olmayan ortamlarda ultrawrite diğer yedisini yanındaki klasörlerden okur.
+**Diğer ajanlar.** ultrawrite açık Agent Skills biçimindedir (her skill bir klasör, içinde `SKILL.md`). Dokuz klasörü her zaman yan yana kurun: Skill aracı olmayan ortamlarda ultrawrite diğer sekizini yanındaki klasörlerden okur.
 
 Tek komutla, çoğu ajana ([skills CLI](https://skills.sh)):
 
@@ -52,7 +53,7 @@ git clone --depth 1 https://github.com/ocalmehmet704-sys/ultrawrite /tmp/ultrawr
 | GitHub Copilot | `mkdir -p .github/skills && cp -r /tmp/ultrawrite/skills/* .github/skills/` |
 | Grok Build | `mkdir -p ~/.grok/skills && cp -r /tmp/ultrawrite/skills/* ~/.grok/skills/` |
 
-**Manus:** sekiz `.skill` dosyasını Skills menüsünde "Upload a skill" ile yükleyin, sohbette `/ultrawrite` yazarak çağırın.
+**Manus:** dokuz `.skill` dosyasını Skills menüsünde "Upload a skill" ile yükleyin, sohbette `/ultrawrite` yazarak çağırın.
 
 Klasör yolları ajanların belgelerine göredir ve sürümle değişebilir. Bir ajan skill'i görmezse kendi belgesindeki skills klasörüne bakın.
 

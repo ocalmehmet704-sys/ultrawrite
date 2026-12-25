@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ultra-pysco dual-curve state",
+  "description": "NoSQL-style dual-curve tracker: intended (author-emotion) lists only targeted axes; produced (model-emotion) records actual output scores; delta flags drift > 15.",
+  "type": "object",
+  "required": ["scope", "rules", "intended", "produced"],
+  "properties": {
+    "scope": { "type": "string", "examples": ["bolum-04-sahne-2"] },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "family_cap": { "type": "integer", "const": 70, "description": "Max score for a second axis in the same family." },
+        "active_threshold": { "type": "integer", "const": 80 },
+        "max_active_scenes": { "type": "integer", "const": 2 },
+        "delta_trigger": { "type": "integer", "const": 15 }
+      }
+    },
+    "intended": {
+      "type": "object",
+      "description": "Only axes explicitly targeted by the author. Omitted axes are unconstrained (not 0).",
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+    },
+    "produced": {
+      "type": "object",
+      "description": "Estimated axis scores actually delivered by the drafted scene.",
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 100 }
+    },
+    "delta": {
+      "type": "object",
+      "description": "produced - intended for each key in intended.",
+      "additionalProperties": { "type": "integer" }
+    },
+    "next_action": {
+      "type": "string",
+      "description": "Concrete numeric correction when |delta| > 15 or peak cooldown is due."
+    }
+  },
+  "families": {
+    "interoceptive": ["somatic-ache", "sensory-heat", "hollowness", "impermanence"],
+    "cognitive": ["suspicion", "curiosity-thread", "cognitive-knot", "aesthetic-friction"],
+    "temporal": ["momentum", "obsession", "friction", "dead-time", "time-shift"],
+    "transcendent-social": ["ego-load", "will-paralysis", "scale-awe", "moral-warmth", "communal-swell"]
+  },
+  "example": {
+    "scope": "bolum-04-sahne-2",
+    "intended": {
+      "curiosity-thread": 75,
+      "somatic-ache": 65,
+      "friction": 25
+    },
+    "produced": {
+      "curiosity-thread": 48,
+      "somatic-ache": 52,
+      "friction": 20
+    },
+    "delta": {
+      "curiosity-thread": -27,
+      "somatic-ache": -13,
+      "friction": -5
+    },
+    "next_action": "curiosity-thread +25 (bilgi boşluğunu kapatma, yeni engel aç); somatic-ache koru"
+  }
+}

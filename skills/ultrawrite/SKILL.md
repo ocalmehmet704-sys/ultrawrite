@@ -18,10 +18,11 @@ ultrawrite bir ailedir. Bu dosya yöneticidir: soruları, ilkeyi, kuralları ve 
 | **ultracraft** | Zanaat: ana ilkenin dayanağı, betimleme, diyalog, yazar teknikleri |
 | **ultraworld** | Arka plan dünyası ve paralel hikâye (`/u-mod`) |
 | **ultrabrutal** | Brutal seviye |
+| **ultra-pysco** | Uzun süreli duygu eğrisi takibi (birkaç deneme tutmayınca) |
 
 Yazmaya, düzeltmeye ya da yazara soru sormaya geçmeden önce:
 
-1. **Skill aracıyla şu beş skill'i sırayla çağır:** `ultragrammar`, `ultratense`, `ultravoice`, `ultracheck`, `ultracraft`. Eklenti olarak kurulduysa adları `ultrawrite:ultragrammar` biçiminde görünebilir. Seviye Brutal ise `ultrabrutal`, `/u-mod` ya da paralel hikâye istendiyse `ultraworld` da çağrılır.
+1. **Skill aracıyla şu beş skill'i sırayla çağır:** `ultragrammar`, `ultratense`, `ultravoice`, `ultracheck`, `ultracraft`. Eklenti olarak kurulduysa adları `ultrawrite:ultragrammar` biçiminde görünebilir. Seviye Brutal ise `ultrabrutal`, `/u-mod` ya da paralel hikâye istendiyse `ultraworld` da çağrılır. İlk birkaç deneme tutmayıp çöpe gittiyse ve metin her sahnede aynı tonda akıyorsa `ultra-pysco` da çağrılır; ilk taslakta çağrılmaz.
 2. **Skill aracı yoksa ya da bir skill listede görünmüyorsa,** o skill'in SKILL.md dosyasını Read aracıyla aç. Aynı klasördedirler: bu dosyanın klasörünün yanında `../ultragrammar/SKILL.md` gibi. Ortam "Base directory for this skill" diye bir yol verdiyse ona göre bul.
 3. **Okuduğunu kanıtla.** Yazara, metnin dışında, tek satır yaz: `Yüklendi: <skill adları>`. Ardından her skill'den **bir** kuralı ya da bulguyu kendi sözünle tek satırda söyle. Söyleyemiyorsan o skill'i yüklememişsindir, geri dön.
 4. **Yüklenemeyen skill.** Bir skill ne çağrılabiliyor ne açılabiliyorsa bunu yazara açıkça söyle ve hangisi olmadan yazdığını not et. Yüklemiş gibi davranma.
