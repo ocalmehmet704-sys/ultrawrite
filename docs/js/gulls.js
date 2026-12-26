@@ -1,7 +1,7 @@
-// Martilar: tepeden gorulen, kanat cirpan silüetler; golgeleri suya ve kagitlara duser.
-// Yalniz gunduz, hareket azaltmada yok, sekme gizliyken durur. Hata basmaz.
+// Gulls: flapping silhouettes seen from above; their shadows fall on water and papers.
+// Daytime only, off with reduced motion, paused when the tab is hidden. Throws no errors.
 const NS = 'http://www.w3.org/2000/svg';
-// tepeden martı: govde + iki kanat (kanat ucu hafif geriye kivrik)
+// gull from above: body + two wings (wing tips curved slightly back)
 const KANAT_SOL = 'M0 0 C-10 -3 -22 -2 -34 4 C-40 7 -46 6 -52 3 C-44 10 -30 10 -16 7 C-8 5 -3 4 0 3 Z';
 const KANAT_SAG = 'M0 0 C10 -3 22 -2 34 4 C40 7 46 6 52 3 C44 10 30 10 16 7 C8 5 3 4 0 3 Z';
 const GOVDE = 'M0 -12 C3 -10 4 -4 3.5 4 C3 10 1.5 14 0 16 C-1.5 14 -3 10 -3.5 4 C-4 -4 -3 -10 0 -12 Z';
@@ -17,12 +17,12 @@ function martiSvg(golge) {
   return g;
 }
 
-export function initMarti(opts = {}) {
+export function initGulls(opts = {}) {
   const doc = document;
   if (opts.reduced) return { destroy() {} };
   const svg = doc.createElementNS(NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
-  // z-index 1: kâğıtların (z-index:2) altında kalsın, metni örtmesin
+  // z-index 1: stay below the papers (z-index:2), never cover text
   svg.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;opacity:.85';
   doc.body.appendChild(svg);
   const golgeKat = doc.createElementNS(NS, 'g');
@@ -61,7 +61,7 @@ export function initMarti(opts = {}) {
           n.querySelector('.m-sag').setAttribute('transform', kanat);
         }
         b.k.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${aci + egim}) scale(${b.olcek})`);
-        // gunes sag ustte: golge sola-asagi duser, kusun yuksekligine gore kayar
+        // sun at top right: shadow falls down-left, offset by the bird's height
         b.gl.setAttribute('transform', `translate(${(x - 70 * b.olcek).toFixed(1)},${(y + 90 * b.olcek).toFixed(1)}) rotate(${aci + egim}) scale(${(b.olcek * 0.95).toFixed(3)})`);
       }
     }

@@ -1,13 +1,13 @@
-// su.js: tepeden bakilan havuz dibi (Three.js 0.170.0, tek tam ekran fragment shader).
-// API: initSu(canvas, {theme, reduced}) -> {ripple, bubbles, foam, setTheme, setScroll, pause, resume, renderStill, depthAt, destroy}
-// Tum koordinatlar viewport CSS pikseli. Yuzey sayfa hizinda, dip 0,67 katinda kayar.
+// water.js: pool floor seen from above (Three.js 0.170.0, one full-screen fragment shader).
+// API: initWater(canvas, {theme, reduced}) -> {ripple, bubbles, foam, setTheme, setScroll, pause, resume, renderStill, depthAt, destroy}
+// All coordinates are viewport CSS pixels. Surface moves at page speed, floor at 0.67x.
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 const PARALLAX = 0.67;
 const MAX_RIPPLE = 8, MAX_BUBBLE = 64, MAX_FOAM = 6;
 const FOAM_LIFE = 5.5;
 
-// Dipin yumusak derinlik alani (0 sig, 1 derin). Shader ile ayni formul: depthAt buradan okur.
+// Soft depth field of the floor (0 shallow, 1 deep). Same formula as the shader: depthAt reads it.
 function baseDepth(x, y) {
   var a = Math.sin(x * 0.0031 + 1.3 + 0.9 * Math.sin(y * 0.0027));
   var b = Math.sin(y * 0.0043 + x * 0.0017 + 0.5);
@@ -87,10 +87,10 @@ vec3 ramp(float d, float night) {
 void main() {
   vec2 p = vec2(gl_FragCoord.x, uCss.y * uDpr - gl_FragCoord.y) / uDpr;
   float t = uTime;
-  vec2 ps = p + vec2(0.0, uScroll);          // yuzey uzayi (sayfa hizinda)
-  vec2 pb = p + vec2(0.0, uScroll * ${PARALLAX.toFixed(2)});  // dip uzayi
+  vec2 ps = p + vec2(0.0, uScroll);          // surface space (page speed)
+  vec2 pb = p + vec2(0.0, uScroll * ${PARALLAX.toFixed(2)});  // floor space
 
-  // Yuzey dalgalari dibi hafifce kirar (normal haritasi gibi)
+  // Surface waves refract the floor slightly (like a normal map)
   vec2 off = vec2(
     sin(ps.x * 0.018 + ps.y * 0.012 + t * 1.15) * 1.6 + sin(ps.y * 0.028 - t * 0.85 + 1.7) * 1.2 + sin(ps.x * 0.041 + t * 0.55) * 0.7,
     cos(ps.x * 0.015 - ps.y * 0.024 - t * 0.95) * 1.5 + cos(ps.x * 0.036 + t * 0.65) * 1.1 + cos(ps.y * 0.033 - t * 0.4) * 0.6);
@@ -98,7 +98,7 @@ void main() {
   float hlAmt = 0.0;
   float tepe = 0.0, tepe2 = 0.0;
 
-  // Halka dalgalar (daire): dibi radyal kirar, kenarda ince parlama
+  // Ring waves (circle): refract the floor radially, thin glint at the edge
   for (int i = 0; i < ${MAX_RIPPLE}; i++) {
     vec4 r = uR[i];
     float age = t - r.z;
@@ -124,7 +124,7 @@ void main() {
   }
   vec2 b = pb + off;
 
-  // Dusuk poligon mozaik: jitter'li ucgen kafes (duzensiz tas/cakil), duz golgeli
+  // Low-poly mosaic: jittered triangle lattice (irregular stones), flat shaded
   vec2 lp = b / uS;
   float j0 = floor(lp.y / 0.866);
   float i0 = floor(lp.x);
@@ -170,22 +170,22 @@ void main() {
   shade *= 0.95 + 0.1 * tid;
   vec3 col = ramp(0.16 + 0.84 * depth, uNight) * shade;
 
-  // Kostik agi
+  // Caustic web
   float cc = caustic(b / 470.0, t * 0.18 + 4.0);
   vec3 cDay = vec3(0.70, 1.0, 0.90) * 0.38;
   vec3 cNgt = vec3(0.55, 0.72, 1.00) * 0.16;
   col += cc * mix(cDay, cNgt, uNight) * (1.15 - 0.55 * depth);
 
-  // Halka parlamasi
+  // Ring glint
   col += hlAmt * mix(vec3(0.85, 1.0, 1.0) * 0.36, vec3(0.6, 0.75, 1.0) * 0.12, uNight);
 
-  // Dalga carpismasi: kesisim noktasinda sicrama ve damlaciklar
+  // Wave collision: splash and droplets at the intersection
   if (carp > 0.001) {
     float damla = step(0.72, vnoise(ps * 0.35 + vec2(t * 3.0, -t * 2.0)));
     col = mix(col, mix(vec3(0.97, 1.0, 1.0), vec3(0.70, 0.82, 1.0), uNight), clamp(carp * (0.65 + 0.6 * damla), 0.0, 0.9));
   }
 
-  // Seyrek yumusak parilti (yuzeyde)
+  // Sparse soft sparkle (on the surface)
   {
     vec2 sp = ps / 72.0;
     vec2 sc = floor(sp);
@@ -202,7 +202,7 @@ void main() {
     }
   }
 
-  // Kabarciklar: izleyiciye dogru buyur, yuzeyde kucuk halka olup soner
+  // Bubbles: grow toward the viewer, become a small ring at the surface and fade
   for (int i = 0; i < ${MAX_BUBBLE}; i++) {
     vec4 v = uB[i];
     float age = t - v.z;
@@ -230,7 +230,7 @@ void main() {
     }
   }
 
-  // Kopuk: kagit cevresinde ince, duzensiz, kisa omurlu
+  // Foam: thin, irregular, short-lived around the paper
   for (int i = 0; i < ${MAX_FOAM}; i++) {
     float age = t - uFt[i];
     if (age < 0.0 || age > ${FOAM_LIFE.toFixed(1)}) continue;
@@ -252,7 +252,7 @@ void main() {
     col = mix(col, mix(vec3(0.96, 0.99, 1.0), vec3(0.68, 0.80, 0.95), uNight), fo * mix(0.28, 0.22, uNight));
   }
 
-  // Gunes / ay yansimasi: daha genis, dalgayla kirilan parlak disk + uzun yansima
+  // Sun / moon reflection: wider bright disc broken by waves + long reflection
   {
     vec2 sp = gl_FragCoord.xy / uDpr;
     sp.y = uCss.y - sp.y;
@@ -264,7 +264,7 @@ void main() {
     float dist = length(dd) + wob * 34.0 + wob2 * 12.0;
     float core = exp(-pow(dist / rr, 2.0));
     float soft = exp(-pow(dist / (rr * 1.85), 2.0));
-    // uzun dikey yansima seridi (gunes izi)
+    // long vertical reflection strip (sun trail)
     float trail = exp(-pow(dd.x / (rr * 0.24), 2.0)) * smoothstep(rr * 2.6, -rr * 0.2, dd.y) * mix(0.28, 0.18, uNight);
     float gl = core * mix(0.22, 0.16, uNight) + soft * mix(0.08, 0.05, uNight) + trail * 0.18;
     col += gl * mix(vec3(1.0, 0.96, 0.78), vec3(0.82, 0.90, 1.0) * 0.7, uNight);
@@ -273,7 +273,7 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
-export async function initSu(canvas, opts) {
+export async function initWater(canvas, opts) {
   opts = opts || {};
   const THREE = await import(/* @vite-ignore */ THREE_URL);
 
@@ -292,7 +292,7 @@ export async function initSu(canvas, opts) {
     shaderError = (gl.getShaderInfoLog(fs) || '') + (gl.getShaderInfoLog(vs) || '') || 'shader hatasi';
   };
 
-  // Onceden ayrilmis uniform verisi: dongude nesne yaratilmaz.
+  // Preallocated uniform data: no objects created in the loop.
   const uR = [], uB = [], uF = [];
   for (let i = 0; i < MAX_RIPPLE; i++) uR.push(new THREE.Vector4(0, 0, -1000, 0));
   for (let i = 0; i < MAX_BUBBLE; i++) uB.push(new THREE.Vector4(0, 0, -1000, 1));
@@ -323,7 +323,7 @@ export async function initSu(canvas, opts) {
   mesh.frustumCulled = false;
   const scene = new THREE.Scene();
   scene.add(mesh);
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); // tam tepeden, dik asagi
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); // straight from above, looking down
 
   let nightTarget = uniforms.uNight.value;
   let tNow = opts.reduced ? 5.0 : 0;
@@ -397,7 +397,7 @@ export async function initSu(canvas, opts) {
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
 
-  // Ilk kare: derleme hatasi varsa reddet (main.js yedege gecer).
+  // First frame: reject on compile error (main.js switches to the fallback).
   try {
     draw();
   } catch (e) {
@@ -410,7 +410,7 @@ export async function initSu(canvas, opts) {
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVis);
     renderer.dispose();
-    throw new Error('su.js shader: ' + shaderError);
+    throw new Error('water.js shader: ' + shaderError);
   }
   if (!document.hidden) start();
 
@@ -468,4 +468,4 @@ export async function initSu(canvas, opts) {
   return api;
 }
 
-export default initSu;
+export default initWater;

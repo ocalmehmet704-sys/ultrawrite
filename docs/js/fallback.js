@@ -1,4 +1,4 @@
-// Yedek: tepeden bakilmis duz golgeli ucgen mozaigin durgun 2B cizimi.
+// Fallback: still 2D drawing of the flat-shaded triangle mosaic seen from above.
 const PAL = {
   light: { sig: [143, 217, 208], kum: [232, 220, 170], derin: [14, 78, 72], isik: 1 },
   dark: { sig: [44, 84, 120], kum: [60, 92, 120], derin: [8, 18, 44], isik: 0.8 }
@@ -13,7 +13,7 @@ function vnoise(x, y) {
 }
 function derinlik(x, y) { return vnoise(x * 0.9, y * 0.9) * 0.65 + vnoise(x * 2.3 + 7, y * 2.3 + 3) * 0.35; }
 
-export async function initYedek(canvas, opts = {}) {
+export async function initFallback(canvas, opts = {}) {
   let theme = opts.theme === 'dark' ? 'dark' : 'light';
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, raf = 0;
@@ -42,7 +42,7 @@ export async function initYedek(canvas, opts = {}) {
       const d = Math.min(1, Math.max(0, (derinlik(cx / S * 0.5, cy / S * 0.5) - 0.2) / 0.6));
       const sig = mix(p.sig, p.kum, hash(Math.floor(cx), Math.floor(cy)) * 0.6);
       let col = mix(sig, p.derin, Math.pow(d, 0.9));
-      // duz golge: yuz egimine gore sag-ust isik
+      // flat shading: top-right light based on face tilt
       const nx = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
       const k = (hash(cx * 0.37, cy * 0.51) - 0.5) * 0.22 + (nx > 0 ? 0.04 : -0.04);
       col = col.map(v => Math.max(0, Math.min(255, v * (1 + k) * p.isik)));
@@ -68,4 +68,4 @@ export async function initYedek(canvas, opts = {}) {
     dispose() { window.removeEventListener('resize', yeniden); cancelAnimationFrame(raf); }
   };
 }
-export default initYedek;
+export default initFallback;

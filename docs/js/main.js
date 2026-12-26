@@ -1,4 +1,4 @@
-// Giris: ortami algila, su ya da yedegi baslat, sonra kagitlari baslat. Hata basmaz.
+// Entry: detect the environment, start water or fallback, then the papers. Throws no errors.
 const doc = document;
 const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 let reduced = !!(mq && mq.matches);
@@ -25,7 +25,7 @@ let kagitApi = null;
 let kullanilan = '';
 
 function tazeCanvas() {
-  // WebGL baglami almis tuval 2B baglam veremez: ayni nitelikli yeni tuval koy.
+  // A canvas with a WebGL context cannot give a 2D one: swap in a new canvas with the same attributes.
   if (!canvas || !canvas.parentNode) return canvas;
   const y = canvas.cloneNode(false);
   canvas.replaceWith(y);
@@ -37,8 +37,8 @@ async function yedegeGec() {
   if (kullanilan === 'yedek' || !canvas) return null;
   try {
     if (api && api.dispose) { try { api.dispose(); } catch (e) {} }
-    const m = await import('./yedek.js');
-    const a = await m.initYedek(tazeCanvas(), { theme: tema(), reduced });
+    const m = await import('./fallback.js');
+    const a = await m.initFallback(tazeCanvas(), { theme: tema(), reduced });
     api = a; kullanilan = 'yedek';
     if (kagitApi && kagitApi.setSu) { try { kagitApi.setSu(a); } catch (e) {} }
     return a;
@@ -49,8 +49,8 @@ async function suDene() {
   const zaman = new Promise((_, r) => setTimeout(() => r(new Error('zaman')), 4000));
   let iptal = false;
   const is = (async () => {
-    const m = await import('./su.js');
-    const a = await m.initSu(canvas, { theme: tema(), reduced });
+    const m = await import('./water.js');
+    const a = await m.initWater(canvas, { theme: tema(), reduced });
     if (iptal) { try { a.pause(); } catch (e) {} throw new Error('gec'); }
     return a;
   })();
@@ -90,7 +90,7 @@ async function basla() {
     if (api) kullanilan = 'su';
   }
   if (!api && gl2 && reduced) {
-    // reduced: su varsa tek kare
+    // reduced: single frame if water exists
     api = await suDene();
     if (api) { kullanilan = 'su'; try { api.renderStill(); } catch (e) {} }
   }
@@ -108,14 +108,14 @@ async function basla() {
   }
 
   try {
-    const k = await import('./kagit.js');
-    kagitApi = await k.initKagit({ su: api || null, reduced });
-  } catch (e) { /* sayfa kagitsiz da okunur */ }
+    const k = await import('./paper.js');
+    kagitApi = await k.initPaper({ su: api || null, reduced });
+  } catch (e) { /* page is readable without papers */ }
 
   try {
-    const mm = await import('./marti.js');
-    mm.initMarti({ reduced });
-  } catch (e) { /* martisiz da olur */ }
+    const mm = await import('./gulls.js');
+    mm.initGulls({ reduced });
+  } catch (e) { /* fine without gulls */ }
 
   imlec();
 

@@ -1,8 +1,8 @@
-// Paylaşılan arayüz davranışları: tema, mobil menü, sekmeler, kopyalama, kategori filtreleri.
+// Shared UI behaviour: theme, mobile menu, tabs, copy, category filters.
 (function () {
   var root = document.documentElement;
 
-  // Tema düğmesi
+  // Theme button
   var tb = document.getElementById('theme');
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function isDark() {
@@ -38,7 +38,7 @@
   }
   paintBtn(false);
 
-  // Mobil menü
+  // Mobile menu
   var mbtn = document.getElementById('menu-btn');
   var panel = document.getElementById('nav-panel');
   if (mbtn && panel) {
@@ -62,7 +62,7 @@
     });
   }
 
-  // Kurulum sekmeleri
+  // Setup tabs
   var tl = document.querySelectorAll('[role=tab]');
   if (tl.length) {
     function sel(btn) {
@@ -88,7 +88,7 @@
     });
   }
 
-  // Komut kopyalama
+  // Command copy
   var live = document.getElementById('copy-live');
   if (!live) {
     live = document.createElement('p');
@@ -117,7 +117,7 @@
     });
   });
 
-  // Kategori filtre çipleri (skiller.html ve slop.html)
+  // Category filter chips (skiller.html and slop.html)
   document.querySelectorAll('[data-filter-group]').forEach(function (bar) {
     var group = bar.getAttribute('data-filter-group');
     var items = document.querySelectorAll('[data-filter-item="' + group + '"]');

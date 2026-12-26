@@ -1,5 +1,5 @@
-/* kagit.js - kâğıt ve su. Kâğıt hiç değişmez; yalnız metin, batma ve gölge.
-   initKagit({su, reduced}) -> { seek, destroy }.  su yoksa (null) yalnız DOM efektleri. */
+/* paper.js - paper and water. The paper never changes; only text, sinking and shadow.
+   initPaper({su, reduced}) -> { seek, destroy }.  Without water (su = null), DOM effects only. */
 
 var P = [
   ["Babasının ölümünün haberinin gelişiyle birlikte evde derin bir sessizlik oluştu.", "Babasının öldüğünü duyunca televizyonu kapattılar.", "Ad zinciri değil fiil. Türkçe olayı fiille anlatır."],
@@ -20,7 +20,7 @@ var P = [
 
 var KIREMIT = 'var(--acc, #b3402b)';
 var NS = 'http://www.w3.org/2000/svg';
-var DERINLIK = 190; /* px; perspective 1200 ile %13,7 küçülme */
+var DERINLIK = 190; /* px; 13.7% shrink with perspective 1200 */
 
 var clamp = function (x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return x < a ? a : x > b ? b : x; };
 var lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -29,7 +29,7 @@ var eIO = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2)
 var eOut = function (t) { return 1 - Math.pow(1 - t, 3); };
 var pad = function (x) { return (x < 10 ? '0' : '') + x; };
 
-/* ---------- SVG filtreleri ve küçük stil ---------- */
+/* ---------- SVG filters and small styles ---------- */
 function kur() {
   var d = document;
   if (!d.getElementById('kg-css')) {
@@ -69,7 +69,7 @@ function kur() {
   }
 }
 
-/* ---------- harf düzeyinde metin ---------- */
+/* ---------- letter-level text ---------- */
 function harfle(el, text) {
   el.textContent = '';
   var box = document.createElement('span');
@@ -120,7 +120,7 @@ function geoEl(el) {
 }
 function mask(el, v) { el.style.maskImage = v || ''; el.style.webkitMaskImage = v || ''; }
 
-/* yazılma: harfler sırayla belirir */
+/* writing: letters appear in order */
 function yaz(Y, p) {
   if (Math.abs(Y.wp - p) < 1e-4) return;
   Y.wp = p;
@@ -131,7 +131,7 @@ function yaz(Y, p) {
     it.el.style.opacity = p >= 1 ? '' : o.toFixed(2);
   });
 }
-/* kiremit çizgi: soldan sağa */
+/* brick-red line: left to right */
 function cizgi(Y, p) {
   var c = Math.round(p * Y.n);
   if (c === Y.cnt) return;
@@ -147,7 +147,7 @@ function cizgi(Y, p) {
     }
   });
 }
-/* mürekkep çözülmesi: harf harf bulanır, soldan sağa ilerleyen mask */
+/* ink dissolve: blurs letter by letter, mask moves left to right */
 function coz(Y, p) {
   var b = Y.box, W = .45;
   if (p <= 0) {
@@ -178,7 +178,7 @@ function coz(Y, p) {
   var cd = document.getElementById('kg-coz-d');
   if (cd) cd.setAttribute('scale', (18 * Math.sqrt(p)).toFixed(1));
 }
-/* belirme: aynı yönde açılan mask, soluktan koyuya */
+/* reveal: mask opening in the same direction, faint to dark */
 function belir(el, G, p) {
   if (p <= 0) { el.style.opacity = '0'; mask(el, ''); return; }
   if (p >= 1 || !G) { el.style.opacity = ''; mask(el, ''); return; }
@@ -188,11 +188,10 @@ function belir(el, G, p) {
   el.style.opacity = (.5 + .5 * p).toFixed(3);
 }
 
-/* ---------- köpük ----------
-   Dalma yüzdesi (s: 0..1) köpüğü doğurur. Zaman çizelgesi yok.
-   s yükseldikçe kenardan ortaya doğru örtü artar; s düşünce çözülür.
-   Yazı, örtü eşiğinin üstünde kilitli; eşiğin altında serbest. */
-var KOP_TAS = .52;
+/* ---------- foam ----------
+   The dive ratio (s: 0..1) creates the foam. No timeline.
+   As s rises the cover grows from edge to centre; as s falls it dissolves.
+   Text is locked above the cover threshold, free below it. */
 function kopukRnd(sd) { var x = Math.sin(sd * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function kopukGurultu(x, y) {
   var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
@@ -206,7 +205,7 @@ function kopukKoyu() {
   return !!(window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
 }
 function kopukSprite(koyu) {
-  // Genis 128x128 doku: dis 24px tamamen saydam, hicbir elips sinira carpip kesilmez.
+  // Wide 128x128 texture: outer 24px fully transparent, no ellipse gets clipped at the edge.
   var S = 128, c = document.createElement('canvas'); c.width = c.height = S;
   var g = c.getContext('2d'), m = S / 2, i;
   var lobes = [
@@ -349,15 +348,15 @@ function kopukCiz(K, s, vt) {
   return cover;
 }
 
-/* ---------- ana ---------- */
-export function initKagit(opts) {
+/* ---------- main ---------- */
+export function initPaper(opts) {
   opts = opts || {};
   var su = opts.su || null, reduced = !!opts.reduced;
   var d = document, root = d.documentElement;
   var $ = function (s, r) { return (r || d).querySelector(s); };
 
   var heroBaslik = $('#hero-baslik');
-  /* başlık sabit kalır: üstü çizili eski satır ve altında "Düştü." (değişim gösterilmez) */
+  /* the title stays: struck-through old line with the fallen note below (change is not shown) */
   var heroEski = null;
   var heroYeni = heroBaslik && $('.yeni', heroBaslik);
   var spec = $('.spec');
@@ -365,7 +364,7 @@ export function initKagit(opts) {
   var sayac = spec && $('.spec-sayac', spec), ticks = spec && $('.ticks', spec);
   var live = $('#spec-canli');
 
-  /* ticks bir kez kurulur */
+  /* ticks are set up once */
   if (ticks) ticks.innerHTML = P.map(function (_, j) { return '<i' + (j === 0 ? ' class="on"' : '') + '></i>'; }).join('');
   var tk = ticks ? Array.from(ticks.querySelectorAll('i')) : [];
   function tuslar(fn) {
@@ -390,7 +389,7 @@ export function initKagit(opts) {
     live.textContent = tam ? 'Yapay zekâ yazdı: ' + p[0] + ' Türkçesi: ' + p[1] + ' ' + p[2] : 'Yapay zekâ yazdı: ' + p[0];
   }
 
-  /* ---- reduced-motion: tek durgun kare ---- */
+  /* ---- reduced motion: single still frame ---- */
   if (reduced) {
     root.classList.add('kg-azalt');
     if (heroYeni) heroYeni.style.opacity = '';
@@ -446,7 +445,7 @@ export function initKagit(opts) {
     m: d.getElementById('kg-su-m'), t: d.getElementById('kg-su-t')
   };
 
-  /* ---- kâğıtlar, gölgeler, salınım ---- */
+  /* ---- papers, shadows, sway ---- */
   var sheets = [];
   var seen = new Set();
   d.querySelectorAll('.kagit, .spec').forEach(function (el, i) {
@@ -479,7 +478,7 @@ export function initKagit(opts) {
     g.style.filter = 'blur(' + lerp(r.b, 1.4, s).toFixed(1) + 'px)';
   }
   function medir() {
-    var vw = innerWidth, vh = (d.getElementById('su') || {}).clientHeight || innerHeight; // sabit yükseklik
+    var vw = innerWidth, vh = (d.getElementById('su') || {}).clientHeight || innerHeight; // fixed height
     sheets.forEach(function (sh) {
       if (sh.s > 0) return;
       var r = sh.el.getBoundingClientRect();
@@ -535,12 +534,12 @@ export function initKagit(opts) {
     });
   }
 
-  /* ---- sahneler ---- */
+  /* ---- scenes ---- */
   var H = { t: 0, dur: 2600, g: 0, done: !heroEski || !heroYeni, manual: false, seen: true };
   var He = null;
   if (heroEski && heroYeni) {
     He = harfle(heroEski, heroEski.textContent.trim());
-    He.box = heroEski; /* mask/filtre CSS ::after çizgisini de kapsasın */
+    He.box = heroEski; /* mask/filter should also cover the CSS ::after line */
     if (!reduced) { heroBaslik.style.position = 'relative'; H.mur = document.createElement('div'); H.mur.className = 'kg-kop'; H.mur.setAttribute('aria-hidden', 'true'); heroBaslik.appendChild(H.mur); }
     heroYeni.style.opacity = '0';
     H.ready = false;
@@ -577,7 +576,7 @@ export function initKagit(opts) {
       { t: D + 4000, f: function () { var m = merkez(); if (su) { var r = m.r, e = 14; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
       { t: D + 7000, f: function () { var m = merkez(); if (su) { var r = m.r, e = 6; su.foam({ left: r.left - e, top: r.top - e, width: r.width + 2 * e, height: r.height + 2 * e }); } } },
       { t: D + 1200, f: function () { var m = merkez(); if (su) {
-        /* hava kâğıdın kenarlarından kaçar: kabarcıklar çevrede, kâğıdın dışında */
+        /* air escapes from the paper edges: bubbles around, outside the paper */
         var r = m.r, pts = [[r.left, r.top + r.height * .3], [r.left, r.top + r.height * .75], [r.right, r.top + r.height * .2],
           [r.right, r.top + r.height * .6], [r.left + r.width * .3, r.bottom], [r.left + r.width * .7, r.bottom], [r.left + r.width * .5, r.top], [r.right, r.bottom - 6]];
         pts.forEach(function (q, i) { su.bubbles(q[0] + (q[0] <= r.left ? -14 : q[0] >= r.right ? 14 : 0), q[1] + (q[1] >= r.bottom ? 14 : q[1] <= r.top ? -14 : 0), { count: i % 2 ? 4 : 6, radius: 46 }); });
@@ -598,7 +597,7 @@ export function initKagit(opts) {
     sayacYaz(k);
     if (eski) { Ce = harfle(eski, p[0]); eski.style.opacity = ''; }
     if (C.first) {
-      /* yeni hazır ama gizli; kilit (cover) gelince C.sw açılır */
+      /* new one is ready but hidden; C.sw opens when the lock (cover) arrives */
       if (yeni) { yeni.textContent = p[1]; yeni.style.opacity = '0'; mask(yeni, ''); }
       if (not) { not.textContent = p[2]; not.style.opacity = '0'; }
     }
@@ -647,7 +646,7 @@ export function initKagit(opts) {
     S.ev.forEach(function (e) { if (!e.d && t >= e.t) { e.d = 1; e.f(); } });
   }
 
-  /* ---- motor: tek rAF, sanal zaman; gizliyken durur ---- */
+  /* ---- engine: single rAF, virtual time; stops when hidden ---- */
   var vt = 0, last = 0, raf = 0, ticking = true;
   function adim(ts) {
     raf = 0;
@@ -694,7 +693,7 @@ export function initKagit(opts) {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
 
-  /* görünürlük: ilk görünümde başla, ekran dışında dur */
+  /* visibility: start on first view, stop off screen */
   var io = null;
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver(function (es) {
@@ -724,7 +723,7 @@ export function initKagit(opts) {
   basla();
 
   return {
-    /* test için: kartı belirli örnek ve ms'ye sar (otomatik akış durur) */
+    /* for tests: seek a card to a given example and ms (auto flow stops) */
     seek: function (k, t) {
       H.done = true; H.manual = true; H.t = H.dur; H.ready = true;
       if (He) renderHero(H.dur);
