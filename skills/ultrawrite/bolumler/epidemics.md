@@ -1,6 +1,16 @@
 ## Epidemics: -DI ve ek salgını
 
-`-DI` anlatının temel zamanıdır; art arda gelmesi tek başına kusur değildir. Kusur, sahnenin eylem dökümüne dönmesidir: yaptı, etti, gitti, baktı. Aynı şey her ek için geçerlidir (-yordu, -mIştI, -ArAk, -Ip).
+`-DI` anlatının temel zamanıdır; art arda gelmesi tek başına kusur değildir. Kusur, sahnenin eylem dökümüne dönmesidir: yaptı, etti, gitti, baktı. Aynı şey her ek için geçerlidir.
+
+### Zorunlu kapı: teslimden önce
+1. Metni bir dosyaya yaz.
+2. Bu skill klasöründen `python3 scripts/salgin.py metin.txt` çalıştır.
+3. `SALGIN: KALDI` ise işaretli paragrafları baştan kur, yeniden çalıştır. En çok 3 tur.
+4. Teslimde scriptin son satırını aynen yaz. Çalıştırmadan “geçti” yazma.
+5. 3 turda geçmiyorsa ya da hata bilinçli bir tercihse (örneğin şimdiki zamanlı anlatım), kalan hataları yazara göster; kararı yazar verir.
+6. Komut çalıştıramıyorsan bunu açıkça söyle: `SALGIN: ÇALIŞTIRILAMADI`.
+
+Scripti, eşikleri ya da istisna listesini metni geçirmek için değiştirme. Geçmesi metnin iyi olduğunu göstermez; yalnız bu kalıpların bulunmadığını gösterir. Kök bulmaz, sözcük sonuna bakar: yanlış işaret verebilir.
 
 ### Yazmadan önce
 Sahnede neyin değiştiğini tek cümleyle belirle. Bunu etkilemeyen hareketi yazma.
@@ -12,28 +22,10 @@ Yalnız zarf-fiile yüklenme; o da salgın olur.
 - Eylem yerine görüleni yaz: “Masada bir zarf.”
 - Repliğe yer aç.
 - Araya engel koy; döküm olaya dönsün.
-- Cümleleri yalnız aralarında gerçek bir ilişki varsa bağla (-ken, -ınca, -dığı için, ama, de).
+- Cümleleri yalnız aralarında gerçek bir ilişki varsa bağla.
+- Sırf çeşit olsun diye kip değiştirme.
 
 Döküm: “Eve girdi. Mutfağa yürüdü. Ocağı gördü. Korktu.”
 Yeniden: “Ev gaz kokuyordu. Ocağın dördüncü gözü sonuna kadar açık, alev yok. “Anne?” Ses gelmedi.”
 
-### Yazdıktan sonra
-Komut çalıştırabiliyorsan aşağıdakini metin dosyasında çalıştır (`python3 salgin.py metin.txt`). Çalıştıramıyorsan paragraf paragraf cümle sonlarını alt alta yazıp say.
-
-```python
-import re, sys
-t = open(sys.argv[1], encoding="utf-8").read()
-DI = re.compile(r"[dt][ıiuü](m|n|k|n[ıiuü]z|l[ae]r)?$")
-for p in t.split("\n"):
-    s = [x for x in re.split(r"(?<=[.!?…])\s+", p.strip()) if x]
-    e = [re.sub(r"\W+$", "", x).lower() for x in s]
-    for ad, ayni, esik in (("-DI", lambda i: bool(DI.search(e[i])), 4),
-                           ("aynı ek", lambda i: i > 0 and e[i][-3:] == e[i-1][-3:], 2)):
-        n = 0
-        for i in range(len(e)):
-            n = n + 1 if ayni(i) else 0
-            if n == esik:
-                print(f"{ad} yığılması: {p[:80]}")
-```
-
-İşaret hüküm değildir: tempo için bilerek kurulmuşsa bırak. Değilse o paragrafı baştan kur; yalnız ek değiştirerek yamama, sırf çeşit olsun diye kip değiştirme. Eşikler (4 cümle) ölçülmüş değil, başlangıç değeridir.
+Eşikler ölçülmüş değil, başlangıç değeridir.
