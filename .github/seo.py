@@ -1,30 +1,21 @@
-import re, json, html, pathlib
-B="https://ocalmehmet704-sys.github.io/ultrawrite/"
-P={
-"index":("ultrawrite — Türkçe roman ve öykü yazımı için Claude skill’leri","Türkçe roman ve öykü yazarken çeviri kokusunu ve yapay zekâ şablonunu kıran dokuz skill. Claude Code, Cursor, Codex ve Gemini CLI ile kullanılır.","Ana sayfa"),
-"skiller":("Türkçe yazım skill’leri: dilbilgisi, zaman, ses, denetim · ultrawrite","Dokuz Türkçe yazım skill’i: dilbilgisi, anlatı zamanı, ses, yapay zekâ izi denetimi, dünya kurma ve sahne yazımı.","Skill’ler"),
-"slop":("Yapay zekâ yazısı nasıl anlaşılır? Türkçe YZ izleri · ultrawrite","Türkçe metinde yapay zekâ izleri: çeviri kokusu, negatif paralellik, -maktadır salgını ve klişeler. Kötü örnek ve düzeltilmiş hâliyle.","YZ izleri"),
-"dayanak":("Türkçe yazım kuralları neye dayanıyor? Yöntem · ultrawrite","ultrawrite kurallarının dayanağı: 6.000 cümlelik inceleme, 34 test öyküsü, 36 kural, kaynaklar ve bilinen sınırlar.","Dayanak"),
-"kurulum":("Claude Code, Cursor ve Codex’e skill kurulumu · ultrawrite","ultrawrite kurulumu: Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Grok Build, Claude uygulaması ve Manus için adımlar.","Kurulum"),
-}
-for n,(t,d,label) in P.items():
+import re, pathlib
+def edit(n, drop=(), sub=()):
     f=pathlib.Path(f"docs/{n}.html"); s=f.read_text()
-    url=B if n=="index" else B+n+".html"
-    a=lambda v:html.escape(v,quote=True)
-    s=re.sub(r"<title>.*?</title>\n",lambda m:f"<title>{t}</title>\n",s,count=1)
-    s=re.sub(r'<meta name="(description|keywords|robots|twitter:[a-z]+)"[^>]*>\n','',s)
-    s=re.sub(r'<meta property="og:[a-z_:]+"[^>]*>\n','',s)
-    s=re.sub(r'<script type="application/ld\+json">.*?</script>\n','',s,flags=re.S)
-    m=[f'<meta name="description" content="{a(d)}">','<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">']
-    for k,v in [("type","website" if n=="index" else "article"),("site_name","ultrawrite"),("locale","tr_TR"),("title",t),("description",d),("url",url),("image",B+"og.jpg"),("image:width","1200"),("image:height","630")]:
-        m.append(f'<meta property="og:{k}" content="{a(v)}">')
-    m.append('<meta name="twitter:card" content="summary_large_image">')
-    g=[{"@type":"WebPage","url":url,"name":t,"description":d,"inLanguage":"tr","isPartOf":{"@id":B+"#site"}}]
-    if n=="index":
-        g+=[{"@type":"WebSite","@id":B+"#site","name":"ultrawrite","url":B,"inLanguage":"tr"},
-            {"@type":"SoftwareSourceCode","name":"ultrawrite","description":d,"codeRepository":"https://github.com/ocalmehmet704-sys/ultrawrite","inLanguage":"tr","url":B}]
-    else:
-        g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ultrawrite","item":B},{"@type":"ListItem","position":2,"name":label,"item":url}]})
-    m.append('<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>')
-    s=s.replace('<link rel="canonical"',"\n".join(m)+'\n<link rel="canonical"',1)
+    for p in drop:
+        s,c=re.subn(r'<p\b[^>]*>(?:(?!</p>).)*?'+re.escape(p)+r'(?:(?!</p>).)*</p>\s*','',s,flags=re.S)
+        assert c==1,(n,p,c)
+    for a,b in sub:
+        assert a in s,(n,a); s=s.replace(a,b,1)
     f.write_text(s)
+Q=[("ultrawrite nedir?","Türkçe roman ve öykü yazımı için dokuz skill’lik bir aile. Çeviri kokan ve şablona düşen cümleleri yakalayıp yeniden yazdırır."),
+("Hangi araçlarda çalışır?",'Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Grok Build, Claude uygulaması ve Manus. Adımlar <a href="kurulum.html">kurulum rehberinde</a>.'),
+("Tek skill kurmak yeter mi?",'Hayır. Yönetici skill, diğer sekiz uzman olmadan eksik çalışır. Ayrıntılar <a href="skiller.html">skill sayfasında</a>.'),
+("Türkçe metinde yapay zekâ izi nasıl anlaşılır?",'Çeviri kokan ad zincirleri, “sadece X değil, Y” kalıbı, art arda -maktadır ve klişe sözcükler sık görülür. Tek bir kalıp kanıt sayılmaz. <a href="slop.html">Örneklere bakın</a>.')]
+faq='<section class="wrap blk" id="sss"><div class="yaprak"><i class="golge" aria-hidden="true"></i><div class="kagit pg"><span class="eyebrow">SSS</span><h2>Sık sorulan sorular</h2>'+"".join(f"<h3>{q}</h3><p>{a}</p>" for q,a in Q)+"</div></div></section>"
+f=pathlib.Path("docs/index.html"); s=f.read_text()
+s,c=re.subn(r'<section class="wrap blk"><p class="note"[^>]*>Dokuz skill, tek orkestrasyon.*?</section>\n','',s,flags=re.S); assert c==1
+assert "</main>" in s; f.write_text(s.replace("</main>",faq+"\n</main>",1))
+edit("kurulum",["Neden şimdi?","Ne olur eğer"],[("<h1>Dokuz klasörü","<h1>ultrawrite kurulumu: dokuz klasörü")])
+edit("slop",["Ölçümler ultracheck/bolumler","Neden bu sayfa:","Büyük skill’lerin kuralları"],[("<h1>Sık görülen YZ izleri","<h1>Türkçe metinde sık görülen yapay zekâ izleri")])
+edit("dayanak",["Kurallar nerede:","Büyük skill’lerin kuralları"],[('<p class="note">Ölçülmemiş iddia yok. Her kural bir kaynağa ya da teste bağlı.</p>\n</main>','</main>')])
+edit("skiller",["Eksik yükleme:"],[("<h1>Bir yönetici, sekiz uzman.","<h1>Türkçe yazım için dokuz skill: bir yönetici, sekiz uzman.")])
