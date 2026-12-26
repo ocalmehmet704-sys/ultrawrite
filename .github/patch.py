@@ -1,15 +1,8 @@
-import re, pathlib
-d=pathlib.Path("skills/ultrawrite")
-f=d/"bolumler/03-civi-kurallar.md"; s=f.read_text()
-yeni='''### 2. -DI ve ek salgını yok: yığılmayı ekle yamama, sahneyi yeniden kur.
-- Yanlış: "Eve girdi. Mutfağa yürüdü. Ocağı gördü. Korktu." → Doğru: "Ev gaz kokuyordu. Ocağın gözü açık, alev yok. 'Anne?'"
-- Not: art arda iki -DI kusur değildir. Ayrıntı ve denetim: `bolumler/epidemics.md`.
-- Ref: **ultragrammar**
-
-'''
-s,c=re.subn(r"### 2\. -DI zinciri yok.*?(?=### 3\.)",lambda m:yeni,s,flags=re.S); assert c==1; f.write_text(s)
-f=d/"SKILL.md"; s=f.read_text()
-for a,b in [("8. `bolumler/08-kanit-duzeyleri.md`\n","8. `bolumler/08-kanit-duzeyleri.md`\n9. `bolumler/epidemics.md`\n"),
-            ("- `bolumler/08-kanit-duzeyleri.md` — Kanıt düzeyleri\n","- `bolumler/08-kanit-duzeyleri.md` — Kanıt düzeyleri\n- `bolumler/epidemics.md` — -DI ve ek salgını\n")]:
-    assert a in s; s=s.replace(a,b,1)
-f.write_text(s)
+import pathlib
+f=pathlib.Path("README.md"); s=f.read_text()
+if "zeyrek" not in s:
+    f.write_text(s.rstrip()+"\n\n## Teşekkür ve bağımlılık\n\nSalgın puanı (`skills/ultrawrite/scripts/salgin.py`) ek çözümlemesi için [zeyrek](https://pypi.org/project/zeyrek/) kullanır (MIT AND Apache-2.0). zeyrek, Zemberek projesine dayanır. Kurulum: `pip install -r skills/ultrawrite/requirements.txt`\n")
+f=pathlib.Path("docs/dayanak.html"); s=f.read_text()
+if 'id="salgin"' not in s:
+    b='<section class="wrap blk" id="salgin"><div class="yaprak"><i class="golge" aria-hidden="true"></i><div class="kagit pg"><span class="eyebrow">Ek salgını denetimi</span><h2>-DI yığılması nasıl ölçülüyor?</h2><p>ultrawrite, paragraflara 0–100 arası bir ek yığılması puanı verir. Puan yalnız tekrarı işaretler, edebi kaliteyi ölçmez; karar yazarındır.</p><p>Ek çözümlemesi için <a href="https://pypi.org/project/zeyrek/">zeyrek</a> (MIT AND Apache-2.0, Zemberek tabanlı) kullanılır. Kurulum: <code>pip install -r skills/ultrawrite/requirements.txt</code></p></div></div></section>\n'
+    assert "</main>" in s; f.write_text(s.replace("</main>",b+"</main>",1))

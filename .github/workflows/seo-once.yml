@@ -5,8 +5,9 @@ on:
     paths: [.github/workflows/seo-once.yml]
 permissions:
   contents: write
+  pages: write
 jobs:
-  patch:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,5 +15,8 @@ jobs:
       - run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git commit -am "ultrawrite: çivi kural 2 güncellendi, epidemics.md indekse eklendi"
+          git commit -am "site ve README: salgın denetimi, zeyrek atıfı"
           git push
+      - run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}
