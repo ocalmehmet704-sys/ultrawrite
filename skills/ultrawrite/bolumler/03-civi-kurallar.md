@@ -7,9 +7,10 @@ Aşağıdaki otuz altı kural her metinde geçerlidir. Her biri tek cümledir, b
 - Not: devrik cümle hata değildir, Türkçenin kendi biçimidir. Vurgu için bilerek kullan ("Açtı pencereyi.").
 - Ref: **ultragrammar**
 
-### 2. -DI zinciri yok: zarf-fiille bağla ve art arda iki cümle aynı ekle bitmesin.
-- Yanlış: "Pencereyi açtı. Bağırdı. Merdivenlere koştu." → Doğru: "Pencereyi açıp bağırdı, sonra merdivenlere koştu." (Zarf-fiilleri tek cümlede üst üste yığma.)
-- Ref: **ultragrammar**, ultragrammar `references/ekler-cekim.md`
+### 2. -DI ve ek salgını yok: yığılmayı ekle yamama, sahneyi yeniden kur.
+- Yanlış: "Eve girdi. Mutfağa yürüdü. Ocağı gördü. Korktu." → Doğru: "Ev gaz kokuyordu. Ocağın gözü açık, alev yok. 'Anne?'"
+- Not: art arda iki -DI kusur değildir. Ayrıntı ve denetim: `bolumler/epidemics.md`.
+- Ref: **ultragrammar**
 
 ### 3. Sıfat-fiil: İngilizce "who/which" yan cümlesini ortaçla kur.
 - Yanlış: "Kapıda bir kadın vardı, o kadın yaşlıydı ve gülümsedi." → Doğru: "Kapıda bekleyen yaşlı kadın gülümsedi."
