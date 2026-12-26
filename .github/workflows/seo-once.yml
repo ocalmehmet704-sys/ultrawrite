@@ -5,18 +5,14 @@ on:
     paths: [.github/workflows/seo-once.yml]
 permissions:
   contents: write
-  pages: write
 jobs:
-  seo:
+  patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/seo.py
+      - run: python3 .github/patch.py
       - run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git commit -am "site: metin temizliği ve SSS"
+          git commit -am "ultrawrite: çivi kural 2 güncellendi, epidemics.md indekse eklendi"
           git push
-      - run: gh api -X POST repos/${{ github.repository }}/pages/builds
-        env:
-          GH_TOKEN: ${{ github.token }}
