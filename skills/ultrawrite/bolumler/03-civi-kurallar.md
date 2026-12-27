@@ -8,8 +8,25 @@ Aşağıdaki otuz altı kural her metinde geçerlidir. Her biri tek cümledir, b
 - Ref: **ultragrammar**
 
 ### 2. -DI ve ek salgını yok: yığılmayı ekle yamama, sahneyi yeniden kur.
+Art arda iki -DI kusur değildir; -DI anlatının temel zamanıdır. Sayma, paragrafı yüksek sesle oku.
+
+**Belirtiler**
+- Döküm: her cümle karakterin bir hareketi. "Eve girdi. Mutfağa yürüdü. Ocağı gördü. Korktu."
+- Kaçak 1, kip karıştırma: sırf ses değişsin diye -yordu, -mIş, -mAktA.
+- Kaçak 2, ulaç zinciri: "Girip yürüyerek bakınca durup…"
+- Kaçak 3, ortaç özne tekrarı: "Kapağı silen Nuran… Başını kaldıran Tarık…"
+- Kaçak 4, fiilden kaçma: "Mutfak loş. Tezgâh boş. Ocak soğuk."
+
+**Ne yapmalı** (sırayla dene, biri yetince dur)
+1. Sahnede ne değişiyor? Onu etkilemeyen hareketi sil.
+2. Özneyi değiştir: ev, koku, nesne de iş yapsın.
+3. Hareketi değil sonucunu göster.
+4. Araya replik ya da engel koy.
+5. Gerçekten bağlı iki eylemi birleştir; bağlacı ilişkisine göre seç (ardışıklık, neden, karşıtlık).
+
+**Son sınama:** Yeni cümleyi biri konuşurken ya da sevdiğin bir romanda görsen yadırgar mıydın? Yadırgarsan eski hâli daha iyidir; -DI kalsın.
+
 - Yanlış: "Eve girdi. Mutfağa yürüdü. Ocağı gördü. Korktu." → Doğru: "Ev gaz kokuyordu. Ocağın gözü açık, alev yok. 'Anne?'"
-- Not: art arda iki -DI kusur değildir. Ayrıntı ve denetim: `bolumler/epidemics.md`.
 - Ref: **ultragrammar**
 
 ### 3. Sıfat-fiil: İngilizce "who/which" yan cümlesini ortaçla kur.

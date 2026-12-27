@@ -17,7 +17,6 @@ Bu skill'in kuralları bu dosyada değil, aşağıdaki dosyalardadır. İşe ba�
 6. `bolumler/06-duzeltme-modu.md`
 7. `bolumler/07-paralel-hikaye.md`
 8. `bolumler/08-kanit-duzeyleri.md`
-9. `bolumler/epidemics.md`
 
 ## DUR: önce alt skill'leri çağır
 
@@ -73,7 +72,6 @@ Ana ilke: **Bir cümle, anlattığı şeye oranla iş görmeyen sözcük taşıd
 - `bolumler/06-duzeltme-modu.md` — Düzeltme modu
 - `bolumler/07-paralel-hikaye.md` — Paralel hikâye
 - `bolumler/08-kanit-duzeyleri.md` — Kanıt düzeyleri
-- `bolumler/epidemics.md` — -DI ve ek salgını
 
 ## Alt skill'ler
 

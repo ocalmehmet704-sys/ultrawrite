@@ -84,6 +84,3 @@ Kurallar araştırmaya dayanır; her kuralın kanıt düzeyi (kanıtlı, zanaat,
 
 Fork serbesttir. Ticari yazılarda (kitap, roman, senaryo vb.) kullanılacaksa önsöz, teşekkür ya da yazar notunda makul boyutta **ultrawrite** anılması yeterlidir. Ayrıntılar için `LICENSE`.
 
-## Teşekkür ve bağımlılık
-
-Salgın puanı (`skills/ultrawrite/scripts/epidemic.py`) ek çözümlemesi için [zeyrek](https://pypi.org/project/zeyrek/) kullanır (MIT AND Apache-2.0). zeyrek, Zemberek projesine dayanır. Kurulum: `pip install -r skills/ultrawrite/requirements.txt`
